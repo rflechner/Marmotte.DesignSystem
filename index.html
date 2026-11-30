@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071f23">
+  <title>Marmotte Design System</title>
+  <link rel="icon" href="kit/assets/marmotte-mascot.png">
+  <link rel="stylesheet" href="kit/marmotte.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body class="mm-site">
+  <a class="mm-skip" href="#main">Skip to content</a>
+  <header class="mm-container mm-header">
+    <a class="mm-brand" href="./"><img src="kit/assets/marmotte-mascot.png" alt=""><span>Marmotte<strong>.DesignSystem</strong></span></a>
+    <nav class="mm-nav" aria-label="Main"><a href="#palette">Palette</a><a href="#patterns">Patterns</a><a href="examples/starter.html">Starter ↗</a></nav>
+  </header>
+  <main id="main">
+    <section class="mm-hero mm-section">
+      <div class="mm-container mm-split">
+        <div>
+          <p class="mm-eyebrow">Marmotte / Visual identity</p>
+          <h1>The Marmotte<br><span class="mm-accent">design system.</span></h1>
+          <p class="mm-lead">The colours, alpine artwork and interface patterns shared by Marmotte projects.</p>
+          <div class="mm-actions"><a class="mm-button mm-primary" href="examples/starter.html">Open the starter <span aria-hidden="true">↗</span></a><a class="mm-button mm-outline" href="#patterns">Explore patterns</a></div>
+        </div>
+        <figure class="specimen">
+          <img class="mm-art" src="kit/assets/marmotte-mascot.png" width="1254" height="1254" alt="Turquoise Marmotte mascot wearing its red alpine scarf">
+          <figcaption><span>Alpine mascot</span><a href="kit/assets/marmotte-mascot.png" download>Download PNG ↓</a></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="mm-paper mm-section" id="palette">
+      <div class="mm-container">
+        <p class="mm-eyebrow">Foundations</p><h2>Colour palette</h2>
+        <ul class="swatches">
+          <li style="--sample:var(--mm-forest)"><b>Forest</b><code>#071F23</code><small>Page background</small></li>
+          <li style="--sample:var(--mm-teal)"><b>Teal</b><code>#39E6D7</code><small>Primary action</small></li>
+          <li style="--sample:var(--mm-gold)"><b>Gold</b><code>#FFC763</code><small>Brand suffix &amp; focus</small></li>
+          <li style="--sample:var(--mm-cream)"><b>Cream</b><code>#FAF5EB</code><small>Reading surface</small></li>
+          <li style="--sample:var(--mm-ink)"><b>Ink</b><code>#10282C</code><small>Text on cream</small></li>
+        </ul>
+      </div>
+    </section>
+    <section class="mm-section mm-container mm-split" id="patterns">
+      <div><p class="mm-eyebrow">Interface patterns</p><h2>Actions &amp; code</h2><p class="mm-lead">Give the main action a teal fill. Use an outline for the companion action and a titled window for code samples.</p>
+        <div class="mm-actions"><a class="mm-button mm-primary" href="examples/starter.html">View starter</a><a class="mm-button mm-outline" href="kit/marmotte.css">Read CSS</a></div></div>
+      <figure class="mm-window"><figcaption class="mm-bar"><span aria-hidden="true" class="mm-dots"></span>index.html</figcaption>
+        <pre tabindex="0" aria-label="Starter markup"><code>&lt;link rel="stylesheet"
+      href="kit/marmotte.css"&gt;
+
+&lt;body class="mm-site"&gt;
+  &lt;main class="mm-container mm-section"&gt;
+    &lt;h1&gt;Marmotte.Tools&lt;/h1&gt;
+  &lt;/main&gt;
+&lt;/body&gt;</code></pre></figure>
+    </section>
+  </main>
+  <footer class="mm-container mm-footer"><span>Marmotte.DesignSystem</span><a href="https://github.com/rflechner/Marmotte.DesignSystem">Source on GitHub ↗</a></footer>
+</body>
+</html>
