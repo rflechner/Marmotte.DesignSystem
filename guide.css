@@ -1,0 +1,9 @@
+.specimen { margin: 0 auto; width: min(100%, 30rem); }
+.specimen img { max-height: 20rem; object-fit: contain; }
+.specimen figcaption { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--mm-line); padding-top: .7rem; color: var(--mm-mist); font: .8rem/1.6 var(--mm-mono); }
+.specimen a { color: var(--mm-teal); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 1.25rem; padding: 0; margin: 2.25rem 0 0; list-style: none; }
+.swatches li { display: grid; }
+.swatches li::before { content: ""; height: 5rem; margin-bottom: .7rem; border: 1px solid #10282c33; border-radius: var(--mm-radius); background: var(--sample); }
+.swatches code { font-size: .8125rem; }
+.swatches small { color: #405453; }
