@@ -18,7 +18,7 @@ const today = () => {
   const now = new Date();
   return utc(now.getFullYear(), now.getMonth(), now.getDate());
 };
-function parse(value) {
+export function parseCalendarDate(value) {
   if (!/^\d{4}-\d\d-\d\d$/.test(value) || value.startsWith("0000")) return null;
   const date = new Date(value + "T00:00:00Z");
   return Number.isFinite(+date) && iso(date) === value ? date : null;
@@ -33,14 +33,16 @@ const formatter = options => new Intl.DateTimeFormat(
 );
 
 export class MarmotteCalendar {
-  constructor(input) {
+  constructor(input, { isDisabled, unavailableMessage }) {
     this.input = input;
+    this.isDisabled = isDisabled;
+    this.unavailableMessage = unavailableMessage;
     this.dateTime = input.type === "datetime-local";
     this.originalId = input.id;
     this.validator = input.cloneNode();
     this.label = input.labels?.[0]?.textContent.trim() || input.getAttribute("aria-label") || "Date";
-    this.min = parse(input.min.slice(0, 10)) || utc(1, 0, 1);
-    this.max = parse(input.max.slice(0, 10)) || utc(9999, 11, 31);
+    this.min = parseCalendarDate(input.min.slice(0, 10)) || utc(1, 0, 1);
+    this.max = parseCalendarDate(input.max.slice(0, 10)) || utc(9999, 11, 31);
     this.group = make("div", "mm-calendar-fields");
     this.anchor = make("div", "mm-calendar-anchor");
     this.text = make("input", "mm-control");
@@ -155,10 +157,11 @@ export class MarmotteCalendar {
     const text = this.text.value;
     const time = this.time?.value;
     const complete = Boolean(text && (!this.dateTime || time));
-    const validDate = !text || parse(text);
+    const validDate = !text || parseCalendarDate(text);
     this.validator.value = complete && validDate ? (this.dateTime ? text + "T" + time : text) : "";
     this.input.value = this.validator.value;
     if (!validDate) this.error = "Enter a valid date in YYYY-MM-DD format.";
+    else if (text && this.isDisabled(text)) this.error = this.unavailableMessage();
     else if (!complete && (this.input.required || text || time)) {
       this.error = this.dateTime ? "Enter both a date and a time." : "";
     } else if (complete && !this.validator.validity.valid) {
@@ -190,14 +193,50 @@ export class MarmotteCalendar {
     return +date < +this.min ? this.min : +date > +this.max ? this.max : date;
   }
 
+  unavailable(date) {
+    return +date < +this.min || +date > +this.max || this.isDisabled(iso(date));
+  }
+
+  updateAvailability() {
+    this.sync();
+    if (!this.panel.hidden) this.go(this.active, this.days.contains(document.activeElement));
+  }
+
   go(date, focus) {
     this.active = this.clamp(date);
+    if (this.unavailable(this.active)) {
+      const month = +startMonth(this.active);
+      for (let distance = 1; distance < 31; distance++) {
+        const choices = [new Date(+this.active + distance * dayMs), new Date(+this.active - distance * dayMs)];
+        const available = choices.find(day => +startMonth(day) === month && !this.unavailable(day));
+        if (available) {
+          this.active = available;
+          break;
+        }
+      }
+    }
     this.render();
-    if (focus) this.days.querySelector('button[tabindex="0"]')?.focus({ preventScroll: true });
+    if (focus) {
+      const next = this.days.querySelector('button[tabindex="0"]') || (!this.next.disabled ? this.next : !this.prev.disabled ? this.prev : this.trigger);
+      next.focus({ preventScroll: true });
+    }
+  }
+
+  moveDays(delta) {
+    if (!delta) return;
+    let candidate = new Date(+this.active + delta * dayMs);
+    const step = Math.sign(delta) * dayMs;
+    while (+candidate >= +this.min && +candidate <= +this.max) {
+      if (!this.unavailable(candidate)) {
+        this.go(candidate, true);
+        return;
+      }
+      candidate = new Date(+candidate + step);
+    }
   }
 
   open() {
-    this.active = this.clamp(parse(this.text.value) || today());
+    this.active = this.clamp(parseCalendarDate(this.text.value) || today());
     const rect = this.anchor.getBoundingClientRect();
     const viewport = window.visualViewport;
     const top = viewport?.offsetTop ?? 0;
@@ -241,12 +280,15 @@ export class MarmotteCalendar {
           const button = make("button", "mm-calendar-day", String(date.getUTCDate()));
           button.type = "button";
           button.dataset.date = value;
-          button.disabled = ms < +this.min || ms > +this.max;
-          button.tabIndex = ms === +this.active ? 0 : -1;
+          const blocked = this.isDisabled(value);
+          button.disabled = this.unavailable(date);
+          button.toggleAttribute("data-unavailable", blocked);
+          button.tabIndex = !button.disabled && ms === +this.active ? 0 : -1;
           button.setAttribute("aria-label", this.dayLabel.format(date));
           cell.setAttribute("aria-selected", String(value === selected));
           if (value === current) button.setAttribute("aria-current", "date");
           button.addEventListener("click", () => {
+            if (this.unavailable(date)) return;
             this.text.value = value;
             this.text.dispatchEvent(new Event("input", { bubbles: true }));
             this.text.dispatchEvent(new Event("change", { bubbles: true }));
@@ -274,7 +316,7 @@ export class MarmotteCalendar {
     const direction = getComputedStyle(this.panel).direction === "rtl" ? -1 : 1;
     const move = { ArrowLeft: -direction, ArrowRight: direction, ArrowUp: -7, ArrowDown: 7, Home: -offset, End: 6 - offset };
     const delta = move[event.key];
-    if (delta !== undefined) this.go(new Date(+this.active + delta * dayMs), true);
+    if (delta !== undefined) this.moveDays(delta);
     else if (event.key === "PageUp" || event.key === "PageDown") {
       this.go(shiftMonth(this.active, (event.key === "PageUp" ? -1 : 1) * (event.shiftKey ? 12 : 1)), true);
     } else return;

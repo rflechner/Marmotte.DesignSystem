@@ -157,6 +157,59 @@ test("Date & Time: native precision, form values and period validation", async (
     await page.close();
   });
 
+  await t.test("unavailable dates are skipped and rejected in custom and native modes", async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
+    await page.goto(url.href);
+    const section = page.locator('[aria-labelledby="single-date-title"]');
+    const picker = section.locator("mm-date-picker");
+    const input = section.getByLabel("Date", { exact: true });
+    const trigger = section.getByRole("button", { name: "Open calendar: Date" });
+    const check = () => section.locator("form").evaluate(form => form.checkValidity());
+    const fallback = page.getByRole("checkbox", { name: "Use the native calendar" });
+    await input.fill("2026-12-24");
+    await trigger.click();
+    assert.equal(await section.locator('[data-date="2026-12-25"]').isDisabled(), true);
+    assert.equal(await section.locator('[data-date="2026-12-26"]').getAttribute("tabindex"), "-1");
+    assert.equal(await section.locator('[data-date="2026-12-24"]').isEnabled(), true);
+    await page.keyboard.press("ArrowRight");
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.date), "2026-12-27");
+    await page.keyboard.press("Enter");
+    assert.equal(await input.inputValue(), "2026-12-27");
+    assert.equal(await check(), true);
+
+    await input.fill("2026-12-25");
+    assert.equal(await check(), false);
+    assert.equal(await input.evaluate(field => field.validationMessage), "This date is unavailable.");
+    await fallback.check();
+    assert.equal(await input.getAttribute("type"), "date");
+    assert.equal(await input.inputValue(), "2026-12-25");
+    assert.equal(await check(), false);
+    await picker.evaluate(node => { node.disabledDates = ["2026-12-26"]; });
+    assert.equal(await check(), true);
+    await input.fill("2026-12-26");
+    assert.equal(await check(), false);
+    await fallback.uncheck();
+    assert.equal(await check(), false);
+    await picker.evaluate(node => { node.disabledDates = []; });
+    assert.equal(await check(), true);
+
+    const dates = page.locator('[aria-labelledby="range-datetime-local-title"]');
+    const endPicker = dates.locator("[data-range-end]");
+    const end = dates.getByLabel("End", { exact: true });
+    const valid = () => dates.locator("form").evaluate(form => form.checkValidity());
+    await endPicker.evaluate(node => { node.disabledDates = ["2026-12-05", "2026-12-06"]; });
+    assert.equal(await valid(), false, "all times of an unavailable date are blocked");
+    await end.fill("2026-12-05");
+    assert.equal(await valid(), false);
+    await endPicker.evaluate(node => { node.disabledDates = []; });
+    assert.equal(await dates.locator("[data-range-error]").textContent(), "End must be on or after start.");
+    assert.equal(await valid(), false);
+    await end.fill("2026-12-06");
+    assert.equal(await valid(), true);
+
+    await page.close();
+  });
+
   await t.test("native controls and complete month fields work without JavaScript", async () => {
     const page = await browser.newPage({ javaScriptEnabled: false });
     await page.goto(url.href);
