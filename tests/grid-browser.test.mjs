@@ -93,3 +93,48 @@ test('server errors preserve the draft and stale pages cannot replace the curren
     assert.equal(await page.getByText('Stale', { exact: true }).count(), 0);
   } finally { await page.close(); }
 });
+
+test('a failed page keeps previous rows read-only and Retry requests the failed page', async () => {
+  const page = await browser.newPage();
+  try {
+    await page.goto(new URL('examples/data-grid.html', url).href);
+    await page.locator('tbody th').first().waitFor();
+    await page.evaluate(async () => {
+      const grid = document.querySelector('mm-data-grid');
+      window.pageRequests = [];
+      let failPageTwo = true;
+      await grid.configure({
+        rowKey: i => i.id, columns: [{ key: 'name', header: 'Name', editable: true }],
+        pageSize: 1,
+        itemsProvider: async q => {
+          window.pageRequests.push(q.pageIndex);
+          if ((q.pageIndex === 1 && failPageTwo) || (q.pageIndex === 0 && window.pageRequests.length === 4)) {
+            if (q.pageIndex === 1) failPageTwo = false;
+            throw new Error('Temporary service error');
+          }
+          return { items: [{ id: q.pageIndex + 1, name: q.pageIndex ? 'Second' : 'First' }], totalCount: 2 };
+        },
+        save: () => ({}),
+      });
+    });
+    await page.getByText('First', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Page 2', exact: true }).click();
+    await page.getByRole('button', { name: 'Retry', exact: true }).waitFor();
+    assert.equal(await page.locator('tbody td').first().textContent(), 'First');
+    assert.equal(await page.locator('.mm-grid-links [aria-current=page]').textContent(), '1');
+    assert.equal(await page.evaluate(() => document.querySelector('mm-data-grid').query.pageIndex), 0);
+    assert.ok(await page.getByRole('button', { name: 'Edit', exact: true }).isDisabled());
+    await page.getByRole('button', { name: 'Retry', exact: true }).click();
+    await page.getByText('Second', { exact: true }).waitFor();
+    assert.equal(await page.evaluate(() => document.querySelector('mm-data-grid').query.pageIndex), 1);
+    assert.deepEqual(await page.evaluate(() => window.pageRequests), [0, 1, 1]);
+    assert.ok(await page.getByRole('button', { name: 'Edit', exact: true }).isEnabled());
+    await page.getByRole('button', { name: 'Page 1', exact: true }).click();
+    await page.getByRole('button', { name: 'Retry', exact: true }).waitFor();
+    assert.equal(await page.evaluate(() => document.querySelector('mm-data-grid').query.pageIndex), 1);
+    await page.getByRole('button', { name: 'Reload previous results' }).click();
+    await page.getByRole('button', { name: 'Edit', exact: true }).waitFor();
+    assert.ok(await page.getByRole('button', { name: 'Edit', exact: true }).isEnabled());
+    assert.deepEqual(await page.evaluate(() => window.pageRequests), [0, 1, 1, 0, 1]);
+  } finally { await page.close(); }
+});

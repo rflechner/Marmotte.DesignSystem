@@ -20,6 +20,8 @@ const EN = {
   search: 'Filter rows', previous: 'Previous', next: 'Next', jump: 'Go to page', go: 'Go',
   pageSize: 'Rows per page', pagination: 'Pagination', actions: 'Actions', loading: 'Loading rows…',
   saving: 'Saving…', saved: 'Changes saved.', loadError: 'Could not load rows.', retry: 'Retry',
+  previousResults: 'Showing previous results. Editing is unavailable until rows are reloaded.',
+  reloadPrevious: 'Reload previous results',
   empty: 'No rows yet.', noResults: 'No rows match the filters.', edit: 'Edit', save: 'Save', cancel: 'Cancel',
   finishEdit: 'Save or cancel the current edit first.', saveError: 'Could not save this row.',
   jumpError: total => `Enter a whole page number from 1 to ${total}.`,
@@ -39,6 +41,10 @@ export class MmDataGrid extends HTMLElement {
   #table;
   #status;
   #retry;
+  #reloadPrevious;
+  #syncControls = [];
+  #successfulQuery;
+  #failedLoad;
   #pager;
   #edit;
   #pending;
@@ -79,6 +85,8 @@ export class MmDataGrid extends HTMLElement {
     this.#state = { search: '', filters: Object.create(null), sort: null, pageIndex: 0, pageSize };
     this.#edit = undefined;
     this.#result = undefined;
+    this.#successfulQuery = undefined;
+    this.#failedLoad = undefined;
     this.#root = undefined;
     if (this.isConnected) { this.#mount(); return this.refresh(); }
   }
@@ -86,6 +94,11 @@ export class MmDataGrid extends HTMLElement {
   get query() {
     if (!this.#state) return null;
     return { ...this.#state, filters: Object.fromEntries(Object.entries(this.#state.filters).map(([key, value]) => [key, Array.isArray(value) ? [...value] : value])), sort: this.#state.sort && { ...this.#state.sort } };
+  }
+
+  #restoreQuery(query) {
+    this.#state = { ...query, filters: Object.assign(Object.create(null), query.filters) };
+    for (const sync of this.#syncControls) sync();
   }
 
   #mount() {
@@ -146,7 +159,17 @@ export class MmDataGrid extends HTMLElement {
     this.#status.setAttribute('aria-atomic', 'true');
     this.#retry = control(labels.retry);
     this.#retry.hidden = true;
-    this.#retry.addEventListener('click', () => void this.refresh());
+    this.#retry.addEventListener('click', () => {
+      const failed = this.#failedLoad;
+      if (!failed) return;
+      this.#restoreQuery(failed.query);
+      void this.refresh({ message: failed.message });
+    });
+    this.#reloadPrevious = control(labels.reloadPrevious);
+    this.#reloadPrevious.hidden = true;
+    this.#reloadPrevious.addEventListener('click', () => void this.refresh());
+    const recovery = element('div', 'mm-grid-actions');
+    recovery.append(this.#retry, this.#reloadPrevious);
     const scroll = element('div', 'mm-grid-scroll');
     scroll.tabIndex = 0;
     scroll.setAttribute('role', 'region');
@@ -160,9 +183,10 @@ export class MmDataGrid extends HTMLElement {
     scroll.append(this.#table);
     this.#pager = element('nav', 'mm-grid-pager');
     this.#pager.setAttribute('aria-label', labels.pagination);
-    this.#root.append(toolbar, this.#status, this.#retry, scroll, this.#pager);
+    this.#root.append(toolbar, this.#status, recovery, scroll, this.#pager);
     this.replaceChildren(this.#root);
-    for (const [, sync] of controls) sync();
+    this.#syncControls = controls.map(([, sync]) => sync);
+    for (const sync of this.#syncControls) sync();
   }
 
   #change(change, undo = () => {}) {
@@ -183,9 +207,12 @@ export class MmDataGrid extends HTMLElement {
     this.#pending = request;
     const query = this.query;
     const { itemsProvider, labels, items, columns } = this.#config;
+    const recovering = [this.#retry, this.#reloadPrevious].includes(document.activeElement);
     this.#loadFailed = false;
-    this.#retry.hidden = true;
+    this.#failedLoad = undefined;
+    this.#retry.hidden = this.#reloadPrevious.hidden = true;
     this.#table.setAttribute('aria-busy', 'true');
+    for (const button of this.#body.querySelectorAll('[data-grid-edit]')) button.disabled = true;
     if (itemsProvider) this.#status.textContent = labels.loading;
     try {
       let result = itemsProvider ? await itemsProvider(query, request.signal) : queryItems(items, columns, query);
@@ -207,14 +234,20 @@ export class MmDataGrid extends HTMLElement {
       this.#state.pageIndex = result.pageIndex;
       this.#result = result;
       this.#render();
+      this.#successfulQuery = this.query;
+      if (recovering && document.activeElement === document.body) this.querySelector('.mm-grid-scroll')?.focus();
       this.#status.textContent = message ? `${message} ${this.#resultMessage()}` : this.#resultMessage();
       this.dispatchEvent(new CustomEvent('mm-grid-page', { bubbles: true, detail: { ...this.query, totalCount: result.totalCount } }));
     } catch (error) {
       if (!request.signal.aborted && this.#pending === request) {
         this.#loadFailed = true;
+        this.#failedLoad = { query, message };
+        if (this.#successfulQuery) this.#restoreQuery(this.#successfulQuery);
         this.#retry.hidden = false;
-        this.#status.textContent = labels.loadError;
-        if (!this.#result) this.#render();
+        this.#reloadPrevious.hidden = !this.#result;
+        this.#status.textContent = this.#result ? `${labels.loadError} ${labels.previousResults}` : labels.loadError;
+        this.#render();
+        if (recovering && document.activeElement === document.body) this.#retry.focus();
         this.dispatchEvent(new CustomEvent('mm-grid-error', { bubbles: true, detail: { error } }));
       }
     } finally {
@@ -329,8 +362,10 @@ export class MmDataGrid extends HTMLElement {
         const button = control(labels.edit);
         if (rowLabel) button.setAttribute('aria-label', `${labels.edit} ${rowLabel(item)}`);
         button.dataset.gridFocus = `edit-${String(key)}`;
+        button.toggleAttribute('data-grid-edit', true);
+        button.disabled = this.#loadFailed;
         button.addEventListener('click', () => {
-          if (this.#edit || this.#pending) return;
+          if (this.#edit || this.#pending || this.#loadFailed) return;
           this.#edit = { key, item, draft: this.#config.cloneDraft ? this.#config.cloneDraft(item) : { ...item }, errors: Object.create(null) };
           const first = columns.find(c => c.editable || c.edit);
           this.#render({ focus: `editor-${String(key)}-${first.key}` });
@@ -477,7 +512,7 @@ export class MmDataGrid extends HTMLElement {
 
   #go(page) {
     const result = this.#result;
-    if (!result || page === result.pageIndex + 1 || page < 1 || page > Math.ceil(result.totalCount / result.pageSize)) return;
+    if (!result || (!this.#loadFailed && page === result.pageIndex + 1) || page < 1 || page > Math.ceil(result.totalCount / result.pageSize)) return;
     this.#change(() => { this.#state.pageIndex = page - 1; });
   }
 }
