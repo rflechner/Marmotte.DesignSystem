@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071f23">
+  <title>Typography · Marmotte.DesignSystem</title>
+  <link rel="icon" href="../kit/assets/marmotte-mascot.png">
+  <link rel="stylesheet" href="../kit/components.css">
+  <link rel="stylesheet" href="../kit/typography.css">
+  <link rel="stylesheet" href="./typography.css">
+  <script type="module" src="../kit/components.mjs"></script>
+</head>
+<body class="mm-site">
+  <a class="mm-skip" href="#main">Skip to content</a>
+  <header class="mm-container mm-header">
+    <a class="mm-brand" href="../index.html"><img src="../kit/assets/marmotte-mascot.png" alt=""><span>Marmotte<strong>.DesignSystem</strong></span></a>
+    <nav class="mm-nav" aria-label="Examples"><a href="./components.html">Components</a><a href="./data-grid.html">Data Grid</a><a href="./date-time.html">Date &amp; Time</a><a href="./typography.html" aria-current="page">Typography</a></nav>
+  </header>
+  <main class="mm-container mm-section" id="main">
+    <p class="mm-eyebrow">Design foundations</p>
+    <h1>Typography</h1>
+    <p class="mm-lead">A reference for the text that makes up your pages. Every example uses native HTML and shared styles, without framework-specific components.</p>
+    <nav class="mm-nav mm-actions" aria-label="On this page">
+      <a href="#scale">Headings</a><a href="#prose">Paragraphs</a><a href="#inline">Inline text</a>
+      <a href="#lists">Lists</a><a href="#quotes">Quotes</a><a href="#technical">Technical text</a>
+    </nav>
+    <section class="mm-typography-section" id="scale" aria-labelledby="scale-title">
+      <h2 id="scale-title">Heading scale</h2>
+      <p class="mm-lead">Choose heading levels by structure, not size. These visual specimens do not change the page outline.</p>
+      <div class="mm-typography-grid">
+        <div class="mm-typography-sample mm-type">
+          <dl class="mm-typography-scale">
+            <div><dt>H1</dt><dd class="mm-type-h1">The design system</dd></div>
+            <div><dt>H2</dt><dd class="mm-type-h2">Build documentation</dd></div>
+            <div><dt>H3</dt><dd class="mm-type-h3">Release notes</dd></div>
+            <div><dt>H4</dt><dd class="mm-type-h4">Pipeline details</dd></div>
+            <div><dt>H5</dt><dd class="mm-type-h5">Artifact retention</dd></div>
+            <div><dt>H6</dt><dd class="mm-type-h6">Advanced settings</dd></div>
+          </dl>
+        </div>
+        <mm-code-window class="mm-window" copyable>
+          <div class="mm-bar"><span>HTML</span><button type="button" hidden>Copy</button></div>
+          <pre tabindex="0" aria-label="Heading scale HTML"><code>&lt;div class="mm-type"&gt;
+  &lt;h1&gt;The design system&lt;/h1&gt;
+  &lt;h2&gt;Build documentation&lt;/h2&gt;
+  &lt;h3&gt;Release notes&lt;/h3&gt;
+  &lt;h4&gt;Pipeline details&lt;/h4&gt;
+  &lt;h5&gt;Artifact retention&lt;/h5&gt;
+  &lt;h6&gt;Advanced settings&lt;/h6&gt;
+&lt;/div&gt;</code></pre>
+        </mm-code-window>
+      </div>
+    </section>
+    <section class="mm-typography-section" id="prose" aria-labelledby="prose-title">
+      <h2 id="prose-title">Paragraphs and supporting text</h2>
+      <p class="mm-lead">Use a lead to introduce the section, regular paragraphs for the main copy, and small text for captions or metadata.</p>
+      <div class="mm-typography-grid">
+        <div class="mm-typography-sample mm-type">
+          <p class="mm-type-lead">Ship your first release with Marmotte.</p>
+          <p>The pipeline builds on each push and publishes an artifact when the checks pass. Use the results to see what happened before shipping.</p>
+          <p class="mm-type-muted">Optional context, not a substitute for important instructions.</p>
+          <figure>
+            <div>Pipeline → checks → artifact</div>
+            <figcaption>Figure 1. The release stages.</figcaption>
+          </figure>
+          <hr>
+          <p><small>Last updated <time datetime="2026-12-05">December 5, 2026</time>.</small></p>
+        </div>
+        <mm-code-window class="mm-window" copyable>
+          <div class="mm-bar"><span>HTML</span><button type="button" hidden>Copy</button></div>
+          <pre tabindex="0" aria-label="Paragraphs and supporting text HTML"><code>&lt;div class="mm-type"&gt;
+  &lt;p class="mm-type-lead"&gt;Ship your first release with Marmotte.&lt;/p&gt;
+  &lt;p&gt;The pipeline builds on each push and publishes an artifact when the checks pass. Use the results to see what happened before shipping.&lt;/p&gt;
+  &lt;p class="mm-type-muted"&gt;Optional context, not a substitute for important instructions.&lt;/p&gt;
+  &lt;figure&gt;
+    &lt;div&gt;Pipeline → checks → artifact&lt;/div&gt;
+    &lt;figcaption&gt;Figure 1. The release stages.&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;hr&gt;
+  &lt;p&gt;&lt;small&gt;Last updated &lt;time datetime="2026-12-05"&gt;December 5, 2026&lt;/time&gt;.&lt;/small&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        </mm-code-window>
+      </div>
+    </section>
+    <section class="mm-typography-section" id="inline" aria-labelledby="inline-title">
+      <h2 id="inline-title">Links and inline text</h2>
+      <p class="mm-lead">Keep links underlined and use semantic elements when the text carries meaning.</p>
+      <div class="mm-typography-grid">
+        <div class="mm-typography-sample mm-type">
+          <p>Open the <a href="./components.html">component catalogue</a> for examples.</p>
+          <p><strong>Required:</strong> use the <em>same</em> branch. <mark>New</mark> runners come with a full <abbr title="Software Development Kit">SDK</abbr>.</p>
+          <p>Retention: <del>14 days</del> <ins>30 days</ins>. Units can use 5 m<sup>2</sup> or CO<sub>2</sub>.</p>
+        </div>
+        <mm-code-window class="mm-window" copyable>
+          <div class="mm-bar"><span>HTML</span><button type="button" hidden>Copy</button></div>
+          <pre tabindex="0" aria-label="Links and inline text HTML"><code>&lt;div class="mm-type"&gt;
+  &lt;p&gt;Open the &lt;a href="./components.html"&gt;component catalogue&lt;/a&gt; for examples.&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;Required:&lt;/strong&gt; use the &lt;em&gt;same&lt;/em&gt; branch. &lt;mark&gt;New&lt;/mark&gt; runners come with a full &lt;abbr title="Software Development Kit"&gt;SDK&lt;/abbr&gt;.&lt;/p&gt;
+  &lt;p&gt;Retention: &lt;del&gt;14 days&lt;/del&gt; &lt;ins&gt;30 days&lt;/ins&gt;. Units can use 5 m&lt;sup&gt;2&lt;/sup&gt; or CO&lt;sub&gt;2&lt;/sub&gt;.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        </mm-code-window>
+      </div>
+    </section>
+    <section class="mm-typography-section" id="lists" aria-labelledby="lists-title">
+      <h2 id="lists-title">Lists and definitions</h2>
+      <p class="mm-lead">Use bullets for a collection, numbers for a sequence, and term–description pairs for a glossary.</p>
+      <div class="mm-typography-grid">
+        <div class="mm-typography-sample mm-type">
+          <ul>
+            <li>Build artifacts
+              <ul><li>Binaries</li><li>Logs</li></ul>
+            </li>
+            <li>Test reports</li>
+          </ul>
+          <ol>
+            <li>Restore dependencies.</li>
+            <li>Run the checks.</li>
+          </ol>
+          <dl>
+            <dt>Runner</dt>
+            <dd>Machine that executes a job.</dd>
+            <dt>Artifact</dt>
+            <dd>File produced by a job.</dd>
+          </dl>
+        </div>
+        <mm-code-window class="mm-window" copyable>
+          <div class="mm-bar"><span>HTML</span><button type="button" hidden>Copy</button></div>
+          <pre tabindex="0" aria-label="Lists and definitions HTML"><code>&lt;div class="mm-type"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Build artifacts
+      &lt;ul&gt;&lt;li&gt;Binaries&lt;/li&gt;&lt;li&gt;Logs&lt;/li&gt;&lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;Test reports&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;ol&gt;
+    &lt;li&gt;Restore dependencies.&lt;/li&gt;
+    &lt;li&gt;Run the checks.&lt;/li&gt;
+  &lt;/ol&gt;
+  &lt;dl&gt;
+    &lt;dt&gt;Runner&lt;/dt&gt;
+    &lt;dd&gt;Machine that executes a job.&lt;/dd&gt;
+    &lt;dt&gt;Artifact&lt;/dt&gt;
+    &lt;dd&gt;File produced by a job.&lt;/dd&gt;
+  &lt;/dl&gt;
+&lt;/div&gt;</code></pre>
+        </mm-code-window>
+      </div>
+    </section>
+    <section class="mm-typography-section" id="quotes" aria-labelledby="quotes-title">
+      <h2 id="quotes-title">Quotations</h2>
+      <p class="mm-lead">Use block quotations with a separate caption or cite the name of the source inline.</p>
+      <div class="mm-typography-grid">
+        <div class="mm-typography-sample mm-type">
+          <figure>
+            <blockquote><p>Keep the build repeatable, and keep the result easy to inspect.</p></blockquote>
+            <figcaption>Example from the <cite>Marmotte Build Notes</cite>.</figcaption>
+          </figure>
+          <p>The note calls the build output <q>the record of what ran</q>.</p>
+        </div>
+        <mm-code-window class="mm-window" copyable>
+          <div class="mm-bar"><span>HTML</span><button type="button" hidden>Copy</button></div>
+          <pre tabindex="0" aria-label="Quotations HTML"><code>&lt;div class="mm-type"&gt;
+  &lt;figure&gt;
+    &lt;blockquote&gt;&lt;p&gt;Keep the build repeatable, and keep the result easy to inspect.&lt;/p&gt;&lt;/blockquote&gt;
+    &lt;figcaption&gt;Example from the &lt;cite&gt;Marmotte Build Notes&lt;/cite&gt;.&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;p&gt;The note calls the build output &lt;q&gt;the record of what ran&lt;/q&gt;.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        </mm-code-window>
+      </div>
+    </section>
+    <section class="mm-typography-section" id="technical" aria-labelledby="technical-title">
+      <h2 id="technical-title">Code, keys and output</h2>
+      <p class="mm-lead">Code, keyboard shortcuts and program output stay distinct. Long code lines scroll inside their own block.</p>
+      <div class="mm-typography-grid">
+        <div class="mm-typography-sample mm-type">
+          <p>Run <code>dotnet test</code> or press <kbd>Ctrl</kbd> + <kbd>Enter</kbd>. Look for <samp>Build succeeded</samp>.</p>
+          <pre tabindex="0" aria-label="Build command"><code>dotnet build src/Marmotte.Build.Samples/Marmotte.Build.Samples.csproj --configuration Release
+          dotnet test --no-build</code></pre>
+        </div>
+        <mm-code-window class="mm-window" copyable>
+          <div class="mm-bar"><span>HTML</span><button type="button" hidden>Copy</button></div>
+          <pre tabindex="0" aria-label="Code, keys and output HTML"><code>&lt;div class="mm-type"&gt;
+  &lt;p&gt;Run &lt;code&gt;dotnet test&lt;/code&gt; or press &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;Enter&lt;/kbd&gt;. Look for &lt;samp&gt;Build succeeded&lt;/samp&gt;.&lt;/p&gt;
+  &lt;pre tabindex="0" aria-label="Build command"&gt;&lt;code&gt;dotnet build src/Marmotte.Build.Samples/Marmotte.Build.Samples.csproj --configuration Release
+  dotnet test --no-build&lt;/code&gt;&lt;/pre&gt;
+&lt;/div&gt;</code></pre>
+        </mm-code-window>
+      </div>
+    </section>
+    <section class="mm-typography-section" aria-labelledby="usage-title">
+      <h2 id="usage-title">Use it in your project</h2>
+      <div class="mm-type">
+        <p>Load <code>kit/typography.css</code> and use <code>class="mm-type"</code> around prose inside a Marmotte surface (<code>.mm-site</code>). Go and Rust can render this same HTML; the typography itself does not need JavaScript. The catalogue only uses JavaScript for the Copy buttons.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="mm-container mm-footer"><span>Marmotte.DesignSystem</span><a href="../index.html">Visual guide</a></footer>
+</body>
+</html>

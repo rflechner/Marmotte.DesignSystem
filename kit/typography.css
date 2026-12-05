@@ -1,0 +1,72 @@
+@import url("./marmotte.css");
+
+/* Opt in around rich prose. The surrounding UI keeps its original styles. */
+.mm-site .mm-type {
+  --mm-type-muted: var(--mm-mist);
+  --mm-type-link: var(--mm-teal);
+  --mm-type-link-hover: var(--mm-teal-hover);
+  --mm-type-accent: var(--mm-gold);
+  --mm-type-code-bg: var(--mm-deep);
+  --mm-type-code-text: var(--mm-snow);
+  min-inline-size: 0;
+  max-inline-size: var(--mm-type-measure, 68ch);
+  overflow-wrap: anywhere;
+}
+.mm-site :is(.mm-paper .mm-type, .mm-type.mm-paper) {
+  --mm-type-muted: #486469;
+  --mm-type-link: var(--mm-pine);
+  --mm-type-link-hover: #055a53;
+  --mm-type-accent: var(--mm-pine);
+  --mm-type-code-bg: #e8eee1;
+  --mm-type-code-text: var(--mm-ink);
+}
+.mm-site .mm-type > :where(* + *) { margin-block-start: .85em; }
+.mm-site .mm-type :where(h1, h2, h3, h4, h5, h6, .mm-type-h1, .mm-type-h2, .mm-type-h3, .mm-type-h4, .mm-type-h5, .mm-type-h6) {
+  margin-block-end: 0;
+  line-height: 1.16;
+  font-weight: 730;
+  letter-spacing: -.025em;
+}
+.mm-site .mm-type :is(h1, .mm-type-h1) { font-size: clamp(2.15rem, 5vw, 4rem); letter-spacing: -.045em; }
+.mm-site .mm-type :is(h2, .mm-type-h2) { font-size: clamp(1.7rem, 3.4vw, 3rem); letter-spacing: -.04em; }
+.mm-site .mm-type :is(h3, .mm-type-h3) { font-size: 1.35rem; }
+.mm-site .mm-type :is(h4, .mm-type-h4) { font-size: 1.125rem; }
+.mm-site .mm-type :is(h5, .mm-type-h5) { font-size: 1rem; }
+.mm-site .mm-type :is(h6, .mm-type-h6) { font-size: .9rem; }
+.mm-site .mm-type :is(.mm-type-lead, .mm-lead) { max-inline-size: 52ch; color: var(--mm-type-muted); font-size: 1.2rem; }
+.mm-site .mm-type :where(small, figcaption, .mm-type-muted) { color: var(--mm-type-muted); font-size: .875rem; }
+.mm-site .mm-type :where(a) { color: var(--mm-type-link); text-decoration: underline; text-underline-offset: .2em; }
+.mm-site .mm-type :where(a:hover) { color: var(--mm-type-link-hover); text-decoration-thickness: .14em; }
+.mm-site .mm-type :where(mark) { padding-inline: .18em; border-radius: .2em; background: var(--mm-gold); color: var(--mm-ink); }
+.mm-site .mm-type :where(abbr[title]) { text-decoration: underline dotted; text-underline-offset: .17em; }
+.mm-site .mm-type :where(ul, ol) { margin-block-end: 0; padding-inline-start: 1.3em; }
+.mm-site .mm-type :where(li + li, dt:not(:first-child)) { margin-block-start: .3em; }
+.mm-site .mm-type :where(li)::marker { color: var(--mm-type-accent); }
+.mm-site .mm-type :where(dt) { font-weight: 700; }
+.mm-site .mm-type :where(dd) { margin-inline-start: 1.15em; }
+.mm-site .mm-type :where(blockquote) {
+  margin-inline: 0;
+  margin-block-end: 0;
+  padding-inline-start: 1em;
+  border-inline-start: .2rem solid var(--mm-type-accent);
+}
+.mm-site .mm-type :where(blockquote + figcaption) { margin-block-start: .65em; }
+.mm-site .mm-type :where(code, kbd, samp) { font: .9em/1.5 var(--mm-mono); color: var(--mm-type-code-text); }
+.mm-site .mm-type :where(:not(pre) > code, kbd, samp) {
+  padding: .12em .3em;
+  border: 1px solid var(--mm-line);
+  border-radius: .25em;
+  background: var(--mm-type-code-bg);
+}
+.mm-site .mm-type :where(pre) {
+  max-inline-size: 100%;
+  overflow: auto;
+  padding: .8rem 1rem;
+  background: var(--mm-type-code-bg);
+  border: 1px solid var(--mm-line);
+  border-radius: var(--mm-radius);
+  color: var(--mm-type-code-text);
+  tab-size: 2;
+  overflow-wrap: normal;
+}
+.mm-site .mm-type :where(hr) { border: 0; border-top: 1px solid var(--mm-line); }
