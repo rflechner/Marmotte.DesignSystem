@@ -16,3 +16,49 @@ mm-date-range [data-range-error]:empty { margin: 0; }
 .mm-date-catalogue { margin-top: 1.25rem; }
 .mm-date-demo-form { display: grid; gap: .75rem; }
 .mm-date-demo-form output:empty { display: none; }
+
+.mm-calendar-fields { display: grid; gap: .55rem; }
+.mm-calendar-anchor { position: relative; display: flex; align-items: stretch; gap: .45rem; }
+.mm-calendar-anchor:has(.mm-calendar-trigger[aria-expanded=true]) { z-index: var(--mm-select-z-index, 10); }
+.mm-site .mm-calendar-trigger { min-height: 2.75rem; padding: .3rem .6rem; }
+.mm-calendar-panel {
+  position: absolute;
+  inset-block-start: calc(100% + .35rem);
+  inset-inline-start: 0;
+  inline-size: min(100%, 22rem);
+  max-block-size: var(--mm-calendar-room, 24rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: .5rem;
+  color: var(--mm-control-ink);
+  background: var(--mm-control-bg);
+  border: 1px solid var(--mm-control-border);
+  border-radius: var(--mm-radius);
+  box-shadow: 0 .45rem 1.4rem #0005;
+}
+.mm-calendar-panel[hidden] { display: none; }
+[data-above] > .mm-calendar-panel { inset-block-start: auto; inset-block-end: calc(100% + .35rem); }
+.mm-calendar-header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .25rem; }
+.mm-calendar-title { text-align: center; font-weight: 700; }
+.mm-calendar-grid { inline-size: 100%; table-layout: fixed; border-spacing: 0 .1rem; text-align: center; }
+.mm-calendar-grid th { color: var(--mm-control-muted); font-weight: 650; font-size: .75rem; white-space: nowrap; overflow: hidden; }
+.mm-calendar-grid td { padding: .08rem; }
+.mm-calendar-day, .mm-calendar-nav {
+  min-block-size: 2.55rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--mm-radius);
+  cursor: pointer;
+}
+.mm-calendar-day { inline-size: 100%; padding: 0; font-size: .9rem; }
+.mm-calendar-nav { inline-size: 2.55rem; padding: 0; font-size: 1.35rem; }
+.mm-calendar-panel :is(button:focus-visible) { outline: 2px solid var(--mm-control-focus); outline-offset: -2px; }
+.mm-calendar-panel :is(button:hover:not(:disabled), .mm-calendar-day[aria-current=date]) { border-color: var(--mm-control-accent); }
+.mm-site .mm-calendar-panel [aria-selected=true] button { background: var(--mm-control-accent); color: var(--mm-deep); font-weight: 750; }
+.mm-site .mm-paper .mm-calendar-panel [aria-selected=true] button { color: white; }
+.mm-calendar-panel button:disabled { opacity: .48; cursor: not-allowed; }
+@media (max-width: 24rem) {
+  .mm-calendar-panel { padding-inline: .25rem; }
+}

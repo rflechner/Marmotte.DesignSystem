@@ -23,7 +23,8 @@ test("Date & Time: native precision, form values and period validation", async (
     await single("month").getByLabel("Month", { exact: true }).selectOption("02");
     await single("date").getByLabel("Date", { exact: true }).fill("2028-02-29");
     await single("time").getByLabel("Time", { exact: true }).fill("07:45");
-    await single("datetime-local").getByLabel("Local date and time").fill("2028-02-29T07:45");
+    await single("datetime-local").getByLabel("Local date and time", { exact: true }).fill("2028-02-29");
+    await single("datetime-local").getByLabel("Local date and time (time)", { exact: true }).fill("07:45");
     for (const [mode, expected] of [
       ["year", "2035"], ["month", "2028-02"], ["date", "2028-02-29"],
       ["time", "07:45"], ["datetime-local", "2028-02-29T07:45"],
@@ -50,11 +51,18 @@ test("Date & Time: native precision, form values and period validation", async (
       const section = page.locator('[aria-labelledby="range-' + mode + '-title"]');
       const end = section.getByLabel("End", { exact: true });
       const error = section.locator("[data-range-error]");
-      await end.fill(before);
+      const fill = async value => {
+        if (mode === "datetime-local") {
+          const [date, time] = value.split("T");
+          await end.fill(date);
+          await section.getByLabel("End (time)", { exact: true }).fill(time);
+        } else await end.fill(value);
+      };
+      await fill(before);
       assert.equal(await end.getAttribute("aria-invalid"), "true");
       assert.equal(await error.textContent(), "End must be on or after start.");
       assert.equal(await end.evaluate(input => input.form.checkValidity()), false);
-      await end.fill(validEnd);
+      await fill(validEnd);
       assert.equal(await end.evaluate(input => input.form.checkValidity()), true);
       assert.equal(await error.textContent(), "");
       assert.equal(await end.getAttribute("aria-invalid"), null);
@@ -71,6 +79,81 @@ test("Date & Time: native precision, form values and period validation", async (
     assert.deepEqual(await endMonth.evaluate(input => Object.fromEntries(new FormData(input.form))), {
       start_month: "12", start_year: "2026", end_month: "02", end_year: "2027",
     });
+    await page.close();
+  });
+
+  await t.test("calendar overlays the page, navigates with the keyboard and keeps values when switching mode", async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await page.goto(url.href);
+    const section = page.locator('[aria-labelledby="single-date-title"]');
+    const trigger = section.getByRole("button", { name: "Open calendar: Date" });
+    await trigger.scrollIntoViewIfNeeded();
+    const buttonTop = () => section.getByRole("button", { name: "Show value" }).evaluate(node => node.getBoundingClientRect().top + scrollY);
+    const originalTop = await buttonTop();
+    await trigger.click();
+    page.setDefaultTimeout(5000);
+    const cal = section.getByRole("dialog");
+    assert.equal(await cal.getByRole("grid").isVisible(), true);
+    assert.equal(await buttonTop(), originalTop);
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.date), "2026-12-05");
+    await page.keyboard.press("ArrowRight");
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.date), "2026-12-06");
+    await page.keyboard.press("Enter");
+    assert.equal(await cal.isVisible(), false);
+    assert.equal(await trigger.evaluate(node => node === document.activeElement), true);
+    assert.equal(await section.getByLabel("Date", { exact: true }).inputValue(), "2026-12-06");
+
+    await trigger.click();
+    await cal.getByRole("button", { name: "Next month" }).click();
+    assert.equal(await cal.getByRole("grid").getAttribute("aria-labelledby") !== null, true);
+    await cal.locator('[data-date="2027-01-08"]').click();
+    assert.equal(await section.getByLabel("Date", { exact: true }).inputValue(), "2027-01-08");
+
+    const toggle = page.getByRole("checkbox", { name: "Use the native calendar" });
+    await toggle.check();
+    await trigger.waitFor({ state: "hidden" });
+    const native = section.getByLabel("Date", { exact: true });
+    assert.equal(await native.getAttribute("type"), "date");
+    assert.equal(await native.inputValue(), "2027-01-08");
+    const datetime = page.locator('[aria-labelledby="single-datetime-local-title"]');
+    const nativeDatetime = datetime.getByLabel("Local date and time", { exact: true });
+    await nativeDatetime.fill("2028-02-29T17:15");
+    await toggle.uncheck();
+    await trigger.waitFor();
+    assert.equal(await section.getByLabel("Date", { exact: true }).getAttribute("type"), "text");
+    assert.equal(await section.getByLabel("Date", { exact: true }).inputValue(), "2027-01-08");
+    assert.equal(await datetime.getByLabel("Local date and time", { exact: true }).inputValue(), "2028-02-29");
+    assert.equal(await datetime.getByLabel("Local date and time (time)", { exact: true }).inputValue(), "17:15");
+
+    await section.getByLabel("Date", { exact: true }).fill("2027-02-29");
+    assert.equal(await section.locator("form").evaluate(node => node.checkValidity()), false);
+    await section.getByRole("button", { name: "Reset" }).click();
+    await page.waitForFunction(() => document.querySelector("#single-date").value === "2026-12-05");
+
+    const range = page.locator('[aria-labelledby="range-date-title"]');
+    const end = range.getByLabel("End", { exact: true });
+    const data = () => range.locator("form").evaluate(node => [...new FormData(node)]);
+    const valid = () => range.locator("form").evaluate(node => node.checkValidity());
+    const backwards = [["start", "2026-12-05"], ["end", "2026-12-01"]];
+    await end.fill("2026-12-01");
+    assert.deepEqual(await data(), backwards);
+    assert.equal(await valid(), false);
+    await toggle.check();
+    assert.deepEqual(await data(), backwards);
+    assert.equal(await valid(), false);
+    await toggle.uncheck();
+    assert.deepEqual(await data(), backwards);
+    assert.equal(await valid(), false);
+    const endTrigger = range.getByRole("button", { name: "Open calendar: End" });
+    await endTrigger.click();
+    await page.keyboard.press("Escape");
+    assert.equal(await endTrigger.evaluate(node => node === document.activeElement), true);
+    await endTrigger.click();
+    await range.getByRole("dialog").locator('[data-date="2026-12-08"]').click();
+    assert.deepEqual(await data(), [["start", "2026-12-05"], ["end", "2026-12-08"]]);
+    assert.equal(await valid(), true);
+    assert.equal(await range.locator("[data-range-error]").textContent(), "");
+
     await page.close();
   });
 
