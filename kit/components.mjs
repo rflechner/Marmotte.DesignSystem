@@ -624,12 +624,56 @@ class MmMultiSelect extends MarmotteElement {
   }
 }
 
+class MmSlider extends MarmotteElement {
+  connectedCallback() {
+    super.connectedCallback();
+    this.sliderForm = this.range?.form;
+    this.sliderForm?.addEventListener("reset", this.afterReset);
+    this.refresh();
+  }
+  disconnectedCallback() {
+    this.sliderForm?.removeEventListener("reset", this.afterReset);
+  }
+  setup() {
+    this.range = this.querySelector('input[type="range"]');
+    if (!this.range) return;
+    this.readout = this.querySelector("[data-slider-value]");
+    if (!this.readout) {
+      this.readout = document.createElement("span");
+      this.readout.setAttribute("data-slider-value", "");
+      this.append(this.readout);
+    }
+    this.readout.setAttribute("aria-hidden", "true");
+    this.readout.hidden = false;
+    this.range.addEventListener("input", () => this.refresh());
+    this.range.addEventListener("change", () => this.refresh());
+    this.afterReset = () => requestAnimationFrame(() => this.refresh());
+  }
+  get value() { return this.range?.value ?? this.querySelector('input[type="range"]')?.value ?? ""; }
+  set value(value) {
+    const range = this.range ?? this.querySelector('input[type="range"]');
+    if (range) range.value = value;
+    this.refresh();
+  }
+  refresh() {
+    if (this.readout) this.readout.textContent = this.range.value;
+  }
+}
+
+class MmSpinner extends MarmotteElement {
+  setup() {
+    if (!this.hasAttribute("role")) this.setAttribute("role", "status");
+    if (!this.textContent.trim()) this.append("Loading…");
+  }
+}
+
 const components = {
   "mm-wordmark": MmWordmark, "mm-button": MmButton, "mm-card": MmCard, "mm-badge": MmBadge,
   "mm-code-window": MmCodeWindow, "mm-alert": MmAlert, "mm-text-field": MmTextField, "mm-tabs": MmTabs,
   "mm-dialog": MmDialog, "mm-empty-state": MmEmptyState, "mm-progress": MmProgress,
   "mm-toast-region": MmToastRegion, "mm-select": MmSelect, "mm-multi-select": MmMultiSelect,
   "mm-checkbox": MmCheckbox, "mm-radio-group": MmRadioGroup,
+  "mm-slider": MmSlider, "mm-spinner": MmSpinner,
 };
 for (const [name, definition] of Object.entries(components)) {
   if (!customElements.get(name)) customElements.define(name, definition);

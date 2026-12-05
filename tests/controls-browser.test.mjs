@@ -21,6 +21,42 @@ test("Web catalogue: control semantics and no-JavaScript fallback", async (t) =>
     await runners.getByRole("checkbox", { name: "Windows" }).check();
     assert.equal(await runners.getByRole("checkbox", { name: "Windows" }).isChecked(), true);
     assert.equal(await page.locator("mm-tabs [data-tab-panel=runs]").isVisible(), true);
+    const slider = page.getByRole("slider", { name: "Parallel jobs" });
+    await slider.press("ArrowRight");
+    assert.equal(await slider.inputValue(), "5");
+    assert.equal(await page.locator("[data-slider-value]").isVisible(), false);
+    assert.equal(await page.locator("mm-spinner").textContent(), "Loading build logs…");
+    await page.close();
+  });
+
+  await t.test("slider and spinner work in the dark catalogue at mobile width", async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await page.goto(url.href);
+    const slider = page.getByRole("slider", { name: "Parallel jobs" });
+    const readout = page.locator("[data-slider-value]");
+    await readout.waitFor();
+    assert.equal(await readout.textContent(), "4");
+    assert.equal(await readout.getAttribute("aria-hidden"), "true");
+    await slider.press("ArrowRight");
+    assert.equal(await readout.textContent(), "5");
+    assert.equal(await slider.evaluate(input => new FormData(input.form).get("parallelism")), "5");
+    const host = page.locator("mm-slider");
+    await host.evaluate(node => { node.value = 100; });
+    assert.equal(await readout.textContent(), "16");
+    await page.getByRole("button", { name: "Reset", exact: true }).click();
+    await page.waitForFunction(() => document.querySelector("[data-slider-value]").textContent === "4");
+
+    const spinner = page.locator("mm-spinner[role=status]");
+    assert.equal(await spinner.textContent(), "Loading build logs…");
+    const animation = () => spinner.evaluate(node => getComputedStyle(node, "::before").animationName);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    assert.equal(await animation(), "mm-spin");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    assert.equal(await animation(), "none");
+    assert.equal(await spinner.isVisible(), true);
+    for (const component of [host, spinner]) {
+      assert.equal(await component.evaluate(node => getComputedStyle(node).colorScheme), "dark");
+    }
     await page.close();
   });
 
@@ -32,7 +68,7 @@ test("Web catalogue: control semantics and no-JavaScript fallback", async (t) =>
     await page.locator("mm-select [role=combobox]").waitFor();
     assert.equal(await page.evaluate(() => new Set(
       [...document.querySelectorAll("*")].map(node => node.localName).filter(name => name.startsWith("mm-") && customElements.get(name)),
-    ).size), 16);
+    ).size), 18);
 
     const select = page.locator("mm-select");
     const trigger = select.getByRole("combobox", { name: "Platform" });
