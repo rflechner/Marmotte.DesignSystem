@@ -1,0 +1,101 @@
+@import url("./tokens.css");
+
+mm-data-grid {
+  --mm-grid-surface: var(--mm-surface);
+  --mm-grid-alt: var(--mm-deep);
+  --mm-grid-text: var(--mm-snow);
+  --mm-grid-line: var(--mm-line);
+  --mm-grid-control-line: #71868a;
+  --mm-grid-active: var(--mm-teal);
+  --mm-grid-active-text: var(--mm-deep);
+  --mm-grid-error: #ffa8a8;
+  --mm-grid-focus: var(--mm-gold);
+  color-scheme: dark;
+  display: block;
+  min-inline-size: 0;
+  font: 1rem/1.5 var(--mm-font);
+  color: var(--mm-grid-text);
+  container: mm-grid / inline-size;
+}
+.mm-paper mm-data-grid, mm-data-grid[surface="paper"] {
+  --mm-grid-surface: var(--mm-cream);
+  --mm-grid-alt: #f0e9db;
+  --mm-grid-text: var(--mm-ink);
+  --mm-grid-line: #b0beba;
+  --mm-grid-control-line: #667977;
+  --mm-grid-active: var(--mm-pine);
+  --mm-grid-active-text: white;
+  --mm-grid-error: #a3202a;
+  --mm-grid-focus: var(--mm-pine);
+  color-scheme: light;
+}
+mm-data-grid *, mm-data-grid *::before, mm-data-grid *::after { box-sizing: border-box; }
+mm-data-grid :is(button, input, select):focus-visible, .mm-grid-scroll:focus-visible {
+  outline: 3px solid var(--mm-grid-focus);
+  outline-offset: 3px;
+}
+.mm-grid-toolbar, .mm-grid-actions, .mm-grid-pager, .mm-grid-links, .mm-grid-mobile, .mm-grid-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  align-items: end;
+}
+.mm-grid-toolbar { margin-block: 0 1rem; }
+.mm-grid-field { display: grid; gap: .2rem; min-inline-size: 0; }
+.mm-grid-field > span { font-weight: 650; }
+.mm-grid-toolbar input, .mm-grid-toolbar select, .mm-grid-jump input, .mm-grid-editor {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: .4rem .65rem;
+  border: 1px solid var(--mm-grid-control-line);
+  border-radius: var(--mm-radius);
+  background: var(--mm-grid-surface);
+  color: inherit;
+  font: inherit;
+}
+.mm-grid-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--mm-grid-line);
+  border-radius: var(--mm-radius);
+  background: var(--mm-grid-surface);
+}
+.mm-grid-table { border-collapse: collapse; inline-size: 100%; color: inherit; }
+.mm-grid-table th, .mm-grid-table td { padding: .6rem .8rem; border-block-end: 1px solid var(--mm-grid-line); text-align: start; vertical-align: middle; }
+.mm-grid-table tbody tr:last-child > * { border-block-end: 0; }
+.mm-grid-table thead, .mm-grid-table [data-editing] { background: var(--mm-grid-alt); }
+.mm-grid-table caption { color: inherit; text-align: start; padding: .65rem .8rem; font-weight: 750; }
+.mm-grid-sort, .mm-grid-button {
+  font: inherit;
+  font-weight: 650;
+  color: inherit;
+  background: var(--mm-grid-surface);
+  border: 1px solid var(--mm-grid-control-line);
+  border-radius: var(--mm-radius);
+  min-block-size: 2.75rem;
+  padding: .35rem .7rem;
+  cursor: pointer;
+}
+.mm-grid-sort { background: transparent; padding-inline: .35rem; border-color: transparent; white-space: nowrap; }
+.mm-grid-sort:hover, .mm-grid-button:not(:disabled):hover { border-color: var(--mm-grid-active); }
+.mm-grid-button[aria-current="page"], .mm-grid-button[data-primary] {
+  background: var(--mm-grid-active);
+  color: var(--mm-grid-active-text);
+  border-color: var(--mm-grid-active);
+}
+.mm-grid-button:disabled { opacity: .6; cursor: default; }
+.mm-grid-error { color: var(--mm-grid-error); margin-block: .4rem; }
+.mm-grid-status { min-block-size: 1.5em; margin-block: .65rem; }
+.mm-grid-pager { justify-content: space-between; row-gap: 1rem; }
+.mm-grid-links, .mm-grid-mobile { gap: .35rem; align-items: center; }
+.mm-grid-links .mm-grid-button { min-inline-size: 2.75rem; }
+.mm-grid-mobile { display: none; }
+.mm-grid-gap { padding: .15rem; }
+.mm-grid-jump input { inline-size: min(8rem, 100%); }
+.mm-grid-jump .mm-grid-field { min-inline-size: 7rem; }
+.mm-grid-jump .mm-grid-error { flex-basis: 100%; }
+.mm-grid-sr { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+mm-data-grid [hidden] { display: none !important; }
+@container mm-grid (width < 43rem) {
+  .mm-grid-links { display: none; }
+  .mm-grid-mobile { display: flex; }
+}
