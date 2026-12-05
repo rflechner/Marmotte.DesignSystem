@@ -1,0 +1,18 @@
+@import url("./components.css");
+
+mm-date-picker, mm-date-range { display: block; min-inline-size: 0; }
+mm-date-picker .mm-control { min-inline-size: 0; }
+.mm-date-parts, .mm-date-range-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .75rem;
+  min-inline-size: 0;
+}
+.mm-date-parts { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.mm-date-group { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+.mm-date-group legend { padding: 0; }
+mm-date-range [data-range-invalid] { border-color: var(--mm-tone-danger); }
+mm-date-range [data-range-error]:empty { margin: 0; }
+.mm-date-catalogue { margin-top: 1.25rem; }
+.mm-date-demo-form { display: grid; gap: .75rem; }
+.mm-date-demo-form output:empty { display: none; }
