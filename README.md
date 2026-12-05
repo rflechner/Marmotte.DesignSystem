@@ -66,7 +66,7 @@ The Pages workflow adds the deployment commit SHA to local CSS and JavaScript UR
 
 ## Web Components
 
-The [component catalog](examples/components.html) and the [interactive Data Grid](examples/data-grid.html) are static pages. See the [Web controls reference](docs/web-controls.md) for markup, state and events. No bundler, package restore, framework or server-side runtime is required. Serve the `kit/` files from Go, Rust or any other HTTP server and use the same markup:
+The [component catalog](examples/components.html), [interactive Data Grid](examples/data-grid.html), and [Date & Time examples](examples/date-time.html) are static pages. See the [Web controls reference](docs/web-controls.md) for markup, state and events. No bundler, package restore, framework or server-side runtime is required. Serve the `kit/` files from Go, Rust or any other HTTP server and use the same markup:
 
 ```html
 <link rel="stylesheet" href="./kit/components.css">

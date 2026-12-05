@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071f23">
+  <title>Date &amp; Time · Marmotte.DesignSystem</title>
+  <link rel="icon" href="../kit/assets/marmotte-mascot.png">
+  <link rel="stylesheet" href="../kit/date-picker.css">
+  <script type="module" src="./date-time-demo.mjs"></script>
+</head>
+<body class="mm-site">
+  <a class="mm-skip" href="#main">Skip to content</a>
+  <header class="mm-container mm-header">
+    <a class="mm-brand" href="../index.html"><img src="../kit/assets/marmotte-mascot.png" alt=""><span>Marmotte<strong>.DesignSystem</strong></span></a>
+    <nav class="mm-nav" aria-label="Examples"><a href="./components.html">Components</a><a href="./data-grid.html">Data Grid</a><a href="./date-time.html" aria-current="page">Date &amp; Time</a></nav>
+  </header>
+  <main class="mm-container mm-section" id="main">
+    <p class="mm-eyebrow">Component examples</p>
+    <h1>Date &amp; <span class="mm-accent">Time</span></h1>
+    <p class="mm-lead">Pick exactly as much as you need: a whole year or month, a day, a time, or a range. These examples use native controls, so the calendar and clock adapt to your browser.</p>
+    <nav class="mm-nav" aria-label="On this page"><a href="#single">Single values</a><a href="#periods">Periods</a><a href="#integrations">Integrations</a></nav>
+    <section class="mm-section" id="single" aria-labelledby="single-title">
+      <h2 id="single-title">Single values</h2>
+      <div class="mm-catalogue mm-date-catalogue">
+        <section aria-labelledby="single-year-title">
+          <h3 id="single-year-title">Year</h3>
+          <p>Select an entire year without choosing a month or day.</p>
+          <form data-date-demo class="mm-date-demo-form">
+            <mm-date-picker>
+              <label class="mm-control-label" for="single-year">Year</label>
+              <input class="mm-control" id="single-year" type="number" name="value" value="2026" min="1" max="9999" step="1" required>
+            </mm-date-picker>
+            <div class="mm-specimen-actions">
+              <button class="mm-button mm-primary" type="submit">Show value</button>
+              <button class="mm-button mm-outline" type="reset">Reset</button>
+            </div>
+            <output class="mm-control-hint"></output>
+          </form>
+        </section>
+        <section aria-labelledby="single-month-title">
+          <h3 id="single-month-title">Whole month</h3>
+          <p>Select the year and month without inventing a day for the submitted value.</p>
+          <form data-date-demo class="mm-date-demo-form">
+            <mm-date-picker precision="month">
+              <fieldset class="mm-date-group">
+                <legend class="mm-control-label">Month</legend>
+                <div class="mm-date-parts">
+                  <div>
+                    <label for="single-month-month">Month</label>
+                    <select class="mm-control" name="month" id="single-month-month" data-date-month required>
+                      <option value="01">January</option>
+                      <option value="02">February</option>
+                      <option value="03">March</option>
+                      <option value="04">April</option>
+                      <option value="05">May</option>
+                      <option value="06">June</option>
+                      <option value="07">July</option>
+                      <option value="08">August</option>
+                      <option value="09">September</option>
+                      <option value="10">October</option>
+                      <option value="11">November</option>
+                      <option value="12" selected>December</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="single-month-year">Year</label>
+                    <input class="mm-control" type="number" id="single-month-year" name="year" data-date-year min="1" max="9999" step="1" value="2026" required>
+                  </div>
+                </div>
+              </fieldset>
+            </mm-date-picker>
+            <div class="mm-specimen-actions">
+              <button class="mm-button mm-primary" type="submit">Show value</button>
+              <button class="mm-button mm-outline" type="reset">Reset</button>
+            </div>
+            <output class="mm-control-hint"></output>
+          </form>
+        </section>
+        <section aria-labelledby="single-date-title">
+          <h3 id="single-date-title">Day</h3>
+          <p>Choose a calendar date with no time or timezone.</p>
+          <form data-date-demo class="mm-date-demo-form">
+            <mm-date-picker>
+              <label class="mm-control-label" for="single-date">Date</label>
+              <input class="mm-control" id="single-date" type="date" name="value" value="2026-12-05" required>
+            </mm-date-picker>
+            <div class="mm-specimen-actions">
+              <button class="mm-button mm-primary" type="submit">Show value</button>
+              <button class="mm-button mm-outline" type="reset">Reset</button>
+            </div>
+            <output class="mm-control-hint"></output>
+          </form>
+        </section>
+        <section aria-labelledby="single-time-title">
+          <h3 id="single-time-title">Time only</h3>
+          <p>Choose hours and minutes without a calendar date.</p>
+          <form data-date-demo class="mm-date-demo-form">
+            <mm-date-picker>
+              <label class="mm-control-label" for="single-time">Time</label>
+              <input class="mm-control" id="single-time" type="time" name="value" value="09:30" step="60" required>
+            </mm-date-picker>
+            <div class="mm-specimen-actions">
+              <button class="mm-button mm-primary" type="submit">Show value</button>
+              <button class="mm-button mm-outline" type="reset">Reset</button>
+            </div>
+            <output class="mm-control-hint"></output>
+          </form>
+        </section>
+        <section aria-labelledby="single-datetime-local-title">
+          <h3 id="single-datetime-local-title">Date and time</h3>
+          <p>Choose a date and time in local wall time, without a timezone.</p>
+          <form data-date-demo class="mm-date-demo-form">
+            <mm-date-picker>
+              <label class="mm-control-label" for="single-datetime-local">Local date and time</label>
+              <input class="mm-control" id="single-datetime-local" type="datetime-local" name="value" value="2026-12-05T09:30" step="60" required>
+            </mm-date-picker>
+            <div class="mm-specimen-actions">
+              <button class="mm-button mm-primary" type="submit">Show value</button>
+              <button class="mm-button mm-outline" type="reset">Reset</button>
+            </div>
+            <output class="mm-control-hint"></output>
+          </form>
+        </section>
+      </div>
+    </section>
+    <section class="mm-section" id="periods" aria-labelledby="periods-title">
+      <h2 id="periods-title">Periods</h2>
+      <p class="mm-lead">Start and end use the same precision. The end may equal the start, but cannot come before it.</p>
+      <div class="mm-catalogue mm-date-catalogue">
+        <section aria-labelledby="range-year-title">
+          <h3 id="range-year-title">Year period</h3>
+          <p>Choose the first and last whole years.</p>
+          <form data-date-demo class="mm-date-demo-form">
+            <mm-date-range>
+              <div class="mm-date-range-fields">
+                <mm-date-picker data-range-start>
+                  <label class="mm-control-label" for="start-year">Start</label>
+                  <input class="mm-control" id="start-year" type="number" name="start" value="2026" min="1" max="9999" step="1" required>
+                </mm-date-picker>
+                <mm-date-picker data-range-end>
+                  <label class="mm-control-label" for="end-year">End</label>
+                  <input class="mm-control" id="end-year" type="number" name="end" value="2027" min="1" max="9999" step="1" required aria-describedby="error-year">
+                </mm-date-picker>
+              </div>
+              <p id="error-year" class="mm-control-error" data-range-error role="status"></p>
+            </mm-date-range>
+            <div class="mm-specimen-actions">
+              <button class="mm-button mm-primary" type="submit">Show value</button>
+              <button class="mm-button mm-outline" type="reset">Reset</button>
+            </div>
+            <output class="mm-control-hint"></output>
+          </form>
+        </section>
+        <section aria-labelledby="range-month-title">
+          <h3 id="range-month-title">Month period</h3>
+          <p>Choose the first and last whole months, even across a year boundary.</p>
+          <form data-date-demo class="mm-date-demo-form">
+            <mm-date-range>
+              <div class="mm-date-range-fields">
+                <mm-date-picker precision="month" data-range-start>
+                  <fieldset class="mm-date-group">
+                    <legend class="mm-control-label">Start</legend>
+                    <div class="mm-date-parts">
+                      <div>
+                        <label for="start-month-month">Month</label>
+                        <select class="mm-control" name="start_month" id="start-month-month" data-date-month required>
+                          <option value="01">January</option>
+                          <option value="02">February</option>
+                          <option value="03">March</option>
+                          <option value="04">April</option>
+                          <option value="05">May</option>
+                          <option value="06">June</option>
+                          <option value="07">July</option>
+                          <option value="08">August</option>
+                          <option value="09">September</option>
+                          <option value="10">October</option>
+                          <option value="11">November</option>
+                          <option value="12" selected>December</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label for="start-month-year">Year</label>
+                        <input class="mm-control" type="number" id="start-month-year" name="start_year" data-date-year min="1" max="9999" step="1" value="2026" required>
+                      </div>
+                    </div>
+                  </fieldset>
+                </mm-date-picker>
+                <mm-date-picker precision="month" data-range-end>
+                  <fieldset class="mm-date-group">
+                    <legend class="mm-control-label">End</legend>
+                    <div class="mm-date-parts">
+                      <div>
+                        <label for="end-month-month">Month</label>
+                        <select class="mm-control" name="end_month" id="end-month-month" data-date-month required aria-describedby="error-month">
+                          <option value="01">January</option>
+                          <option value="02" selected>February</option>
+                          <option value="03">March</option>
+                          <option value="04">April</option>
+                          <option value="05">May</option>
+                          <option value="06">June</option>
+                          <option value="07">July</option>
+                          <option value="08">August</option>
+                          <option value="09">September</option>
+                          <option value="10">October</option>
+                          <option value="11">November</option>
+                          <option value="12">December</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label for="end-month-year">Year</label>
+                        <input class="mm-control" type="number" id="end-month-year" name="end_year" data-date-year min="1" max="9999" step="1" value="2027" required>
+                      </div>
+                    </div>
+                  </fieldset>
+                </mm-date-picker>
+              </div>
+              <p id="error-month" class="mm-control-error" data-range-error role="status"></p>
+            </mm-date-range>
+            <div class="mm-specimen-actions">
+              <button class="mm-button mm-primary" type="submit">Show value</button>
+              <button class="mm-button mm-outline" type="reset">Reset</button>
+            </div>
+            <output class="mm-control-hint"></output>
+          </form>
+        </section>
+        <section aria-labelledby="range-date-title">
+          <h3 id="range-date-title">Day period</h3>
+          <p>Choose the start and end dates, without times.</p>
+          <form data-date-demo class="mm-date-demo-form">
+            <mm-date-range>
+              <div class="mm-date-range-fields">
+                <mm-date-picker data-range-start>
+                  <label class="mm-control-label" for="start-date">Start</label>
+                  <input class="mm-control" id="start-date" type="date" name="start" value="2026-12-05" required>
+                </mm-date-picker>
+                <mm-date-picker data-range-end>
+                  <label class="mm-control-label" for="end-date">End</label>
+                  <input class="mm-control" id="end-date" type="date" name="end" value="2026-12-08" required aria-describedby="error-date">
+                </mm-date-picker>
+              </div>
+              <p id="error-date" class="mm-control-error" data-range-error role="status"></p>
+            </mm-date-range>
+            <div class="mm-specimen-actions">
+              <button class="mm-button mm-primary" type="submit">Show value</button>
+              <button class="mm-button mm-outline" type="reset">Reset</button>
+            </div>
+            <output class="mm-control-hint"></output>
+          </form>
+        </section>
+        <section aria-labelledby="range-time-title">
+          <h3 id="range-time-title">Time window</h3>
+          <p>Choose two times on the same day. For an overnight period, use dates and times.</p>
+          <form data-date-demo class="mm-date-demo-form">
+            <mm-date-range>
+              <div class="mm-date-range-fields">
+                <mm-date-picker data-range-start>
+                  <label class="mm-control-label" for="start-time">Start</label>
+                  <input class="mm-control" id="start-time" type="time" name="start" value="09:30" step="60" required>
+                </mm-date-picker>
+                <mm-date-picker data-range-end>
+                  <label class="mm-control-label" for="end-time">End</label>
+                  <input class="mm-control" id="end-time" type="time" name="end" value="17:00" step="60" required aria-describedby="error-time">
+                </mm-date-picker>
+              </div>
+              <p id="error-time" class="mm-control-error" data-range-error role="status"></p>
+            </mm-date-range>
+            <div class="mm-specimen-actions">
+              <button class="mm-button mm-primary" type="submit">Show value</button>
+              <button class="mm-button mm-outline" type="reset">Reset</button>
+            </div>
+            <output class="mm-control-hint"></output>
+          </form>
+        </section>
+        <section aria-labelledby="range-datetime-local-title">
+          <h3 id="range-datetime-local-title">Period with times</h3>
+          <p>Choose local start and end timestamps, including overnight periods.</p>
+          <form data-date-demo class="mm-date-demo-form">
+            <mm-date-range>
+              <div class="mm-date-range-fields">
+                <mm-date-picker data-range-start>
+                  <label class="mm-control-label" for="start-datetime-local">Start</label>
+                  <input class="mm-control" id="start-datetime-local" type="datetime-local" name="start" value="2026-12-05T22:00" step="60" required>
+                </mm-date-picker>
+                <mm-date-picker data-range-end>
+                  <label class="mm-control-label" for="end-datetime-local">End</label>
+                  <input class="mm-control" id="end-datetime-local" type="datetime-local" name="end" value="2026-12-06T06:00" step="60" required aria-describedby="error-datetime-local">
+                </mm-date-picker>
+              </div>
+              <p id="error-datetime-local" class="mm-control-error" data-range-error role="status"></p>
+            </mm-date-range>
+            <div class="mm-specimen-actions">
+              <button class="mm-button mm-primary" type="submit">Show value</button>
+              <button class="mm-button mm-outline" type="reset">Reset</button>
+            </div>
+            <output class="mm-control-hint"></output>
+          </form>
+        </section>
+      </div>
+    </section>
+    <section class="mm-section" id="integrations" aria-labelledby="integrations-title">
+      <h2 id="integrations-title">Integrations</h2>
+      <div class="mm-catalogue mm-date-catalogue">
+        <section><h3>Web Components</h3><p>Available now. Serve <code>kit/date-picker.css</code> and <code>kit/date-picker.mjs</code> and keep the labeled HTML controls inside each component.</p></section>
+        <section><h3>Go</h3><p>Use the same HTML in templates. Read the named values from the submitted form; a Go-specific example can be added here.</p></section>
+        <section><h3>Rust</h3><p>Serve the same assets and bind the named form fields in your web framework; a Rust-specific example can be added here.</p></section>
+        <section><h3>Blazor</h3><p>Reserved for a future wrapper. This page does not require .NET.</p></section>
+      </div>
+    </section>
+  </main>
+  <footer class="mm-container mm-footer"><span>Marmotte.DesignSystem</span><a href="../index.html">Visual guide</a></footer>
+</body>
+</html>

@@ -93,3 +93,33 @@ is still disabled; remove the attribute instead.
 
 Components do not require a framework or build step. Project-specific markup templates
 and framework wrappers are not part of this Web library.
+
+## Date and time
+
+The [Date & Time example page](../examples/date-time.html) demonstrates years,
+whole months, calendar dates, times, local date-times, and a range for each.
+For these controls, serve `kit/date-picker.css` (it includes the base component
+styles) and load `kit/date-picker.mjs` as a module.
+
+- Wrap the labeled native field in `mm-date-picker`. Use a numeric input
+  bounded to whole years, or a `date`, `time`, or `datetime-local` input.
+  These fields retain their standard form values and browser UI. Set bounds,
+  precision and `required` on the native controls.
+- For a whole month, set `precision="month"` and supply a numeric
+  `[data-date-year]` field and a `[data-date-month]` select with values
+  `01` to `12`. The two named fields submit separately. The picker's
+  read-only `value` also provides a combined `YYYY-MM` when both are valid.
+- A `mm-date-range` contains two pickers with the same precision, marked
+  `data-range-start` and `data-range-end`. Provide a `[data-range-error]`
+  element with a unique ID and `role="status"`, and connect it to the first
+  end control with `aria-describedby`. The enhancer uses that control's
+  custom validity for reversed ranges. Equal endpoints are valid. Localize
+  the ordering message using `error-message`; call `range.refresh()` after
+  setting values directly in JavaScript without events.
+- Time-only ranges are same-day. Use a date-time range when crossing
+  midnight. A local date-time carries no offset or timezone; if treating it
+  as a real instant, collect the timezone separately and resolve it on the
+  server. Do not convert a date-only value to a timestamp to represent a day.
+- With JavaScript disabled, normal native fields still submit, but
+  cross-field validation only happens on the server. Always validate
+  range ordering, field bounds, and business rules at the receiving endpoint.
