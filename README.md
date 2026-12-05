@@ -60,6 +60,10 @@ The hero loads the contour artwork automatically. Both it and the mascot can als
 
 Keep the [BSD 3-Clause license](LICENSE) with redistributed copies.
 
+## GitHub Pages cache
+
+The Pages workflow adds the deployment commit SHA to local CSS and JavaScript URLs in the generated site, including stylesheet and module imports. Browsers can keep caching assets, but fresh HTML points to the new revision. The source toolkit and its relative paths are unchanged for Go, Rust, and other hosts.
+
 ## Web Components
 
 The [component catalog](examples/components.html) and the [interactive Data Grid](examples/data-grid.html) are static pages. See the [Web controls reference](docs/web-controls.md) for markup, state and events. No bundler, package restore, framework or server-side runtime is required. Serve the `kit/` files from Go, Rust or any other HTTP server and use the same markup:
