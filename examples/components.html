@@ -107,6 +107,23 @@ dotnet test --no-build</code></pre>
           <a class="mm-button mm-outline" href="./data-grid.html">See all builds</a>
         </mm-empty-state>
       </section>
+      <section aria-labelledby="slider-heading">
+        <h2 id="slider-heading">Slider</h2>
+        <form>
+          <mm-slider>
+            <div class="mm-slider-heading">
+              <label class="mm-control-label" for="parallelism">Parallel jobs</label>
+              <span data-slider-value hidden></span>
+            </div>
+            <input id="parallelism" type="range" name="parallelism" min="1" max="16" step="1" value="4">
+          </mm-slider>
+          <button class="mm-button mm-outline" type="reset">Reset</button>
+        </form>
+      </section>
+      <section aria-labelledby="spinner-heading">
+        <h2 id="spinner-heading">Spinner</h2>
+        <mm-spinner role="status">Loading build logs…</mm-spinner>
+      </section>
       <section aria-labelledby="progress-heading">
         <h2 id="progress-heading">Progress</h2>
         <mm-progress class="mm-progress" value="60" max="100">

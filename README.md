@@ -74,7 +74,7 @@ Serve `.mjs` as JavaScript (for example `text/javascript`), use paths relative t
 | Group | Elements |
 | --- | --- |
 | Identity and content | `mm-wordmark`, `mm-button`, `mm-card`, `mm-badge`, `mm-code-window`, `mm-alert` |
-| Interaction and feedback | `mm-text-field`, `mm-tabs`, `mm-dialog`, `mm-empty-state`, `mm-progress`, `mm-toast-region` |
+| Interaction and feedback | `mm-text-field`, `mm-tabs`, `mm-dialog`, `mm-empty-state`, `mm-progress`, `mm-slider`, `mm-spinner`, `mm-toast-region` |
 | Selection and data | `mm-select`, `mm-multi-select`, `mm-checkbox`, `mm-radio-group`, `mm-data-grid` |
 
 ### Data Grid

@@ -48,6 +48,31 @@ is still disabled; remove the attribute instead.
   value. Use a fieldset and legend inside `mm-radio-group`; give each distinct
   group its own radio name (also within the same form).
 
+## Slider and spinner
+
+```html
+<mm-slider>
+  <div class="mm-slider-heading">
+    <label for="parallelism">Parallel jobs</label>
+    <span data-slider-value hidden></span>
+  </div>
+  <input id="parallelism" name="parallelism" type="range" min="1" max="16" step="1" value="4">
+</mm-slider>
+<mm-spinner role="status">Loading build logs…</mm-spinner>
+```
+
+- The slider keeps the real range input, its native events, keyboard/touch
+  interaction, and form submission. The visible value updates after user input
+  and form reset; assistive technology reads the value from the input itself.
+  Read or assign `slider.value` as a string like the input's value. Assigning
+  it does not dispatch events. If writing directly to the input in JavaScript,
+  call `slider.refresh()` to update the readout.
+- Use a spinner when progress is unknown; use `mm-progress` when you can
+  measure it. Supply meaningful status text: it stays visible with reduced
+  motion or without JavaScript. For a live announcement, mount the status
+  region first, then update its text when loading begins. Hide or remove the
+  spinner when loading ends.
+
 ## Actions, disclosure, and feedback
 
 | Element | Child markup and behavior |
