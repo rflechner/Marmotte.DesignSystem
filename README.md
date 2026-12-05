@@ -59,3 +59,50 @@ The hero loads the contour artwork automatically. Both it and the mascot can als
 ```
 
 Keep the [BSD 3-Clause license](LICENSE) with redistributed copies.
+
+## Web Components
+
+The [component catalog](examples/components.html) and the [interactive Data Grid](examples/data-grid.html) are static pages. See the [Web controls reference](docs/web-controls.md) for markup, state and events. No bundler, package restore, framework or server-side runtime is required. Serve the `kit/` files from Go, Rust or any other HTTP server and use the same markup:
+
+```html
+<link rel="stylesheet" href="./kit/components.css">
+<script type="module" src="./kit/components.mjs"></script>
+```
+
+Serve `.mjs` as JavaScript (for example `text/javascript`), use paths relative to your mount point, and serve the site over HTTPS in production for browser APIs such as clipboard copy. Keep the native HTML content inside each element where shown in the catalog; the components enhance it in the light DOM.
+
+| Group | Elements |
+| --- | --- |
+| Identity and content | `mm-wordmark`, `mm-button`, `mm-card`, `mm-badge`, `mm-code-window`, `mm-alert` |
+| Interaction and feedback | `mm-text-field`, `mm-tabs`, `mm-dialog`, `mm-empty-state`, `mm-progress`, `mm-toast-region` |
+| Selection and data | `mm-select`, `mm-multi-select`, `mm-checkbox`, `mm-radio-group`, `mm-data-grid` |
+
+### Data Grid
+
+Load `kit/data-grid.css` and import `kit/data-grid.mjs` when you need the grid. Give the component a unique `rowKey` function and a column definition for each field. Sort/filter on the raw value, not on the visible badge, link or control. The example uses a fake provider with 10,000 rows and ten rows per page to exercise all 1,000 pages.
+
+```js
+grid.configure({
+  caption: 'Build runs',
+  rowKey: item => item.id,
+  items: [{ id: 1, project: 'Marmotte.Devops', status: 'Passed' }],
+  columns: [
+    { key: 'project', header: 'Project', rowHeader: true, sortable: true, searchable: true },
+    { key: 'status', header: 'Status', sortable: true, render: ({ value }) => {
+      const badge = document.createElement('mm-badge');
+      badge.setAttribute('tone', value === 'Passed' ? 'success' : 'neutral');
+      badge.textContent = value;
+      return badge;
+    } },
+  ],
+});
+```
+
+- A read renderer may return a DOM node, a string, or nothing. An editor returns an `HTMLElement`; call `setValue(newValue)` from its event handler to update the draft. Bind long-lived listeners to the cell's `signal` so they are cleaned up on rerender.
+- For inline editing, use `editable: true` or define an `edit` renderer on a column and provide `save({ key, draft, original, signal })`. Return `{ item }` for a successful save, or `{ errors: { columnKey: 'Message' } }` to keep editing. Optional `validate` returns the same field errors before saving. For nested mutable data, provide `cloneDraft` and a column-level `setValue(draft, value)` returning a new draft.
+- Use `itemsProvider(query, signal)` instead of `items` for a remote source. Return `{ items, totalCount }` after filtering, sorting and paginating. `query.pageIndex` is zero-based; `query.pageSize`, `query.sort`, `query.search` and `query.filters` are sent together. Abort stale fetches with the provided signal. The grid does not re-sort or re-filter a remote page. If loading fails after a successful result, the visible controls return to that result and its rows become read-only. Retry requests the failed query, while Reload previous results refreshes the visible query.
+- The grid uses a semantic table. Desktop pagination shows at most seven numbered/ellipsis slots and a jump field. Narrow containers show compact previous/current/next controls without dropping the jump field. Editing is explicit: save or cancel before changing the view.
+
+### Verify locally
+
+Run the pure grid tests with `node --test tests/grid-model.test.mjs`. For browser verification, serve the repository over local HTTP, install Playwright and its Chromium in your development environment, and run `node --test tests/*-browser.test.mjs`. Set `MARMOTTE_TEST_URL` to the hosted directory with a trailing slash (default `http://localhost:8000/`). To use an existing compatible Chromium binary, set `CHROMIUM_PATH`. These tools are only needed for contributors running tests; the kit and demos have no runtime package dependencies.

@@ -1,0 +1,66 @@
+# Web controls
+
+Load `components.css` (it includes the original kit stylesheet) and
+`components.mjs` as a module. The [live catalogue](../examples/components.html)
+uses real links, buttons and form controls as the children of custom elements.
+Keep those children in your markup for no-JavaScript and before-upgrade use.
+Custom-element attributes use Boolean presence semantics: `disabled="false"`
+is still disabled; remove the attribute instead.
+
+## Selection
+
+```html
+<mm-select>
+  <label for="platform">Platform</label>
+  <select id="platform" name="platform" required>
+    <option value="">Choose a platform</option>
+    <option value="linux">Linux</option>
+    <option value="windows">Windows</option>
+  </select>
+</mm-select>
+<mm-multi-select selected-label="{count} selected">
+  <fieldset>
+    <legend>Runners</legend>
+    <label><input type="checkbox" name="runner" value="linux"> Linux</label>
+    <label><input type="checkbox" name="runner" value="windows"> Windows</label>
+  </fieldset>
+</mm-multi-select>
+```
+
+- A single native select upgrades to a keyboard-operable select-only combobox and
+  stays the source of the submitted form value. The original form control remains
+  usable when JavaScript is unavailable. Already-native multiple, sized and
+  optgroup selects remain native rather than losing their behavior.
+- An empty placeholder option allows an optional choice to be cleared. Use
+  `required` for a mandatory actual selection. Supply `[data-help]` and
+  `[data-error]` when you have help or validation copy; a visible error is
+  associated with the control on enhancement.
+- Read or assign `value` on `mm-select` and `values` (an array) on
+  `mm-multi-select`. User selection raises the native change on the underlying
+  control and additionally `mm-select-change` (`{ value }`) or
+  `mm-multi-select-change` (`{ values }`). Assigning a value is silent.
+- Native checkboxes submit repeated values under the same name; read them with
+  `FormData.getAll("runner")`. Give options unique values. Both menus use the same
+  joined field-and-list anatomy; the multiple-choice list stays open when an
+  option is checked. Escape closes without changing the saved selection.
+- Wrap a label and native checkbox in `mm-checkbox`. The Boolean
+  `indeterminate` attribute indicates a mixed aggregate, not a third submitted
+  value. Use a fieldset and legend inside `mm-radio-group`; give each distinct
+  group its own radio name (also within the same form).
+
+## Actions, disclosure, and feedback
+
+| Element | Child markup and behavior |
+| --- | --- |
+| `mm-wordmark` | Provide an optional native link with class `mm-brand` and decorative image. With no supplied child, `product` and optional `href` create the brand after upgrade. |
+| `mm-button` | Wrap a real `button`; specify `type="submit"` explicitly. Variants: `primary`, `secondary`, `danger`. Adding `busy` blocks activation and keeps the label. Use a native anchor for navigation. |
+| `mm-card` / `mm-badge` / `mm-alert` / `mm-empty-state` | Supply readable content. Use `variant="paper"` on a Card, and `tone` on badges and alerts. Alerts do not announce by default; for dynamic content, opt into `announce="polite"` or `announce="urgent"` only when warranted. |
+| `mm-code-window` | A `pre > code` is the copy source. Use `caption` or author the `.mm-bar` heading. The `copyable` attribute adds copy; a denied clipboard leaves the text selectable without unnecessary markup. |
+| `mm-text-field` | Include a label and input or textarea, plus optional `[data-help]` and visible `[data-error]`. |
+| `mm-tabs` | Put buttons with `data-tab="id"` inside a named `[data-tab-list]` and pair them with children using `data-tab-panel="id"`. Hide the list in initial HTML for no-JavaScript mode, leaving the sections visible. Arrow keys move focus; Enter or Space selects. `selected` is the initial ID; `select(id)` selects and `mm-tab-change` supplies `{ id }`. |
+| `mm-dialog` | Include a native `dialog`, a title marked `data-dialog-title`, an optional `[data-dialog-open]` button, and at least one dismiss button marked `data-dialog-close="reason"`. Call `show()` and `close(reason)` programmatically. `mm-dialog-close` supplies `{ reason }`. |
+| `mm-progress` | Use a labeled native `progress` where possible. Set `value` and optional `max` on the host for managed progress; omit value on both elements for indeterminate progress. |
+| `mm-toast-region` | After upgrade, `show({ message, tone, dismissible })` adds a non-expiring notification. Use persistent inline feedback for important errors. |
+
+Components do not require a framework or build step. Project-specific markup templates
+and framework wrappers are not part of this Web library.
