@@ -113,6 +113,15 @@ styles) and load `kit/date-picker.mjs` as a module.
   Assign `"marmotte"` to switch back. Completed values survive the switch.
   The original native control remains the submitted field and works without
   JavaScript. The Date & Time demo toggles the property with a checkbox.
+- Use `disabled-dates="2026-12-25 2026-12-26"` or assign an array of ISO
+  dates to `picker.disabledDates`. The calendar dims these dates and skips
+  them in keyboard navigation. Manual entry and native mode still reject the
+  unavailable value at form validation, but the native calendar cannot mark
+  individual dates as disabled. Set `disabled-dates-message` for localized
+  validation copy. This applies to date and local date-time pickers, including
+  range endpoints; it does not prohibit a range from spanning an unavailable
+  day. Always check availability on the server. After editing a native input
+  directly in JavaScript without events, call `picker.refresh()`.
 - For a whole month, set `precision="month"` and supply a numeric
   `[data-date-year]` field and a `[data-date-month]` select with values
   `01` to `12`. The two named fields submit separately. The picker's

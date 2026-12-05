@@ -62,3 +62,7 @@ mm-date-range [data-range-error]:empty { margin: 0; }
 @media (max-width: 24rem) {
   .mm-calendar-panel { padding-inline: .25rem; }
 }
+.mm-calendar-panel .mm-calendar-day[data-unavailable] {
+  color: var(--mm-control-muted);
+  text-decoration: line-through;
+}
