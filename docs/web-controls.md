@@ -103,8 +103,16 @@ styles) and load `kit/date-picker.mjs` as a module.
 
 - Wrap the labeled native field in `mm-date-picker`. Use a numeric input
   bounded to whole years, or a `date`, `time`, or `datetime-local` input.
-  These fields retain their standard form values and browser UI. Set bounds,
+  These fields retain their standard form values. Set bounds,
   precision and `required` on the native controls.
+- Dates and local date-times use the Marmotte calendar by default, with an
+  ISO date text field and a separate native time field for date-times. The
+  calendar opens over the page, supports arrow keys, Home/End, Page Up/Down
+  (Shift to change the year), Enter, and Escape. Set `calendar="native"` or
+  assign `picker.calendar = "native"` to use the browser picker instead.
+  Assign `"marmotte"` to switch back. Completed values survive the switch.
+  The original native control remains the submitted field and works without
+  JavaScript. The Date & Time demo toggles the property with a checkbox.
 - For a whole month, set `precision="month"` and supply a numeric
   `[data-date-year]` field and a `[data-date-month]` select with values
   `01` to `12`. The two named fields submit separately. The picker's

@@ -18,8 +18,11 @@
   <main class="mm-container mm-section" id="main">
     <p class="mm-eyebrow">Component examples</p>
     <h1>Date &amp; <span class="mm-accent">Time</span></h1>
-    <p class="mm-lead">Pick exactly as much as you need: a whole year or month, a day, a time, or a range. These examples use native controls, so the calendar and clock adapt to your browser.</p>
+    <p class="mm-lead">Pick exactly as much as you need: a whole year or month, a day, a time, or a range. The Marmotte calendar is drawn in HTML and CSS. You can compare it with the browser's native picker.</p>
     <nav class="mm-nav" aria-label="On this page"><a href="#single">Single values</a><a href="#periods">Periods</a><a href="#integrations">Integrations</a></nav>
+    <div class="mm-actions" id="calendar-mode" data-calendar-mode-switch hidden>
+      <label class="mm-option-label"><input type="checkbox" data-native-calendar> Use the native calendar</label>
+    </div>
     <section class="mm-section" id="single" aria-labelledby="single-title">
       <h2 id="single-title">Single values</h2>
       <div class="mm-catalogue mm-date-catalogue">
