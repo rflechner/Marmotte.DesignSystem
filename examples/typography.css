@@ -1,0 +1,19 @@
+.mm-typography-section { padding-block-start: 2.25rem; }
+.mm-typography-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.mm-typography-sample {
+  min-inline-size: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--mm-line);
+  border-radius: var(--mm-radius);
+  background: var(--mm-deep);
+}
+.mm-typography-scale > div + div { margin-block-start: .8rem; }
+.mm-typography-scale dt { margin-block-end: .1rem; }
+.mm-typography-scale dd { margin-inline-start: 0; }
+.mm-typography-grid mm-code-window { min-inline-size: 0; }

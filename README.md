@@ -64,6 +64,10 @@ Keep the [BSD 3-Clause license](LICENSE) with redistributed copies.
 
 The Pages workflow adds the deployment commit SHA to local CSS and JavaScript URLs in the generated site, including stylesheet and module imports. Browsers can keep caching assets, but fresh HTML points to the new revision. The source toolkit and its relative paths are unchanged for Go, Rust, and other hosts.
 
+## Typography
+
+See the [typography catalogue](examples/typography.html) for live specimens and copyable HTML. Load the optional [typography stylesheet](kit/typography.css) and use `class="mm-type"` around semantic text inside `.mm-site`. It styles headings, prose, lists, quotations, links, and technical text without changing the existing UI. No JavaScript is needed.
+
 ## Web Components
 
 The [component catalog](examples/components.html), [interactive Data Grid](examples/data-grid.html), and [Date & Time examples](examples/date-time.html) are static pages. See the [Web controls reference](docs/web-controls.md) for markup, state and events. No bundler, package restore, framework or server-side runtime is required. Serve the `kit/` files from Go, Rust or any other HTTP server and use the same markup:
