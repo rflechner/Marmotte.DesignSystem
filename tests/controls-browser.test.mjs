@@ -60,6 +60,57 @@ test("Web catalogue: control semantics and no-JavaScript fallback", async (t) =>
     await page.close();
   });
 
+  await t.test("both dropdowns overlay nearby content without moving it at mobile width", async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await page.goto(url.href);
+
+    for (const selector of ["mm-select", "mm-multi-select"]) {
+      const host = page.locator(selector);
+      await host.locator(".mm-select-trigger").waitFor();
+      for (const above of [false, true]) {
+        const result = await host.evaluate((node, above) => {
+          const field = node.querySelector(".mm-select-trigger");
+          const shell = field.parentElement;
+          const panel = node.querySelector(".mm-select-panel");
+          const form = node.closest("form");
+          const submit = form.querySelector('button[type="submit"]');
+          const card = node.closest("section");
+          const next = card.nextElementSibling;
+          field.focus({ preventScroll: true });
+          const targetBottom = above ? innerHeight - 55 : innerHeight / 2;
+          scrollBy(0, field.getBoundingClientRect().bottom - targetBottom);
+          const positions = () => [field, submit, card, next].map(element => {
+            const rect = element.getBoundingClientRect();
+            return [rect.top + scrollY, rect.height];
+          });
+          const before = positions();
+          field.click();
+          const after = positions();
+          const frame = shell.getBoundingClientRect();
+          const popup = panel.getBoundingClientRect();
+          const x = popup.left + popup.width / 2;
+          const y = above ? popup.top + popup.height / 2 : submit.getBoundingClientRect().top + 8;
+          return {
+            before, after, openedAbove: shell.hasAttribute("data-above"),
+            seam: above ? frame.top - popup.bottom : popup.top - frame.bottom,
+            widthDelta: Math.abs(frame.width - popup.width),
+            hitPanel: panel.contains(document.elementFromPoint(x, y)),
+            sameDarkSurface: getComputedStyle(panel).backgroundColor === "rgb(6, 24, 28)"
+              && getComputedStyle(shell).backgroundColor === getComputedStyle(panel).backgroundColor,
+          };
+        }, above);
+        assert.equal(result.openedAbove, above, selector);
+        assert.deepEqual(result.after, result.before, "trigger, submit button and nearby cards stay put");
+        assert.ok(Math.abs(result.seam) < 2 && result.widthDelta < 2, JSON.stringify(result));
+        assert.equal(result.hitPanel, true, "the menu takes pointer input above surrounding controls");
+        assert.equal(result.sameDarkSurface, true, "the menu and field share the same dark surface");
+        await page.keyboard.press("Escape");
+        assert.equal(await host.locator(".mm-select-panel").isVisible(), false);
+      }
+    }
+    await page.close();
+  });
+
   await t.test("enhanced controls preserve form values and keyboard behavior", async () => {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     const errors = [];

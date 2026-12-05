@@ -41,8 +41,12 @@ is still disabled; remove the attribute instead.
   `mm-multi-select-change` (`{ values }`). Assigning a value is silent.
 - Native checkboxes submit repeated values under the same name; read them with
   `FormData.getAll("runner")`. Give options unique values. Both menus use the same
-  joined field-and-list anatomy; the multiple-choice list stays open when an
-  option is checked. Escape closes without changing the saved selection.
+  joined field-and-list anatomy. The panel overlays nearby content without
+  moving it and opens above the field when there is more room there. Use
+  `--mm-select-z-index` to fit the surrounding stacking order. An ancestor
+  that clips overflow can also clip the panel. The multiple-choice list stays
+  open when an option is checked. Escape closes without changing the saved
+  selection.
 - Wrap a label and native checkbox in `mm-checkbox`. The Boolean
   `indeterminate` attribute indicates a mixed aggregate, not a third submitted
   value. Use a fieldset and legend inside `mm-radio-group`; give each distinct

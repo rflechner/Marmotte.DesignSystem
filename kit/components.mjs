@@ -368,10 +368,13 @@ function makeShell() {
 
 function openPanel(shell, trigger, panel) {
   const { top, bottom } = trigger.getBoundingClientRect();
-  const viewportBottom = window.visualViewport?.height ?? document.documentElement.clientHeight;
+  const viewport = window.visualViewport;
+  const viewportTop = viewport?.offsetTop ?? 0;
+  const viewportBottom = viewportTop + (viewport?.height ?? document.documentElement.clientHeight);
   const roomBelow = viewportBottom - bottom;
-  const above = roomBelow < 180 && top > roomBelow;
-  shell.style.setProperty("--mm-option-room", `${Math.max(52, (above ? top : roomBelow) - 12)}px`);
+  const roomAbove = top - viewportTop;
+  const above = roomBelow < 180 && roomAbove > roomBelow;
+  shell.style.setProperty("--mm-option-room", `${Math.max(0, (above ? roomAbove : roomBelow) - 12)}px`);
   shell.toggleAttribute("data-above", above);
   shell.setAttribute("data-open", "");
   panel.hidden = false;
