@@ -144,3 +144,26 @@ styles) and load `kit/date-picker.mjs` as a module.
 - With JavaScript disabled, normal native fields still submit, but
   cross-field validation only happens on the server. Always validate
   range ordering, field bounds, and business rules at the receiving endpoint.
+
+## Stack Panel
+
+Use the CSS-only `mm-stack` element to arrange existing HTML without wrappers
+or a layout module. It is included via `kit/components.css`; `kit/stack.css`
+can also be loaded alone. The [layout examples](../examples/layout.html) use
+both directions with reusable HTML.
+
+- `orientation="vertical"` (default) stacks children in one column.
+  `orientation="horizontal"` arranges equal-width items and wraps as needed,
+  based on container width rather than fixed device breakpoints.
+- `gap` accepts `none`, `xs`, `sm`, `md` (default), `lg`, or `xl`:
+  0, 0.25, 0.5, 0.75, 1.25, and 2rem respectively.
+  Vertical stacks take care of direct children's block margins; set
+  `space-before` to one of the gap values on a child to replace the preceding
+  space. The first visible child does not get a leading gap.
+- For horizontal stacks, `columns="1"` through `columns="8"` sets the
+  maximum per row. `min-item="compact|regular|wide"` sets a minimum target width
+  of 8, 12 (default), or 16rem. Both constraints can be combined or used alone.
+  If even one item would be too wide, it shrinks to the container.
+- For non-standard values, set `--mm-stack-gap` or `--mm-stack-item-min` in
+  CSS. Keep semantic HTML inside each layout item; layout does not change DOM
+  or keyboard order.

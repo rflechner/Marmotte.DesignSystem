@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071f23">
+  <title>Layout · Marmotte.DesignSystem</title>
+  <link rel="icon" href="../kit/assets/marmotte-mascot.png">
+  <link rel="stylesheet" href="../kit/components.css">
+  <script type="module" src="../kit/components.mjs"></script>
+</head>
+<body class="mm-site">
+  <a class="mm-skip" href="#main">Skip to content</a>
+  <header class="mm-container mm-header">
+    <a class="mm-brand" href="../index.html"><img src="../kit/assets/marmotte-mascot.png" alt=""><span>Marmotte<strong>.DesignSystem</strong></span></a>
+    <nav class="mm-nav" aria-label="Examples"><a href="./components.html">Components</a><a href="./layout.html" aria-current="page">Layout</a><a href="./typography.html">Typography</a></nav>
+  </header>
+  <main class="mm-container mm-section" id="main">
+    <p class="mm-eyebrow">Design foundations</p>
+    <h1>Stack Panel</h1>
+    <p class="mm-lead">Put elements in a column or in responsive rows using just HTML attributes. Load the stylesheet once; there is no layout JavaScript.</p>
+    <nav class="mm-nav mm-actions" aria-label="On this page"><a href="#rows">Responsive rows</a><a href="#column">Column spacing</a><a href="#attributes">Attributes</a></nav>
+
+    <section class="mm-section" id="rows" aria-labelledby="rows-title">
+      <mm-stack gap="lg">
+        <h2 id="rows-title">Up to three per row</h2>
+        <p>These cards wrap to two or one per row as the space gets narrower. They never exceed three per row.</p>
+        <mm-stack orientation="horizontal" columns="3" min-item="regular" gap="md" data-stack-rows>
+          <div class="mm-card"><h3>01 · Restore</h3><p>Resolve project dependencies.</p></div>
+          <div class="mm-card"><h3>02 · Build</h3><p>Compile in Release mode.</p></div>
+          <div class="mm-card"><h3>03 · Test</h3><p>Run the test suite.</p></div>
+          <div class="mm-card"><h3>04 · Pack</h3><p>Produce the artifacts.</p></div>
+          <div class="mm-card"><h3>05 · Verify</h3><p>Check the package contents.</p></div>
+          <div class="mm-card"><h3>06 · Publish</h3><p>Ship after verification.</p></div>
+        </mm-stack>
+        <mm-code-window class="mm-window" copyable>
+          <div class="mm-bar"><span>HTML</span><button type="button" hidden>Copy</button></div>
+          <pre tabindex="0" aria-label="Responsive rows HTML"><code>&lt;mm-stack orientation="horizontal" columns="3" min-item="regular" gap="md"&gt;
+  &lt;div&gt;Restore&lt;/div&gt;
+  &lt;div&gt;Build&lt;/div&gt;
+  &lt;div&gt;Test&lt;/div&gt;
+  &lt;div&gt;Pack&lt;/div&gt;
+&lt;/mm-stack&gt;</code></pre>
+        </mm-code-window>
+      </mm-stack>
+    </section>
+
+    <section class="mm-section" id="column" aria-labelledby="column-title">
+      <mm-stack gap="lg">
+        <h2 id="column-title">Vertical rhythm</h2>
+        <p>This stack normally uses a small gap. One item requests more space before it to mark a change of topic.</p>
+        <mm-stack orientation="vertical" gap="sm" data-stack-column>
+          <div class="mm-card">Project name</div>
+          <div class="mm-card">Source branch</div>
+          <div class="mm-card" space-before="xl">Advanced settings</div>
+          <div class="mm-card">Artifact retention</div>
+        </mm-stack>
+        <mm-code-window class="mm-window" copyable>
+          <div class="mm-bar"><span>HTML</span><button type="button" hidden>Copy</button></div>
+          <pre tabindex="0" aria-label="Vertical spacing HTML"><code>&lt;mm-stack orientation="vertical" gap="sm"&gt;
+  &lt;div&gt;Project name&lt;/div&gt;
+  &lt;div&gt;Source branch&lt;/div&gt;
+  &lt;div space-before="xl"&gt;Advanced settings&lt;/div&gt;
+  &lt;div&gt;Artifact retention&lt;/div&gt;
+&lt;/mm-stack&gt;</code></pre>
+        </mm-code-window>
+      </mm-stack>
+    </section>
+
+    <section class="mm-section" id="attributes" aria-labelledby="attributes-title">
+      <mm-stack gap="lg">
+        <h2 id="attributes-title">Attributes</h2>
+        <mm-stack orientation="horizontal" columns="2" min-item="wide" gap="md">
+          <div class="mm-card"><h3>Orientation</h3><p><code>vertical</code> (default) or <code>horizontal</code>.</p></div>
+          <div class="mm-card"><h3>Spacing</h3><p><code>gap</code>: <code>none</code>, <code>xs</code>, <code>sm</code>, <code>md</code> (default), <code>lg</code> or <code>xl</code>. Override one vertical gap with <code>space-before</code> on the following item.</p></div>
+          <div class="mm-card"><h3>Maximum per row</h3><p><code>columns</code>: <code>1</code> to <code>8</code>, optional. The available width can always reduce this count.</p></div>
+          <div class="mm-card"><h3>Minimum item width</h3><p><code>min-item</code>: <code>compact</code> (8rem), <code>regular</code> (12rem, default) or <code>wide</code> (16rem). Omit <code>columns</code> to wrap based on width alone.</p></div>
+        </mm-stack>
+        <p><code>kit/components.css</code> includes the Stack Panel. To use it by itself, load <code>kit/stack.css</code>. The element works with native HTML and can be nested.</p>
+      </mm-stack>
+    </section>
+  </main>
+  <footer class="mm-container mm-footer"><span>Marmotte.DesignSystem</span><a href="../index.html">Visual guide</a></footer>
+</body>
+</html>
