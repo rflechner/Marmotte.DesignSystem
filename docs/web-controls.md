@@ -191,3 +191,27 @@ Escape Markdown when embedding it into HTML from a server template; for dynamica
 - **Offsets**: use `--mm-markdown-scroll-offset` to adjust the landing space for heading jumps, `--mm-markdown-sticky-top` for a fixed toolbar, and `--mm-markdown-z-index` when coordinating overlays.
 
 The vendored [markdown-it](https://github.com/markdown-it/markdown-it) parser supports CommonMark plus tables and strikethrough. The parser runs in the browser, with raw HTML disabled, no automatic linkification, and no remote image requests (image syntax renders only its alt text). Rendering doesn't fetch a document; passing Markdown from a URL is the application's responsibility. The bundled ESM is the upstream browser distribution with its source-map reference removed; see `kit/vendor/markdown-it.LICENSE` for notices.
+
+## Side Navigation
+
+Load `kit/side-nav.css` and `kit/side-nav.mjs`. Place one semantic `nav` directly inside `mm-side-nav`. For a two-column layout without custom CSS, use `mm-side-layout` with that sidebar followed by one content element:
+
+```html
+<mm-side-layout>
+  <mm-side-nav label="Project menu">
+    <nav aria-label="Project">
+      <a href="/overview" aria-current="page">Overview</a>
+      <a href="/settings">Settings</a>
+    </nav>
+  </mm-side-nav>
+  <main>Project content</main>
+</mm-side-layout>
+```
+
+- **Wide screens:** sidebar is visible and sticky; the optional layout reserves a column. **Narrow screens:** the hamburger opens the same navigation in a modal drawer above the page. The background cannot be interacted with while open. In the layout helper the trigger stays within reach while the content scrolls.
+- **Configuration:** default breakpoint is a viewport width of `48rem`. Set `breakpoint="900"` to override it in pixels (320–2400). Set `side="end"` to use the trailing edge instead of the leading edge. Set `label` and `close-label` to localize the controls. Apply `aria-current="page"` or `aria-current="location"` to the appropriate link from your application.
+- **Styling:** `--mm-side-width` changes the desktop column, `--mm-side-drawer-width` the mobile panel, `--mm-side-sticky-top` the sticky top offset and `--mm-side-layout-gap` the layout spacing. The sidebar can also be used without the layout helper.
+- **Dismissal:** a normal link, Escape, the close button or an outside tap closes the drawer. Same-page links focus the target. Opening and resizing keep only one set of links, and the entrance animation respects reduced motion.
+- **Fallback:** without JavaScript or native dialog support, the original navigation links remain visible and usable in the page.
+
+See the [live demo](../examples/navigation.html).
