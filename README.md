@@ -118,3 +118,7 @@ grid.configure({
 ### Verify locally
 
 Run the pure grid tests with `node --test tests/grid-model.test.mjs`. For browser verification, serve the repository over local HTTP, install Playwright and its Chromium in your development environment, and run `node --test tests/*-browser.test.mjs`. Set `MARMOTTE_TEST_URL` to the hosted directory with a trailing slash (default `http://localhost:8000/`). To use an existing compatible Chromium binary, set `CHROMIUM_PATH`. These tools are only needed for contributors running tests; the kit and demos have no runtime package dependencies.
+
+### Markdown Viewer
+
+Try the [document and chat demos](examples/markdown.html). Load `kit/markdown-viewer.css` and `kit/markdown-viewer.mjs` to use `<mm-markdown>`. It renders Markdown locally and follows your reading position in a clickable outline. See the [usage and rendering policy](docs/web-controls.md#markdown-viewer).

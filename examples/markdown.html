@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071f23">
+  <title>Markdown Viewer · Marmotte.DesignSystem</title>
+  <link rel="icon" href="../kit/assets/marmotte-mascot.png">
+  <link rel="stylesheet" href="../kit/components.css">
+  <link rel="stylesheet" href="../kit/markdown-viewer.css">
+  <link rel="stylesheet" href="./markdown-demo.css">
+  <script type="module" src="../kit/markdown-viewer.mjs"></script>
+  <script type="module" src="./markdown-demo.mjs"></script>
+</head>
+<body class="mm-site">
+  <a class="mm-skip" href="#main">Skip to content</a>
+  <header class="mm-container mm-header">
+    <a class="mm-brand" href="../index.html"><img src="../kit/assets/marmotte-mascot.png" alt=""><span>Marmotte<strong>.DesignSystem</strong></span></a>
+    <nav class="mm-nav" aria-label="Examples"><a href="./components.html">Components</a><a href="./layout.html">Layout</a><a href="./typography.html">Typography</a><a href="./markdown.html" aria-current="page">Markdown</a></nav>
+  </header>
+  <main class="mm-container mm-section" id="main">
+    <p class="mm-eyebrow">Content components</p>
+    <h1>Markdown Viewer</h1>
+    <p class="mm-lead">A reading outline, not another scrollbar. It shows where you are, reflects heading levels and lets you jump straight to any section.</p>
+    <nav class="mm-nav mm-actions" aria-label="Demos"><a href="#article-demo">Long document</a><a href="#chat-demo">Chat response</a><a href="#usage">Usage</a></nav>
+
+    <section class="mm-section" id="article-demo" aria-labelledby="document-title">
+      <h2 id="document-title">Long document</h2>
+      <p>Scroll the article to see the marker follow you. On narrow containers, the outline folds into a compact button.</p>
+      <mm-markdown class="md-demo-document" id="release-guide" toc-label="On this page">
+        <pre data-markdown># Release guide
+
+A release should be easy to repeat and easy to explain. This guide follows the same steps on a laptop and in CI. Start with the checklists, then hand the generated artifacts to your publishing workflow.
+
+Want the short version? Jump to [Verification](#verification).
+
+## Preparation
+
+Pick the commit and the target environments before running anything. Rebuild from a clean checkout so an undeclared file on your machine cannot accidentally become part of the release.
+
+- Confirm that the release branch has the reviewed fix.
+- Check that the release does not rely on an unpublished dependency.
+- Keep the previous artifact available for a rollback.
+
+### Choose a version
+
+Use a version that makes the change clear to the people consuming it. A prerelease tag is a good way to test a new feed without moving the default version for everyone.
+
+| Change | Example |
+| --- | --- |
+| Patch | 1.4.2 → 1.4.3 |
+| Minor | 1.4.2 → 1.5.0 |
+| Preview | 1.5.0-beta.1 |
+
+## Build
+
+Start from the same commit for every runner. Keep logs for each platform and store them alongside the artifact rather than copying the summary into a chat by hand.
+
+```sh
+dotnet restore
+dotnet build -c Release --no-restore
+dotnet test -c Release --no-build
+```
+
+> Run the checks on the final inputs, not an earlier branch that happened to be green.
+
+### Pack artifacts
+
+Write a short manifest that identifies the commit and target platform. It makes it easier to verify an artifact without having to reconstruct which runner built it.
+
+## Verification
+
+Record the output from each required check. If one fails, distinguish failures in the job itself from failures in the code under test. Avoid promoting partial artifacts to the public feed.
+
+1. Run the tests on supported platforms.
+2. Install the package in a clean fixture.
+3. Check that the public examples load from the same revision.
+
+### Smoke tests
+
+Start the sample and follow one end-to-end path. Open the published documentation from a narrow viewport and make sure you can still find the section you need.
+
+## Publish
+
+Upload the already verified artifacts. Compare the public release against the manifest and link the checks in the release notes rather than rerunning the build with different inputs.
+
+### Rollback
+
+Keep the previous version and the manifest at hand. A rollback should point back to a known artifact and should not require rebuilding an old commit under new conditions.
+
+## Follow-up
+
+Note anything that was unclear and fix it before the next release. Even a small checklist update is useful if it saves somebody else the same investigation.</pre>
+      </mm-markdown>
+    </section>
+
+    <section class="mm-section" id="chat-demo" aria-labelledby="chat-title">
+      <h2 id="chat-title">Chat response</h2>
+      <p>Here the outline stays folded until you need it, and jumps scroll the conversation, not the page.</p>
+      <div class="md-demo-chat" role="region" aria-label="Example conversation" tabindex="0">
+        <p class="md-demo-question">How should we check a release before publishing?</p>
+        <mm-markdown id="chat-answer" mode="compact" toc-label="In this reply">
+          <pre data-markdown>## Quick check
+
+Start with the exact artifact that will be shipped. A clean runner is a better signal than a build that only passes on one developer machine.
+
+- Confirm the commit.
+- Verify the manifest.
+- Install one package in a clean fixture.
+
+## Inspect the results
+
+Keep the test report with the package. Check both exit codes and expected output before going deeper.
+
+### Decide what blocks release
+
+A failed install blocks release. A missing optional example does not need to block a prerelease, but it should be written down.</pre>
+        </mm-markdown>
+      </div>
+      <p><button class="mm-button" type="button" id="stream-demo" hidden>Simulate more of the reply</button> <span id="stream-status" role="status"></span></p>
+    </section>
+
+    <section class="mm-section" id="usage" aria-labelledby="usage-title">
+      <h2 id="usage-title">Usage</h2>
+      <p>Load the component’s stylesheet and ES module. Put HTML-escaped Markdown in a fallback <code>pre</code>, or assign the <code>markdown</code> property in JavaScript.</p>
+      <pre class="mm-window md-demo-code"><code>&lt;link rel="stylesheet" href="kit/markdown-viewer.css"&gt;
+&lt;script type="module" src="kit/markdown-viewer.mjs"&gt;&lt;/script&gt;
+
+&lt;mm-markdown id="guide" toc-depth="3"&gt;
+  &lt;pre data-markdown&gt;# Release guide
+
+## Install
+
+## Verify&lt;/pre&gt;
+&lt;/mm-markdown&gt;
+
+&lt;mm-markdown id="reply" mode="compact"&gt;&lt;/mm-markdown&gt;
+&lt;script type="module"&gt;
+  document.querySelector("#reply").markdown = accumulatedReply;
+&lt;/script&gt;</code></pre>
+      <p>Use a stable <code>id</code> for shareable document links and <code>mode="compact"</code> for chat. No external service receives the Markdown.</p>
+    </section>
+  </main>
+  <footer class="mm-container mm-footer"><span>Marmotte.DesignSystem</span><a href="../index.html">Visual guide</a></footer>
+</body>
+</html>
