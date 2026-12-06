@@ -23,3 +23,18 @@
   background: var(--mm-control-fill);
 }
 .md-demo-code { overflow: auto; padding: 1rem; }
+
+/* Reserve two different sticky rows when the catalogue has a hamburger and
+   the article has a collapsed outline. Do not offset the chat's own outline. */
+@media (max-width: 959px) {
+  @container mm-markdown (max-width: 45rem) {
+    .md-demo-document .mm-md-outline {
+      --mm-markdown-sticky-top: calc(var(--mm-side-sticky-top, 1rem) + 2.75rem + .65rem);
+      --mm-markdown-z-index: 1;
+    }
+    /* The viewer already accounts for the sticky rows when jumping to headings. */
+    .mm-example-shell main .md-demo-document .mm-md-body :is(h1,h2,h3,h4,h5,h6)[id] {
+      scroll-margin-block-start: var(--mm-markdown-scroll-offset, 1rem);
+    }
+  }
+}

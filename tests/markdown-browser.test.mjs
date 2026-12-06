@@ -63,6 +63,38 @@ test("Markdown Viewer: document navigation, chat streaming, and untrusted input"
     await page.close();
   });
 
+  await t.test("tablet and phone keep the Examples trigger above the Markdown outline as the article scrolls", async () => {
+    for (const width of [390, 768, 820]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
+      await page.goto(url.href);
+      const viewer = page.locator("#release-guide");
+      const sections = ["Release guide", "Choose a version", "Build", "Verification"];
+      const examples = page.getByRole("button", { name: "Examples", exact: true });
+      const outline = viewer.getByRole("button", { name: "On this page" });
+      await outline.waitFor();
+      for (const name of sections) {
+        await viewer.getByRole("heading", { name, exact: true }).evaluate(node =>
+          window.scrollBy({ top: node.getBoundingClientRect().top - 125, behavior: "instant" }));
+        const a = await examples.boundingBox();
+        const b = await outline.boundingBox();
+        assert.ok(b.y >= a.y + a.height + 4, `Examples and outline overlap at ${width}px / ${name}: ${JSON.stringify({ a, b })}`);
+      }
+      await outline.tap();
+      await examples.tap();
+      const drawer = page.getByRole("dialog", { name: "Examples" });
+      await drawer.waitFor();
+      await drawer.getByRole("button", { name: "Close menu" }).tap();
+      assert.equal(await outline.getAttribute("aria-expanded"), "false");
+      await outline.tap();
+      await viewer.getByRole("link", { name: "Build", exact: true }).tap();
+      await checkActive(page, "#release-guide", "Build");
+      const section = await viewer.getByRole("heading", { name: "Build", exact: true }).boundingBox();
+      const button = await outline.boundingBox();
+      assert.ok(section.y >= button.y + button.height + 4, "jump leaves the target visible below the outline");
+      await page.close();
+    }
+  });
+
   await t.test("compact jumps stay inside chat and streaming retains existing headings and focus", async () => {
     const page = await browser.newPage({ viewport: { width: 1250, height: 850 }, reducedMotion: "reduce" });
     await page.goto(url.href);
