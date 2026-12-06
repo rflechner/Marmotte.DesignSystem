@@ -66,3 +66,41 @@ mm-date-range [data-range-error]:empty { margin: 0; }
   color: var(--mm-control-muted);
   text-decoration: line-through;
 }
+
+.mm-calendar-year-toggle, .mm-calendar-year {
+  color: inherit;
+  background: var(--mm-control-fill);
+  border: 1px solid var(--mm-control-border);
+  border-radius: var(--mm-radius);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.mm-calendar-year-toggle {
+  min-block-size: 2.55rem;
+  margin-inline-start: .4rem;
+  padding-inline: .5rem;
+}
+.mm-calendar-year-toggle[aria-expanded=true],
+.mm-calendar-year[aria-current=true] {
+  border-color: var(--mm-control-accent);
+  color: var(--mm-control-accent);
+}
+.mm-calendar-years {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .4rem;
+  margin-block-start: .55rem;
+}
+.mm-calendar-years[hidden], .mm-calendar-grid[hidden] { display: none; }
+.mm-calendar-year { min-block-size: 2.75rem; min-inline-size: 0; padding: 0 .15rem; }
+.mm-calendar-panel { overflow-x: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mm-calendar-grid tbody[data-month-motion=right] > tr { animation: mm-month-enter-right 145ms ease-out; }
+  .mm-calendar-grid tbody[data-month-motion=left] > tr { animation: mm-month-enter-left 145ms ease-out; }
+  .mm-calendar-years:not([hidden]) { animation: mm-years-enter 150ms ease-out; }
+}
+@keyframes mm-month-enter-right { from { transform: translateX(1rem); opacity: .35; } }
+@keyframes mm-month-enter-left { from { transform: translateX(-1rem); opacity: .35; } }
+@keyframes mm-years-enter { from { transform: translateY(1rem); opacity: .35; } }
