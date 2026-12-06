@@ -1,0 +1,45 @@
+@import url("../kit/side-nav.css");
+
+.mm-example-shell {
+  width: min(81rem, calc(100% - clamp(2.5rem, 8vw, 6rem)));
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 4vw, 3.5rem);
+  --mm-side-width: 13.75rem;
+  --mm-side-layout-gap: clamp(1rem, 3vw, 2.25rem);
+}
+.mm-example-shell > main { padding-block-start: 0; min-inline-size: 0; }
+.mm-example-shell > main > .mm-container,
+.mm-example-shell > main > section > .mm-container { width: 100%; }
+.mm-example-shell > main > section:first-child { padding-block-start: 0; }
+.mm-example-shell > main > section + section { padding-block-start: clamp(1.25rem, 3vw, 2rem); }
+.mm-example-menu { font-size: .9rem; }
+.mm-example-menu summary {
+  display: flex;
+  gap: .55rem;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: .35rem .7rem;
+  border-radius: .4rem;
+  font-weight: 680;
+  cursor: pointer;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+.mm-example-menu summary::-webkit-details-marker { display: none; }
+.mm-example-menu summary::before {
+  content: "";
+  flex: 0 0 .4rem;
+  block-size: .4rem;
+  border: solid var(--mm-side-accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+.mm-example-menu details[open] > summary::before { transform: rotate(45deg); }
+.mm-example-menu summary:hover { background: var(--mm-side-fill); }
+.mm-example-menu summary:focus-visible { outline: 2px solid var(--mm-side-focus); outline-offset: -2px; }
+@media (max-width: 959px) {
+  .mm-example-shell main :is(h2,h3,section)[id] { scroll-margin-block-start: 4.5rem; }
+  .mm-example-shell > main [id="calendar-mode-heading"] { scroll-margin-block-start: 4.5rem; }
+}
+.mm-example-shell .mm-calendar-mode-heading { font-size: 1.15rem; margin-block-start: 1.25rem; }
+.mm-calendar-mode-heading + .mm-actions { margin-block-start: .45rem; }

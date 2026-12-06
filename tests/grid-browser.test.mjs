@@ -16,8 +16,8 @@ test('catalog and grid load under a project subpath; large paging and inline con
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(url);
-    await page.getByRole('link', { name: 'Components', exact: true }).click();
-    await page.getByRole('link', { name: /Data [Gg]rid/ }).first().click();
+    await page.getByRole('link', { name: 'Examples ↗', exact: true }).click();
+    await page.getByRole('navigation', { name: 'Example catalogue' }).getByRole('link', { name: 'Data grid', exact: true }).click();
     await page.getByText('Page 1 of 1000. Rows 1–10 of 10000.').waitFor();
     assert.equal(await page.locator('tbody mm-badge').count(), 10);
     assert.equal(await page.locator('tbody mm-progress progress').count(), 10);
@@ -27,7 +27,7 @@ test('catalog and grid load under a project subpath; large paging and inline con
     assert.equal(await jump.getAttribute('aria-invalid'), 'true');
     await jump.fill('527');
     await jump.press('Enter');
-    await page.locator('[aria-current=page]').getByText('527', { exact: true }).waitFor();
+    await page.locator('.mm-grid-links [aria-current=page]').getByText('527', { exact: true }).waitFor();
     assert.deepEqual(await page.locator('.mm-grid-links button').allTextContents(), ['Previous', '1', '526', '527', '528', '1,000', 'Next']);
     await jump.fill('1000');
     await page.getByRole('button', { name: 'Go', exact: true }).click();
