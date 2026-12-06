@@ -118,7 +118,7 @@ test("Web catalogue: control semantics and no-JavaScript fallback", async (t) =>
     await page.goto(url.href);
     await page.locator("mm-select [role=combobox]").waitFor();
     assert.equal(await page.evaluate(() => new Set(
-      [...document.querySelectorAll("*")].map(node => node.localName).filter(name => name.startsWith("mm-") && customElements.get(name)),
+      [...document.querySelectorAll("main *")].map(node => node.localName).filter(name => name.startsWith("mm-") && customElements.get(name)),
     ).size), 18);
 
     const select = page.locator("mm-select");

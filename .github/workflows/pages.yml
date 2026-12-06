@@ -30,6 +30,7 @@ jobs:
 
       - name: Prepare static site
         run: |
+          python3 scripts/sync-example-navigation.py --check
           mkdir _site
           cp -R index.html guide.css kit examples LICENSE _site/
           python3 scripts/version-pages-assets.py _site "$GITHUB_SHA"

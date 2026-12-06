@@ -2,24 +2,123 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#071f23">
   <title>Date &amp; Time · Marmotte.DesignSystem</title>
   <link rel="icon" href="../kit/assets/marmotte-mascot.png">
   <link rel="stylesheet" href="../kit/date-picker.css">
   <script type="module" src="./date-time-demo.mjs"></script>
+  <link rel="stylesheet" href="./example-navigation.css">
+  <script type="module" src="./example-navigation.mjs"></script>
 </head>
 <body class="mm-site">
   <a class="mm-skip" href="#main">Skip to content</a>
   <header class="mm-container mm-header">
     <a class="mm-brand" href="../index.html"><img src="../kit/assets/marmotte-mascot.png" alt=""><span>Marmotte<strong>.DesignSystem</strong></span></a>
-    <nav class="mm-nav" aria-label="Examples"><a href="./components.html">Components</a><a href="./data-grid.html">Data Grid</a><a href="./date-time.html" aria-current="page">Date &amp; Time</a><a href="./typography.html">Typography</a></nav>
   </header>
-  <main class="mm-container mm-section" id="main">
+  <mm-side-layout class="mm-example-shell">
+    <!-- example-navigation:start -->
+    <mm-side-nav label="Examples" breakpoint="960">
+      <nav class="mm-example-menu" aria-label="Example catalogue">
+        <ul role="list">
+          <li><a href="./components.html">All components</a></li>
+          <li><details>
+            <summary>Controls &amp; feedback</summary>
+            <ul role="list">
+              <li><details>
+                <summary>Inputs &amp; selection</summary>
+                <ul role="list">
+                  <li><a href="./components.html#field-heading">Text field</a></li>
+                  <li><a href="./components.html#single-heading">Single select</a></li>
+                  <li><a href="./components.html#multi-heading">Multi select</a></li>
+                  <li><a href="./components.html#checkbox-heading">Checkbox</a></li>
+                  <li><a href="./components.html#radio-heading">Radio group</a></li>
+                  <li><a href="./components.html#slider-heading">Slider</a></li>
+                </ul>
+              </details></li>
+              <li><details>
+                <summary>Actions &amp; containers</summary>
+                <ul role="list">
+                  <li><a href="./components.html#button-heading">Button</a></li>
+                  <li><a href="./components.html#card-heading">Card</a></li>
+                  <li><a href="./components.html#tabs-heading">Tabs</a></li>
+                  <li><a href="./components.html#dialog-heading">Dialog</a></li>
+                </ul>
+              </details></li>
+              <li><details>
+                <summary>Status &amp; messages</summary>
+                <ul role="list">
+                  <li><a href="./components.html#badge-heading">Badge</a></li>
+                  <li><a href="./components.html#alert-heading">Alert</a></li>
+                  <li><a href="./components.html#progress-heading">Progress</a></li>
+                  <li><a href="./components.html#spinner-heading">Spinner</a></li>
+                  <li><a href="./components.html#toast-heading">Toast</a></li>
+                  <li><a href="./components.html#empty-heading">Empty state</a></li>
+                </ul>
+              </details></li>
+            </ul>
+          </details></li>
+          <li><details open>
+            <summary>Date &amp; time</summary>
+            <ul role="list">
+              <li><a href="./date-time.html" aria-current="page">Calendar overview</a></li>
+              <li><a href="#calendar-mode-heading">Native or custom mode</a></li>
+              <li><details>
+                <summary>Single values</summary>
+                <ul role="list">
+                  <li><a href="#single-year-title">Year</a></li>
+                  <li><a href="#single-month-title">Whole month</a></li>
+                  <li><a href="#single-date-title">Day picker</a></li>
+                  <li><a href="#single-time-title">Time only</a></li>
+                  <li><a href="#single-datetime-local-title">Date &amp; time picker</a></li>
+                </ul>
+              </details></li>
+              <li><details>
+                <summary>Periods</summary>
+                <ul role="list">
+                  <li><a href="#range-year-title">Year period</a></li>
+                  <li><a href="#range-month-title">Month period</a></li>
+                  <li><a href="#range-date-title">Day period</a></li>
+                  <li><a href="#range-time-title">Time window</a></li>
+                  <li><a href="#range-datetime-local-title">Period with times</a></li>
+                </ul>
+              </details></li>
+            </ul>
+          </details></li>
+          <li><a href="./data-grid.html">Data grid</a></li>
+          <li><details>
+            <summary>Layout &amp; navigation</summary>
+            <ul role="list">
+              <li><a href="./layout.html">Stack panel</a></li>
+              <li><a href="./layout.html#rows">Responsive rows</a></li>
+              <li><a href="./layout.html#column">Vertical spacing</a></li>
+              <li><a href="./navigation.html">Side navigation</a></li>
+              <li><a href="./navigation.html#integration">Integration</a></li>
+            </ul>
+          </details></li>
+          <li><details>
+            <summary>Content &amp; typography</summary>
+            <ul role="list">
+              <li><a href="./typography.html">Typography</a></li>
+              <li><a href="./markdown.html">Markdown viewer</a></li>
+              <li><a href="./markdown.html#article-demo">Long document</a></li>
+              <li><a href="./markdown.html#chat-demo">Chat response</a></li>
+              <li><a href="./components.html#wordmark-heading">Wordmark</a></li>
+              <li><a href="./components.html#code-heading">Code window</a></li>
+            </ul>
+          </details></li>
+          <li><a href="../index.html">Visual guide</a></li>
+          <li><a href="./starter.html">Starter template</a></li>
+        </ul>
+      </nav>
+    </mm-side-nav>
+    <!-- example-navigation:end -->
+  <main id="main">
     <p class="mm-eyebrow">Component examples</p>
     <h1>Date &amp; <span class="mm-accent">Time</span></h1>
     <p class="mm-lead">Pick exactly as much as you need: a whole year or month, a day, a time, or a range. The Marmotte calendar is drawn in HTML and CSS. You can compare it with the browser's native picker.</p>
     <nav class="mm-nav" aria-label="On this page"><a href="#single">Single values</a><a href="#periods">Periods</a><a href="#integrations">Integrations</a></nav>
+    <h2 class="mm-calendar-mode-heading" id="calendar-mode-heading">Calendar mode</h2>
     <div class="mm-actions" id="calendar-mode" data-calendar-mode-switch hidden>
       <label class="mm-option-label"><input type="checkbox" data-native-calendar> Use the native calendar</label>
     </div>
@@ -311,6 +410,7 @@
       </div>
     </section>
   </main>
+  </mm-side-layout>
   <footer class="mm-container mm-footer"><span>Marmotte.DesignSystem</span><a href="../index.html">Visual guide</a></footer>
 </body>
 </html>
