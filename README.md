@@ -1,11 +1,11 @@
 # Marmotte.DesignSystem
 
-The shared visual language of Marmotte websites, extracted from [Marmotte.Devops](https://github.com/rflechner/Marmotte.Devops). Use the [visual guide](index.html) to inspect the palette and components, and the [starter page](examples/starter.html) for a complete landing page.
+The shared visual language of Marmotte websites, extracted from [Marmotte.Devops](https://github.com/rflechner/Marmotte.Devops). Use the [visual guide](index.html) to inspect the palette and components, and the [starter preview](examples/starter.html) to try the landing page template.
 
 ## Start a site
 
 1. Copy the entire `kit/` directory into the static files served by your site. In an ASP.NET Core or Blazor project this can be `wwwroot/kit/`.
-2. Copy `examples/starter.html` next to the copied `kit/` directory as `index.html`. Change its `../kit/` references to `./kit/`.
+2. Copy `kit/starter.html.txt` next to the copied `kit/` directory as `index.html`. The Starter preview also offers a download as `index.html`.
 3. Replace the product suffix, navigation and page content. The CSS and artwork load from relative URLs, including when the site is served under a project subpath.
 
 To preview this repository from its root, run `python -m http.server 8000` and open <http://localhost:8000/>. The examples use plain HTML and CSS and require no build step.
@@ -127,4 +127,4 @@ Try the [document and chat demos](examples/markdown.html). Load `kit/markdown-vi
 
 See the [navigation demo](examples/navigation.html) for a desktop sidebar that becomes a mobile hamburger drawer. Load `kit/side-nav.css` and `kit/side-nav.mjs`, and see the [integration notes](docs/web-controls.md#side-navigation).
 
-The [example catalogue](examples/components.html) shares one responsive menu across its demo pages. After changing categories or links, run `python3 scripts/sync-example-navigation.py` and commit the regenerated HTML. The static links also work without JavaScript. The starter template stays independent.
+The [example catalogue](examples/components.html) shares one responsive menu across its demo pages. After changing categories or links, run `python3 scripts/sync-example-navigation.py` and commit the regenerated HTML. The static links also work without JavaScript. The Guide, Examples and Starter share the global header. The downloadable starter template stays independent.

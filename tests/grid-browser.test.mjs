@@ -16,7 +16,7 @@ test('catalog and grid load under a project subpath; large paging and inline con
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(url);
-    await page.getByRole('link', { name: 'Examples ↗', exact: true }).click();
+    await page.getByRole('link', { name: 'Examples', exact: true }).click();
     await page.getByRole('navigation', { name: 'Example catalogue' }).getByRole('link', { name: 'Data grid', exact: true }).click();
     await page.getByText('Page 1 of 1000. Rows 1–10 of 10000.').waitFor();
     assert.equal(await page.locator('tbody mm-badge').count(), 10);

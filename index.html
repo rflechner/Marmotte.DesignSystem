@@ -8,21 +8,29 @@
   <link rel="icon" href="kit/assets/marmotte-mascot.png">
   <link rel="stylesheet" href="kit/marmotte.css">
   <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="site-navigation.css">
 </head>
 <body class="mm-site">
   <a class="mm-skip" href="#main">Skip to content</a>
-  <header class="mm-container mm-header">
+  <!-- site-navigation:start -->
+  <header class="mm-header mm-container mm-site-header">
     <a class="mm-brand" href="index.html"><img src="kit/assets/marmotte-mascot.png" alt=""><span>Marmotte<strong>.DesignSystem</strong></span></a>
-    <nav class="mm-nav" aria-label="Main"><a href="#palette">Palette</a><a href="#patterns">Patterns</a><a href="examples/components.html">Examples ↗</a><a href="examples/starter.html">Starter ↗</a></nav>
+    <nav class="mm-site-nav" aria-label="Design system">
+      <a href="index.html" aria-current="page">Guide</a>
+      <a href="examples/components.html">Examples</a>
+      <a href="examples/starter.html">Starter</a>
+    </nav>
   </header>
+  <!-- site-navigation:end -->
   <main id="main">
     <section class="mm-hero mm-section">
       <div class="mm-container mm-split">
         <div>
-          <p class="mm-eyebrow">Marmotte / Visual identity</p>
+          <p class="mm-eyebrow">Visual guide</p>
           <h1>The Marmotte<br><span class="mm-accent">design system.</span></h1>
           <p class="mm-lead">The colours, alpine artwork and interface patterns shared by Marmotte projects.</p>
-          <div class="mm-actions"><a class="mm-button mm-primary" href="examples/starter.html">Open the starter <span aria-hidden="true">↗</span></a><a class="mm-button mm-outline" href="examples/components.html">Explore components</a></div>
+          <div class="mm-actions"><a class="mm-button mm-primary" href="examples/components.html">Explore examples</a><a class="mm-button mm-outline" href="examples/starter.html">Preview the starter</a></div>
+          <nav class="mm-page-links" aria-label="On this page"><span>On this page</span><a href="#palette">Colour palette</a><a href="#patterns">Interface patterns</a></nav>
         </div>
         <figure class="specimen">
           <img class="mm-art" src="kit/assets/marmotte-mascot.png" width="1254" height="1254" alt="Turquoise Marmotte mascot wearing its red alpine scarf">
