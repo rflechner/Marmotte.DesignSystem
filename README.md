@@ -122,3 +122,7 @@ Run the pure grid tests with `node --test tests/grid-model.test.mjs`. For browse
 ### Markdown Viewer
 
 Try the [document and chat demos](examples/markdown.html). Load `kit/markdown-viewer.css` and `kit/markdown-viewer.mjs` to use `<mm-markdown>`. It renders Markdown locally and follows your reading position in a clickable outline. See the [usage and rendering policy](docs/web-controls.md#markdown-viewer).
+
+### Side Navigation
+
+See the [navigation demo](examples/navigation.html) for a desktop sidebar that becomes a mobile hamburger drawer. Load `kit/side-nav.css` and `kit/side-nav.mjs`, and see the [integration notes](docs/web-controls.md#side-navigation).

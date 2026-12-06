@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071f23">
+  <title>Side Navigation · Marmotte.DesignSystem</title>
+  <link rel="icon" href="../kit/assets/marmotte-mascot.png">
+  <link rel="stylesheet" href="../kit/components.css">
+  <link rel="stylesheet" href="../kit/side-nav.css">
+  <link rel="stylesheet" href="./navigation-demo.css">
+  <script type="module" src="../kit/side-nav.mjs"></script>
+  <script type="module" src="./navigation-demo.mjs"></script>
+</head>
+<body class="mm-site">
+  <a class="mm-skip" href="#main">Skip to content</a>
+  <header class="mm-container mm-header">
+    <a class="mm-brand" href="../index.html"><img src="../kit/assets/marmotte-mascot.png" alt=""><span>Marmotte<strong>.DesignSystem</strong></span></a>
+    <nav class="mm-nav" aria-label="Examples"><a href="./components.html">Components</a><a href="./layout.html">Layout</a><a href="./navigation.html" aria-current="page">Navigation</a></nav>
+  </header>
+  <main class="mm-container mm-section" id="main">
+    <p class="mm-eyebrow">Layout &amp; navigation</p>
+    <h1>Side Navigation</h1>
+    <p class="mm-lead">A permanent sidebar on wider screens. On a phone, the same links slide in above the page, without moving the content.</p>
+    <mm-side-layout class="nav-demo">
+      <mm-side-nav label="Project menu">
+        <nav aria-label="Project">
+          <ul role="list">
+            <li><a href="#overview" aria-current="location">Overview</a></li>
+            <li><a href="#pipelines">Pipelines</a>
+              <ul role="list">
+                <li><a href="#runners">Runners</a></li>
+                <li><a href="#artifacts">Artifacts</a></li>
+              </ul>
+            </li>
+            <li><a href="#settings">Settings</a></li>
+            <li><a href="#integration">Integration</a></li>
+          </ul>
+        </nav>
+      </mm-side-nav>
+      <div class="nav-demo-body">
+        <section class="mm-card" aria-labelledby="overview">
+          <p class="mm-eyebrow">Workspace</p>
+          <h2 id="overview">Overview</h2>
+          <p>Your project in one place. Use the menu to switch sections, or resize the browser to see the same menu become a drawer.</p>
+          <a class="mm-button" href="#pipelines">View pipelines</a>
+        </section>
+        <section class="mm-card" aria-labelledby="pipelines">
+          <h2 id="pipelines">Pipelines</h2>
+          <p>Inspect build and deploy stages. On desktop the sidebar stays in view while you scroll through the workspace.</p>
+          <h3 id="runners">Runners</h3>
+          <p>Use the menu to jump straight to runner information.</p>
+          <h3 id="artifacts">Artifacts</h3>
+          <p>Find packages and reports produced by the selected run.</p>
+        </section>
+        <section class="mm-card" aria-labelledby="settings">
+          <h2 id="settings">Settings</h2>
+          <p>The mobile drawer closes when you select a link. You can also dismiss it with Escape, the close button, or an outside tap.</p>
+        </section>
+        <section class="mm-card" aria-labelledby="integration">
+          <h2 id="integration">Integration</h2>
+          <p>Load <code>kit/side-nav.css</code> and <code>kit/side-nav.mjs</code>. Use the layout helper or place the sidebar in your own shell.</p>
+          <pre class="mm-window"><code>&lt;mm-side-layout&gt;
+  &lt;mm-side-nav label="Project menu"&gt;
+    &lt;nav aria-label="Project"&gt;
+      &lt;a href="/projects" aria-current="page"&gt;Projects&lt;/a&gt;
+      &lt;a href="/settings"&gt;Settings&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/mm-side-nav&gt;
+  &lt;div&gt;Page content&lt;/div&gt;
+&lt;/mm-side-layout&gt;</code></pre>
+        </section>
+      </div>
+    </mm-side-layout>
+  </main>
+  <footer class="mm-container mm-footer"><span>Marmotte.DesignSystem</span><a href="../index.html">Visual guide</a></footer>
+</body>
+</html>
