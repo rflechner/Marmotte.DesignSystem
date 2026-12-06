@@ -64,6 +64,10 @@ Keep the [BSD 3-Clause license](LICENSE) with redistributed copies.
 
 The Pages workflow adds the deployment commit SHA to local CSS and JavaScript URLs in the generated site, including stylesheet and module imports. Browsers can keep caching assets, but fresh HTML points to the new revision. The source toolkit and its relative paths are unchanged for Go, Rust, and other hosts.
 
+## Layout
+
+The [Stack Panel catalogue](examples/layout.html) shows how to arrange children in a column or responsive rows with `<mm-stack>`. It needs no JavaScript and is included in `kit/components.css`; load `kit/stack.css` for the layout alone. See [the layout reference](docs/web-controls.md#stack-panel) for attributes and spacing.
+
 ## Typography
 
 See the [typography catalogue](examples/typography.html) for live specimens and copyable HTML. Load the optional [typography stylesheet](kit/typography.css) and use `class="mm-type"` around semantic text inside `.mm-site`. It styles headings, prose, lists, quotations, links, and technical text without changing the existing UI. No JavaScript is needed.

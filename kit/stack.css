@@ -1,0 +1,66 @@
+/* A layout-only element: no runtime or customElements registration needed. */
+mm-stack {
+  --_mm-stack-gap-preset: .75rem;
+  --_mm-stack-size-preset: 12rem;
+  --_mm-stack-gap: var(--mm-stack-gap, var(--_mm-stack-gap-preset));
+  --_mm-stack-min: var(--mm-stack-item-min, var(--_mm-stack-size-preset));
+  --_mm-stack-columns: initial;
+  --_mm-stack-limit: 0px;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+mm-stack[hidden] { display: none; }
+:where(mm-stack > *) {
+  min-inline-size: 0;
+  margin-block: 0;
+  --_mm-stack-parent-gap: .75rem;
+  --_mm-stack-space: initial;
+}
+mm-stack[gap="none"] { --_mm-stack-gap-preset: 0rem; }
+mm-stack[gap="none"] > * { --_mm-stack-parent-gap: 0rem; }
+mm-stack[gap="xs"] { --_mm-stack-gap-preset: .25rem; }
+mm-stack[gap="xs"] > * { --_mm-stack-parent-gap: .25rem; }
+mm-stack[gap="sm"] { --_mm-stack-gap-preset: .5rem; }
+mm-stack[gap="sm"] > * { --_mm-stack-parent-gap: .5rem; }
+mm-stack[gap="lg"] { --_mm-stack-gap-preset: 1.25rem; }
+mm-stack[gap="lg"] > * { --_mm-stack-parent-gap: 1.25rem; }
+mm-stack[gap="xl"] { --_mm-stack-gap-preset: 2rem; }
+mm-stack[gap="xl"] > * { --_mm-stack-parent-gap: 2rem; }
+mm-stack[min-item="compact"] { --_mm-stack-size-preset: 8rem; }
+mm-stack[min-item="wide"] { --_mm-stack-size-preset: 16rem; }
+
+mm-stack[orientation="horizontal"] {
+  display: grid;
+  gap: var(--_mm-stack-gap);
+  /* A track must satisfy both limits. At very narrow widths a single track
+     may shrink to the container instead of forcing horizontal scrolling. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(
+    var(--_mm-stack-min),
+    var(--_mm-stack-limit, 0px)
+  )), 1fr));
+}
+mm-stack[orientation="horizontal"][hidden] { display: none; }
+mm-stack[orientation="horizontal"]:is([columns="1"], [columns="2"], [columns="3"], [columns="4"], [columns="5"], [columns="6"], [columns="7"], [columns="8"]) {
+  --_mm-stack-limit: calc((100% - (var(--_mm-stack-columns) - 1) * var(--_mm-stack-gap)) / var(--_mm-stack-columns));
+}
+mm-stack[columns="1"] { --_mm-stack-columns: 1; }
+mm-stack[columns="2"] { --_mm-stack-columns: 2; }
+mm-stack[columns="3"] { --_mm-stack-columns: 3; }
+mm-stack[columns="4"] { --_mm-stack-columns: 4; }
+mm-stack[columns="5"] { --_mm-stack-columns: 5; }
+mm-stack[columns="6"] { --_mm-stack-columns: 6; }
+mm-stack[columns="7"] { --_mm-stack-columns: 7; }
+mm-stack[columns="8"] { --_mm-stack-columns: 8; }
+
+/* Space belongs to the item after it; a nested stack can have its own gap. */
+mm-stack:not([orientation="horizontal"]) > :where(:not([hidden]) ~ *) {
+  margin-block-start: var(--_mm-stack-space, var(--mm-stack-gap, var(--_mm-stack-parent-gap)));
+}
+mm-stack:not([orientation="horizontal"]) > [space-before="none"] { --_mm-stack-space: 0rem; }
+mm-stack:not([orientation="horizontal"]) > [space-before="xs"] { --_mm-stack-space: .25rem; }
+mm-stack:not([orientation="horizontal"]) > [space-before="sm"] { --_mm-stack-space: .5rem; }
+mm-stack:not([orientation="horizontal"]) > [space-before="md"] { --_mm-stack-space: .75rem; }
+mm-stack:not([orientation="horizontal"]) > [space-before="lg"] { --_mm-stack-space: 1.25rem; }
+mm-stack:not([orientation="horizontal"]) > [space-before="xl"] { --_mm-stack-space: 2rem; }
