@@ -7,7 +7,7 @@ const routes = [
   ["", "Guide"], ["examples/components.html", "Examples"], ["examples/data-grid.html", "Examples"],
   ["examples/date-time.html", "Examples"], ["examples/layout.html", "Examples"],
   ["examples/navigation.html", "Examples"], ["examples/typography.html", "Examples"],
-  ["examples/markdown.html", "Examples"], ["examples/starter.html", "Starter"],
+  ["examples/markdown.html", "Examples"], ["examples/carousel.html", "Examples"], ["examples/starter.html", "Starter"],
 ];
 
 test("all public pages share one usable global hierarchy", async t => {

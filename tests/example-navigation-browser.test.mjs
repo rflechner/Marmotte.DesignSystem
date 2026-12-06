@@ -37,9 +37,9 @@ test("The catalogue shares one responsive side menu across its example pages", a
     await page.close();
   });
 
-  await t.test("desktop: each of the seven pages has one sidebar, one current page, and no duplicates", async () => {
+  await t.test("desktop: each of the eight pages has one sidebar, one current page, and no duplicates", async () => {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
-    for (const name of ["components", "data-grid", "date-time", "layout", "navigation", "typography", "markdown"]) {
+    for (const name of ["components", "data-grid", "date-time", "layout", "navigation", "typography", "markdown", "carousel"]) {
       await page.goto(entry(name));
       const nav = page.getByRole("navigation", { name: "Example catalogue" });
       assert.equal(await nav.count(), 1, name);

@@ -7,7 +7,7 @@ from posixpath import relpath
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("components", "data-grid", "date-time", "layout", "navigation", "typography", "markdown")
+PAGES = ("components", "data-grid", "date-time", "layout", "navigation", "typography", "markdown", "carousel")
 START = "    <!-- example-navigation:start -->"
 END = "    <!-- example-navigation:end -->"
 SITE_START = "  <!-- site-navigation:start -->"
@@ -49,6 +49,7 @@ MENU = [
     ("Content & typography", [
         ("Typography", "./typography.html"),
         ("Markdown viewer", "./markdown.html"),
+        ("Image carousel", "./carousel.html"),
         *links("markdown", ("Long document", "article-demo"), ("Chat response", "chat-demo")),
         *links("components", ("Wordmark", "wordmark-heading"), ("Code window", "code-heading")),
     ]),
