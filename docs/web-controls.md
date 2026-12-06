@@ -167,3 +167,27 @@ both directions with reusable HTML.
 - For non-standard values, set `--mm-stack-gap` or `--mm-stack-item-min` in
   CSS. Keep semantic HTML inside each layout item; layout does not change DOM
   or keyboard order.
+
+## Markdown Viewer
+
+Load `kit/markdown-viewer.css` and `kit/markdown-viewer.mjs`. For the full Marmotte theme, place the viewer in `.mm-site` and load `kit/components.css` as shown in the [demo](../examples/markdown.html). The source is Markdown, not HTML:
+
+```html
+<mm-markdown id="release" toc-depth="3" toc-label="On this page">
+  <pre data-markdown># Release guide
+
+## Preparation
+
+## Publish</pre>
+</mm-markdown>
+```
+
+Escape Markdown when embedding it into HTML from a server template; for dynamically received text prefer `viewer.markdown = text`. A `pre[data-markdown]` remains readable without JavaScript. The outline only appears when it has at least two entries.
+
+- **Page mode** (default): sticky outline on the right, folding into a disclosure at narrow container widths. Give the viewer a stable, unique `id` for shareable heading anchors. Provide a host ID per document, not per heading.
+- **Compact mode** (`mode="compact"`): collapsed outline with the current title in the button. Jumps use the nearest scrollable ancestor without changing the address. Keyboard activation focuses the heading, and Escape closes the outline and returns focus to its button.
+- **Depth** (`toc-depth="1"` to `"6"`, default `"6"`) limits which heading levels show in the outline; the rendered headings keep their original levels. Use `toc-label` to localize or distinguish the navigation label.
+- **Streaming**: set `.markdown` to the accumulated response as chunks arrive. Updates are batched per animation frame and preserve the unchanged rendered prefix; they do not automatically scroll to the end. The application still controls its chat's auto-follow behavior.
+- **Offsets**: use `--mm-markdown-scroll-offset` to adjust the landing space for heading jumps, `--mm-markdown-sticky-top` for a fixed toolbar, and `--mm-markdown-z-index` when coordinating overlays.
+
+The vendored [markdown-it](https://github.com/markdown-it/markdown-it) parser supports CommonMark plus tables and strikethrough. The parser runs in the browser, with raw HTML disabled, no automatic linkification, and no remote image requests (image syntax renders only its alt text). Rendering doesn't fetch a document; passing Markdown from a URL is the application's responsibility. The bundled ESM is the upstream browser distribution with its source-map reference removed; see `kit/vendor/markdown-it.LICENSE` for notices.

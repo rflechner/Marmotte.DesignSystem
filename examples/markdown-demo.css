@@ -1,0 +1,25 @@
+.md-demo-document {
+  margin-block-start: 1.25rem;
+  padding: clamp(.85rem, 3vw, 2rem);
+  border: 1px solid var(--mm-control-border);
+  border-radius: .9rem;
+  background: var(--mm-control-bg);
+}
+.md-demo-chat {
+  max-inline-size: 41rem;
+  max-block-size: 28rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--mm-control-border);
+  border-radius: .9rem;
+  background: var(--mm-control-bg);
+  padding: .8rem 1rem 1rem;
+}
+.md-demo-question {
+  width: fit-content;
+  margin: 0 0 1rem auto;
+  padding: .45rem .8rem;
+  border-radius: .7rem;
+  background: var(--mm-control-fill);
+}
+.md-demo-code { overflow: auto; padding: 1rem; }
