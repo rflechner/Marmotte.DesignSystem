@@ -1,14 +1,18 @@
-"""Render one static navigation tree into each example, without changing its content."""
+"""Synchronize static global and example navigation without changing page content."""
 import argparse
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
+from posixpath import relpath
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ("components", "data-grid", "date-time", "layout", "navigation", "typography", "markdown")
 START = "    <!-- example-navigation:start -->"
 END = "    <!-- example-navigation:end -->"
+SITE_START = "  <!-- site-navigation:start -->"
+SITE_END = "  <!-- site-navigation:end -->"
+SITE = [("Guide", "index.html"), ("Examples", "examples/components.html"), ("Starter", "examples/starter.html")]
 
 
 def links(page, *items):
@@ -80,6 +84,30 @@ def render(page):
                      '      </nav>', '    </mm-side-nav>', END])
 
 
+def site_header(path):
+    directory = path.parent.relative_to(ROOT).as_posix()
+    relative = lambda target: escape(relpath(target, directory), quote=True)
+    name = path.relative_to(ROOT).as_posix()
+    section = "Starter" if name == "examples/starter.html" else "Examples" if directory != "." else "Guide"
+    links = []
+    for label, target in SITE:
+        current = (' aria-current="page"' if name == target else ' aria-current="true"') if section == label else ''
+        links.append(f'      <a href="{relative(target)}"{current}>{label}</a>')
+    return "\n".join([
+        SITE_START, '  <header class="mm-header mm-container mm-site-header">',
+        f'    <a class="mm-brand" href="{relative("index.html")}"><img src="{relative("kit/assets/marmotte-mascot.png")}" alt=""><span>Marmotte<strong>.DesignSystem</strong></span></a>',
+        '    <nav class="mm-site-nav" aria-label="Design system">', *links, '    </nav>', '  </header>', SITE_END,
+    ])
+
+
+def replace_block(source, path, start, end, markup):
+    rendered, count = re.subn(re.escape(start) + r".*?" + re.escape(end),
+                              lambda _: markup, source, flags=re.DOTALL)
+    if count != 1:
+        raise ValueError(f"Expected one {start.strip()} block in {path.name}")
+    return rendered
+
+
 class Ids(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -109,13 +137,13 @@ def main():
     args = parser.parse_args()
     validate(MENU)
     stale = []
-    for page in PAGES:
-        path = ROOT / "examples" / (page + ".html")
+    paths = [ROOT / "index.html", ROOT / "examples" / "starter.html"]
+    paths.extend(ROOT / "examples" / (page + ".html") for page in PAGES)
+    for path in paths:
         before = path.read_text(encoding="utf-8")
-        after, count = re.subn(re.escape(START) + r".*?" + re.escape(END),
-                               lambda _: render(page), before, flags=re.DOTALL)
-        if count != 1:
-            raise ValueError(f"Expected one example navigation block in {path.name}")
+        after = replace_block(before, path, SITE_START, SITE_END, site_header(path))
+        if path.stem in PAGES:
+            after = replace_block(after, path, START, END, render(path.stem))
         if before != after:
             if args.check:
                 stale.append(path.name)

@@ -1,0 +1,60 @@
+/* Global product navigation sits above, and is distinct from, each page's local menu. */
+.mm-site-header .mm-brand { min-inline-size: 0; }
+.mm-site-header .mm-brand img { flex: 0 0 auto; }
+.mm-site-nav {
+  display: flex;
+  gap: .3rem;
+}
+.mm-site-nav > a {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  padding-inline: .85rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: .55rem;
+  color: var(--mm-mist);
+  font-size: .95rem;
+  font-weight: 680;
+  text-decoration: none;
+}
+.mm-site-nav > a:hover { background: var(--mm-surface); color: var(--mm-snow); }
+.mm-site-nav > a[aria-current] {
+  border-color: var(--mm-line);
+  background: var(--mm-surface);
+  color: var(--mm-teal);
+}
+.mm-page-links {
+  display: flex;
+  gap: .4rem 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-block-start: 1rem;
+  font-size: .92rem;
+}
+.mm-page-links > a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  text-underline-offset: .2em;
+}
+.mm-page-links > span {
+  color: var(--mm-mist);
+  font-size: .85rem;
+  font-weight: 680;
+}
+.mm-starter-note {
+  padding-block: 1.25rem 1.5rem;
+  border-block-end: 1px solid var(--mm-line);
+}
+.mm-starter-note > p { max-inline-size: 65ch; color: var(--mm-mist); }
+.mm-starter-note .mm-eyebrow { margin-block-end: .25rem; color: var(--mm-teal); }
+.mm-starter-note .mm-page-links { margin-block-start: .45rem; }
+.mm-preview-brand { color: var(--mm-snow); font-weight: 720; }
+@media (max-width: 39rem) {
+  .mm-site-header { gap: .55rem; padding-block: .85rem; }
+  .mm-site-header .mm-brand { font-size: clamp(1.05rem, 5vw, 1.4rem); }
+  .mm-site-header .mm-brand img { width: 2.15rem; height: 2.15rem; }
+  .mm-site-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex-basis: 100%; }
+  .mm-site-nav > a { padding-inline: .25rem; }
+}

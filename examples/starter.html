@@ -4,24 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071f23">
-  <title>Marmotte.Tools</title>
+  <title>Starter preview · Marmotte.DesignSystem</title>
   <link rel="stylesheet" href="../kit/marmotte.css">
   <link rel="icon" href="../kit/assets/marmotte-mascot.png">
+  <link rel="stylesheet" href="../site-navigation.css">
 </head>
 <body class="mm-site">
   <a class="mm-skip" href="#main">Skip to content</a>
-  <header class="mm-header mm-container">
-    <a class="mm-brand" href="../index.html"><img src="../kit/assets/marmotte-mascot.png" alt=""><span>Marmotte<strong>.Tools</strong></span></a>
-    <nav class="mm-nav" aria-label="Main"><a href="#features">Features</a><a href="#setup">Setup</a></nav>
+  <!-- site-navigation:start -->
+  <header class="mm-header mm-container mm-site-header">
+    <a class="mm-brand" href="../index.html"><img src="../kit/assets/marmotte-mascot.png" alt=""><span>Marmotte<strong>.DesignSystem</strong></span></a>
+    <nav class="mm-site-nav" aria-label="Design system">
+      <a href="../index.html">Guide</a>
+      <a href="components.html">Examples</a>
+      <a href="starter.html" aria-current="page">Starter</a>
+    </nav>
   </header>
+  <!-- site-navigation:end -->
   <main id="main">
+    <div class="mm-container mm-starter-note">
+      <p class="mm-eyebrow">Starter template preview</p>
+      <p><strong class="mm-preview-brand">Marmotte.Tools</strong> is the sample project shown below. You’re still in the design system. The downloadable HTML is a standalone template without this navigation.</p>
+      <nav class="mm-page-links" aria-label="In this preview"><span>In this preview</span><a href="#features">Features</a><a href="#setup">Setup</a></nav>
+    </div>
     <section class="mm-hero mm-section">
       <div class="mm-container mm-split">
         <div>
           <p class="mm-eyebrow">Project starter</p>
           <h1>Build your next<br><span class="mm-accent">Marmotte site.</span></h1>
           <p class="mm-lead">Start with this page and replace the project name, introduction and examples with your own.</p>
-          <div class="mm-actions"><a class="mm-button mm-primary" href="#setup">Get started</a><a class="mm-button mm-outline" href="#features">Explore features</a></div>
+          <div class="mm-actions"><a class="mm-button mm-primary" href="../kit/starter.html.txt" download="index.html">Download HTML</a><a class="mm-button mm-outline" href="#setup">Setup instructions</a></div>
         </div>
         <img class="mm-art" src="../kit/assets/marmotte-mascot.png" width="1254" height="1254" alt="">
       </div>
@@ -35,11 +47,11 @@
       </div>
     </div></section>
     <section id="setup" class="mm-section mm-container mm-split">
-      <div><p class="mm-eyebrow">Setup</p><h2>Load the stylesheet</h2><p class="mm-lead">Copy the kit directory alongside your home page and apply mm-site to the body.</p></div>
+      <div><p class="mm-eyebrow">Setup</p><h2>Load the stylesheet</h2><p class="mm-lead">Download the standalone HTML as index.html and put the kit directory beside it. The stylesheet is already linked.</p></div>
       <figure class="mm-window"><figcaption class="mm-bar"><span class="mm-dots" aria-hidden="true"></span>index.html</figcaption>
         <pre tabindex="0" aria-label="CSS include"><code>&lt;link rel="stylesheet" href="kit/marmotte.css"&gt;</code></pre></figure>
     </section>
   </main>
-  <footer class="mm-footer mm-container"><span>Marmotte.Tools</span><a href="#main">Back to top ↑</a></footer>
+  <footer class="mm-footer mm-container"><span>Marmotte.DesignSystem</span><a href="./components.html">Back to examples</a></footer>
 </body>
 </html>
