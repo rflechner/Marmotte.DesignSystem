@@ -128,3 +128,7 @@ Try the [document and chat demos](examples/markdown.html). Load `kit/markdown-vi
 See the [navigation demo](examples/navigation.html) for a desktop sidebar that becomes a mobile hamburger drawer. Load `kit/side-nav.css` and `kit/side-nav.mjs`, and see the [integration notes](docs/web-controls.md#side-navigation).
 
 The [example catalogue](examples/components.html) shares one responsive menu across its demo pages. After changing categories or links, run `python3 scripts/sync-example-navigation.py` and commit the regenerated HTML. The static links also work without JavaScript. The Guide, Examples and Starter share the global header. The downloadable starter template stays independent.
+
+### Image Carousel
+
+See the [carousel demo](examples/carousel.html). Load `kit/carousel.css` and `kit/carousel.mjs`, and place figures inside the viewer’s `data-carousel-track` element. Slides can be reached by touch, keyboard, or buttons. The carousel does not auto-play and falls back to a normal list without JavaScript.
