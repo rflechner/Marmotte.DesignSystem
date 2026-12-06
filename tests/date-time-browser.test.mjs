@@ -210,6 +210,53 @@ test("Date & Time: native precision, form values and period validation", async (
     await page.close();
   });
 
+  await t.test("months slide in both directions and the year grid keeps the date uncommitted", async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto(url.href);
+    const section = page.locator('[aria-labelledby="single-date-title"]');
+    const trigger = section.getByRole("button", { name: "Open calendar: Date" });
+    const date = section.getByLabel("Date", { exact: true });
+    await trigger.click();
+    const calendar = section.getByRole("dialog");
+    const animation = locator => locator.evaluate(node => getComputedStyle(node).animationName);
+    const row = calendar.locator("tbody tr").first();
+
+    await calendar.getByRole("button", { name: "Next month" }).click();
+    assert.equal(await animation(row), "mm-month-enter-right");
+    assert.equal(await calendar.getByRole("button", { name: "Choose year: 2027" }).isVisible(), true);
+    await calendar.getByRole("button", { name: "Previous month" }).click();
+    assert.equal(await animation(row), "mm-month-enter-left");
+
+    await calendar.getByRole("button", { name: "Choose year: 2026" }).click();
+    const years = calendar.getByRole("group", { name: "Choose year" });
+    assert.equal(await years.getByRole("button").count(), 12);
+    assert.equal(await animation(years), "mm-years-enter");
+    assert.equal(await years.getByRole("button", { name: "2026", exact: true }).getAttribute("aria-current"), "true");
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.year), "2026");
+    await page.keyboard.press("ArrowRight");
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.year), "2027");
+    await page.keyboard.press("Enter");
+    assert.equal(await calendar.getByRole("grid").getAttribute("role"), "grid");
+    assert.equal(await calendar.getByRole("button", { name: "Choose year: 2027" }).isVisible(), true);
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.date), "2027-12-05");
+    assert.equal(await date.inputValue(), "2026-12-05", "year browsing must not submit or select a date");
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await calendar.getByRole("button", { name: "Previous month" }).click();
+    assert.equal(await animation(row), "none");
+    await calendar.getByRole("button", { name: "Choose year: 2027" }).click();
+    assert.equal(await animation(years), "none");
+    await calendar.getByRole("button", { name: "Next years" }).click();
+    assert.equal(await years.getByRole("button", { name: "2034", exact: true }).isVisible(), true);
+    await page.keyboard.press("Escape");
+    assert.equal(await years.isVisible(), false);
+    assert.equal(await calendar.getByRole("button", { name: "Choose year: 2027" }).evaluate(node => node === document.activeElement), true);
+    await page.keyboard.press("Escape");
+    assert.equal(await calendar.isVisible(), false);
+    await page.close();
+  });
+
   await t.test("native controls and complete month fields work without JavaScript", async () => {
     const page = await browser.newPage({ javaScriptEnabled: false });
     await page.goto(url.href);

@@ -108,7 +108,11 @@ styles) and load `kit/date-picker.mjs` as a module.
 - Dates and local date-times use the Marmotte calendar by default, with an
   ISO date text field and a separate native time field for date-times. The
   calendar opens over the page, supports arrow keys, Home/End, Page Up/Down
-  (Shift to change the year), Enter, and Escape. Set `calendar="native"` or
+  (Shift to change the year), Enter, and Escape. Click the displayed year to
+  choose from twelve nearby years. In this view, use the arrows to move
+  between years or Page Up/Down to browse groups. Choosing a year keeps the
+  displayed month and does not commit a date. Transitions respect the
+  operating system's reduced-motion preference. Set `calendar="native"` or
   assign `picker.calendar = "native"` to use the browser picker instead.
   Assign `"marmotte"` to switch back. Completed values survive the switch.
   The original native control remains the submitted field and works without

@@ -1,4 +1,6 @@
 const dayMs = 86400000;
+const yearPageSize = 12;
+const yearColumns = 3;
 let nextId = 0;
 const make = (tag, cls, text) => {
   const node = document.createElement(tag);
@@ -69,16 +71,26 @@ export class MarmotteCalendar {
     const header = make("div", "mm-calendar-header");
     this.prev = make("button", "mm-calendar-nav", "‹");
     this.next = make("button", "mm-calendar-nav", "›");
-    for (const [button, label, amount] of [[this.prev, "Previous month", -1], [this.next, "Next month", 1]]) {
+    for (const [button, amount] of [[this.prev, -1], [this.next, 1]]) {
       button.type = "button";
-      button.setAttribute("aria-label", label);
-      button.addEventListener("click", () => this.go(shiftMonth(this.active, amount), true));
+      button.addEventListener("click", () => {
+        if (this.inYears) this.pageYears(amount);
+        else this.go(shiftMonth(this.active, amount), true);
+      });
     }
-    this.title = make("div", "mm-calendar-title");
+    this.title = make("span", "mm-sr-only");
     this.title.id = id + "-month";
     this.title.setAttribute("aria-live", "polite");
-    header.append(this.prev, this.title, this.next);
-    const table = make("table", "mm-calendar-grid");
+    this.month = make("span", "mm-calendar-month");
+    this.yearToggle = make("button", "mm-calendar-year-toggle");
+    this.yearToggle.type = "button";
+    this.yearToggle.setAttribute("aria-controls", id + "-years");
+    this.yearToggle.setAttribute("aria-expanded", "false");
+    this.yearToggle.addEventListener("click", () => this.inYears ? this.closeYears(true) : this.openYears());
+    const caption = make("div", "mm-calendar-title");
+    caption.append(this.title, this.month, this.yearToggle);
+    header.append(this.prev, caption, this.next);
+    const table = this.table = make("table", "mm-calendar-grid");
     table.setAttribute("role", "grid");
     table.setAttribute("aria-labelledby", this.title.id);
     const weekdays = table.createTHead().insertRow();
@@ -93,8 +105,14 @@ export class MarmotteCalendar {
     }
     this.days = table.createTBody();
     this.monthTitle = formatter({ month: "long", year: "numeric" });
+    this.monthName = formatter({ month: "long" });
     this.dayLabel = formatter({ dateStyle: "full" });
-    this.panel.append(header, table);
+    this.years = make("div", "mm-calendar-years");
+    this.years.id = id + "-years";
+    this.years.hidden = true;
+    this.years.setAttribute("role", "group");
+    this.years.setAttribute("aria-label", "Choose year");
+    this.panel.append(header, table, this.years);
     this.anchor.append(this.text, this.trigger, this.panel);
     this.group.append(this.anchor);
     if (this.dateTime) {
@@ -199,10 +217,11 @@ export class MarmotteCalendar {
 
   updateAvailability() {
     this.sync();
-    if (!this.panel.hidden) this.go(this.active, this.days.contains(document.activeElement));
+    if (!this.panel.hidden && !this.inYears) this.go(this.active, this.days.contains(document.activeElement));
   }
 
   go(date, focus) {
+    const previous = this.active;
     this.active = this.clamp(date);
     if (this.unavailable(this.active)) {
       const month = +startMonth(this.active);
@@ -215,7 +234,7 @@ export class MarmotteCalendar {
         }
       }
     }
-    this.render();
+    this.render(previous ? Math.sign(+startMonth(this.active) - +startMonth(previous)) : 0);
     if (focus) {
       const next = this.days.querySelector('button[tabindex="0"]') || (!this.next.disabled ? this.next : !this.prev.disabled ? this.prev : this.trigger);
       next.focus({ preventScroll: true });
@@ -253,17 +272,94 @@ export class MarmotteCalendar {
 
   close(restore = false) {
     if (this.panel.hidden) return;
+    if (this.inYears) this.closeYears(false);
     this.panel.hidden = true;
     this.trigger.setAttribute("aria-expanded", "false");
     if (restore) this.trigger.focus({ preventScroll: true });
   }
 
-  render() {
+  openYears() {
+    this.inYears = true;
+    const year = this.active.getUTCFullYear();
+    this.yearStart = Math.max(1, Math.min(10000 - yearPageSize, year - 5));
+    this.month.textContent = "Year";
+    this.yearToggle.setAttribute("aria-expanded", "true");
+    this.yearToggle.setAttribute("aria-label", "Back to days");
+    this.table.hidden = true;
+    this.years.hidden = false;
+    this.renderYears(year);
+  }
+
+  closeYears(focus, year) {
+    const next = year == null ? this.active : shiftMonth(this.active, (year - this.active.getUTCFullYear()) * 12);
+    this.inYears = false;
+    this.years.hidden = true;
+    this.yearToggle.setAttribute("aria-expanded", "false");
+    this.table.hidden = false;
+    this.go(next, focus && year != null);
+    if (focus && year == null) this.yearToggle.focus({ preventScroll: true });
+  }
+
+  pageYears(direction) {
+    const minStart = Math.max(1, this.min.getUTCFullYear() - yearPageSize + 1);
+    const maxStart = Math.min(10000 - yearPageSize, this.max.getUTCFullYear());
+    this.yearStart = Math.max(minStart, Math.min(maxStart, this.yearStart + direction * yearPageSize));
+    this.renderYears(direction < 0 ? this.yearStart + yearPageSize - 1 : this.yearStart);
+  }
+
+  renderYears(focused) {
+    const end = this.yearStart + yearPageSize - 1;
+    const min = this.min.getUTCFullYear();
+    const max = this.max.getUTCFullYear();
+    this.prev.disabled = this.yearStart <= min;
+    this.next.disabled = end >= max;
+    this.prev.setAttribute("aria-label", "Previous years");
+    this.next.setAttribute("aria-label", "Next years");
+    this.title.textContent = "Years " + this.yearStart + "–" + end;
+    const focusYear = Math.max(min, this.yearStart, Math.min(max, end, focused));
+    const items = document.createDocumentFragment();
+    for (let year = this.yearStart; year <= end; year++) {
+      const button = make("button", "mm-calendar-year", String(year));
+      button.type = "button";
+      button.dataset.year = year;
+      button.disabled = year < min || year > max;
+      button.tabIndex = year === focusYear ? 0 : -1;
+      if (year === this.active.getUTCFullYear()) button.setAttribute("aria-current", "true");
+      button.addEventListener("click", () => this.closeYears(true, year));
+      items.append(button);
+    }
+    this.years.replaceChildren(items);
+    this.years.querySelector('[tabindex="0"]')?.focus({ preventScroll: true });
+  }
+
+  navigateYears(event) {
+    const year = Number(event.target.dataset.year);
+    if (!year) return;
+    const dir = getComputedStyle(this.panel).direction === "rtl" ? -1 : 1;
+    const delta = { ArrowLeft: -dir, ArrowRight: dir, ArrowUp: -yearColumns, ArrowDown: yearColumns }[event.key];
+    if (delta !== undefined) this.renderYears(year + delta);
+    else if (event.key === "Home") this.renderYears(this.yearStart);
+    else if (event.key === "End") this.renderYears(this.yearStart + yearPageSize - 1);
+    else if (event.key === "PageUp" && !this.prev.disabled) this.pageYears(-1);
+    else if (event.key === "PageDown" && !this.next.disabled) this.pageYears(1);
+    else return;
+    event.preventDefault();
+  }
+
+  render(direction = 0) {
     const first = startMonth(this.active);
     const offset = (first.getUTCDay() + 6) % 7;
     const maxDay = shiftMonth(first, 1).getTime() - dayMs;
     const title = this.monthTitle.format(first);
     if (this.title.textContent !== title) this.title.textContent = title;
+    this.month.textContent = this.monthName.format(first);
+    const year = String(first.getUTCFullYear());
+    if (this.yearToggle.textContent !== year) this.yearToggle.textContent = year;
+    this.yearToggle.setAttribute("aria-label", "Choose year: " + year);
+    this.prev.setAttribute("aria-label", "Previous month");
+    this.next.setAttribute("aria-label", "Next month");
+    const rtl = getComputedStyle(this.panel).direction === "rtl";
+    this.days.dataset.monthMotion = direction === 0 ? "" : (rtl ? -direction : direction) > 0 ? "right" : "left";
     this.prev.disabled = +first <= +startMonth(this.min);
     this.next.disabled = +first >= +startMonth(this.max);
     const selected = this.text.value;
@@ -308,7 +404,12 @@ export class MarmotteCalendar {
     if (event.key === "Escape") {
       event.preventDefault();
       event.stopPropagation();
-      this.close(true);
+      if (this.inYears) this.closeYears(true);
+      else this.close(true);
+      return;
+    }
+    if (this.inYears) {
+      this.navigateYears(event);
       return;
     }
     if (!event.target.matches(".mm-calendar-day")) return;
