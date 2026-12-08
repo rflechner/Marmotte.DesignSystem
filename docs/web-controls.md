@@ -117,6 +117,11 @@ styles) and load `kit/date-picker.mjs` as a module.
   Assign `"marmotte"` to switch back. Completed values survive the switch.
   The original native control remains the submitted field and works without
   JavaScript. The Date & Time demo toggles the property with a checkbox.
+- Set `calendar-trigger="icon"` on a date or local date-time picker to show
+  the Marmotte calendar button inside the date field instead of beside it.
+  The icon remains an accessible button: use Tab and Enter or Space to open
+  it, or click or tap it. Clicking the editable text does not open the picker.
+  In native mode, the browser provides its own date control.
 - Use `disabled-dates="2026-12-25 2026-12-26"` or assign an array of ISO
   dates to `picker.disabledDates`. The calendar dims these dates and skips
   them in keyboard navigation. Manual entry and native mode still reject the

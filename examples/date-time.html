@@ -126,7 +126,7 @@
     <p class="mm-eyebrow">Component examples</p>
     <h1>Date &amp; <span class="mm-accent">Time</span></h1>
     <p class="mm-lead">Pick exactly as much as you need: a whole year or month, a day, a time, or a range. The Marmotte calendar is drawn in HTML and CSS. You can compare it with the browser's native picker.</p>
-    <nav class="mm-nav" aria-label="On this page"><a href="#single">Single values</a><a href="#periods">Periods</a><a href="#integrations">Integrations</a></nav>
+    <nav class="mm-nav" aria-label="On this page"><a href="#single">Single values</a><a href="#inline-calendar-title">Calendar icon in the field</a><a href="#periods">Periods</a><a href="#integrations">Integrations</a></nav>
     <h2 class="mm-calendar-mode-heading" id="calendar-mode-heading">Calendar mode</h2>
     <div class="mm-actions" id="calendar-mode" data-calendar-mode-switch hidden>
       <label class="mm-option-label"><input type="checkbox" data-native-calendar> Use the native calendar</label>
@@ -195,6 +195,21 @@
             <mm-date-picker disabled-dates="2026-12-25 2026-12-26">
               <label class="mm-control-label" for="single-date">Date</label>
               <input class="mm-control" id="single-date" type="date" name="value" value="2026-12-05" required>
+            </mm-date-picker>
+            <div class="mm-specimen-actions">
+              <button class="mm-button mm-primary" type="submit">Show value</button>
+              <button class="mm-button mm-outline" type="reset">Reset</button>
+            </div>
+            <output class="mm-control-hint"></output>
+          </form>
+        </section>
+        <section aria-labelledby="inline-calendar-title">
+          <h3 id="inline-calendar-title">Day with an in-field calendar icon</h3>
+          <p>Click or tap the calendar icon inside the field to open the picker. You can also type a date directly.</p>
+          <form data-date-demo class="mm-date-demo-form">
+            <mm-date-picker calendar-trigger="icon">
+              <label class="mm-control-label" for="inline-calendar-date">Date with calendar icon</label>
+              <input class="mm-control" id="inline-calendar-date" type="date" name="value" value="2026-12-05" required>
             </mm-date-picker>
             <div class="mm-specimen-actions">
               <button class="mm-button mm-primary" type="submit">Show value</button>
