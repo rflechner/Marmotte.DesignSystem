@@ -1,0 +1,38 @@
+@namespace Marmotte.DesignSystem.Blazor
+
+<div>
+    <label class="mm-control-label" for="@ControlId">@Label</label>
+    <input @attributes="AdditionalAttributes" id="@ControlId" class="mm-control" name="@Name" type="@Type"
+           placeholder="@Placeholder" disabled="@Disabled" required="@Required"
+           aria-describedby="@DescriptionId" aria-invalid="@(Error is null ? null : "true")"
+           @bind:get="Value" @bind:set="SetValue" @bind:event="oninput" />
+    @if (Error is not null)
+    {
+        <small id="@DescriptionId" class="mm-control-error">@Error</small>
+    }
+    else if (Hint is not null)
+    {
+        <small id="@DescriptionId" class="mm-control-hint">@Hint</small>
+    }
+</div>
+
+@code {
+    private readonly string _generatedId = "mm-field-" + Guid.NewGuid().ToString("N");
+    private string ControlId => Id ?? _generatedId;
+    private string? DescriptionId => Hint is not null || Error is not null ? ControlId + "-description" : null;
+
+    [Parameter] public string? Id { get; set; }
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? Name { get; set; }
+    [Parameter] public string Type { get; set; } = "text";
+    [Parameter] public string Value { get; set; } = "";
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    [Parameter] public string? Placeholder { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public bool Required { get; set; }
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public string? Error { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private Task SetValue(string? value) => ValueChanged.InvokeAsync(value ?? "");
+}

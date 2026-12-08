@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Marmotte.DesignSystem.Blazor.Demo/Marmotte.DesignSystem.Blazor.Demo.csproj" />
+  <Project Path="Marmotte.DesignSystem.Blazor/Marmotte.DesignSystem.Blazor.csproj" />
+</Solution>

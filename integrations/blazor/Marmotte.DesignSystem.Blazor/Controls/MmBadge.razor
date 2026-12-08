@@ -1,0 +1,9 @@
+@namespace Marmotte.DesignSystem.Blazor
+
+<span @attributes="AdditionalAttributes" class="mm-badge" tone="@Tone">@ChildContent</span>
+
+@code {
+    [Parameter] public string? Tone { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+}

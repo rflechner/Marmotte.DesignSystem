@@ -1,0 +1,9 @@
+@namespace Marmotte.DesignSystem.Blazor
+
+<div @attributes="AdditionalAttributes" class="mm-alert" tone="@Tone">@ChildContent</div>
+
+@code {
+    [Parameter] public string? Tone { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+}

@@ -1,0 +1,41 @@
+@namespace Marmotte.DesignSystem.Blazor
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<div @ref="host" class="mm-blazor-widget"></div>
+
+@code {
+    [Parameter, EditorRequired] public string Kind { get; set; } = "";
+    [Parameter, EditorRequired] public object State { get; set; } = new();
+    [Parameter] public EventCallback<string[]> Changed { get; set; }
+
+    private ElementReference host;
+    private IJSObjectReference? module;
+    private DotNetObjectReference<MmWidget>? callback;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            callback = DotNetObjectReference.Create(this);
+            module = await JS.InvokeAsync<IJSObjectReference>("import", "./" + MarmotteAsset.Url("widgets.mjs"));
+        }
+        if (module is not null)
+            await module.InvokeVoidAsync("sync", host, Kind, State, callback);
+    }
+
+    [JSInvokable]
+    public Task ChangedAsync(string[] values) => InvokeAsync(() => Changed.InvokeAsync(values));
+
+    public async ValueTask DisposeAsync()
+    {
+        callback?.Dispose();
+        if (module is not null)
+        {
+            // The subtree and its DOM listeners leave with the host. A server circuit may
+            // already have disconnected before .NET releases its JS module reference.
+            try { await module.DisposeAsync(); }
+            catch (JSDisconnectedException) { }
+        }
+    }
+}

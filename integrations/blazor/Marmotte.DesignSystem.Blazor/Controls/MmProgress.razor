@@ -1,0 +1,19 @@
+@namespace Marmotte.DesignSystem.Blazor
+@using System.Globalization
+
+<div class="mm-progress">
+    <progress @attributes="AdditionalAttributes" aria-label="@Label" value="@ProgressValue" max="@ProgressMax"></progress>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public double? Value { get; set; }
+    [Parameter] public double Max { get; set; } = 100;
+    [Parameter(CaptureUnmatchedValues = true)] public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private double EffectiveMax => double.IsFinite(Max) && Max > 0 ? Max : 100;
+    private string ProgressMax => EffectiveMax.ToString(CultureInfo.InvariantCulture);
+    private string? ProgressValue => Value is double value && double.IsFinite(value)
+        ? Math.Clamp(value, 0, EffectiveMax).ToString(CultureInfo.InvariantCulture)
+        : null;
+}

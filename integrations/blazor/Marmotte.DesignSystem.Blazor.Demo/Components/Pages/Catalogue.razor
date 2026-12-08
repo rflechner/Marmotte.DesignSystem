@@ -1,0 +1,362 @@
+@page "/"
+
+<PageTitle>Blazor component catalogue · Marmotte.DesignSystem</PageTitle>
+
+<header class="demo-hero">
+    <p class="demo-eyebrow">Marmotte.DesignSystem / integrations / blazor</p>
+    <h1>Blazor <strong>component catalogue</strong></h1>
+    <p class="mm-lead">Explore the Razor components and see their values update in C#. The examples use fictional build data and never deploy or contact a remote service.</p>
+</header>
+
+<div class="demo-layout">
+    <div class="demo-content">
+        <section class="demo-group" aria-labelledby="basics">
+            <h2 id="basics">Actions and feedback</h2>
+            <p>Variants, busy states, and a response to each action.</p>
+            <div class="demo-examples">
+                <article class="demo-example">
+                    <h3>Wordmark and card</h3>
+                    <MmCard>
+                        <MmWordmark Product="Devops" Href="/" />
+                        <p>A shared visual language for build tools and apps.</p>
+                    </MmCard>
+                </article>
+                <article class="demo-example">
+                    <h3>Button, badge, and progress</h3>
+                    <div class="catalogue-actions">
+                        <MmButton Variant="primary" OnClick="RunBuild">Run build</MmButton>
+                        <MmButton Variant="outline" OnClick="ResetBuild">Reset build</MmButton>
+                        <MmButton Disabled="true">Unavailable</MmButton>
+                        <MmButton Loading="true">Building</MmButton>
+                        <MmBadge Tone="@(_runs > 0 ? "success" : "info")">@(_runs > 0 ? "Passed" : "Queued")</MmBadge>
+                    </div>
+                    <MmProgress Label="Build progress" Value="@(_runs > 0 ? 100d : 0d)" />
+                    <output class="demo-output" data-testid="build-count">Builds run: @_runs</output>
+                </article>
+                <article class="demo-example">
+                    <h3>Alert, spinner, and empty state</h3>
+                    <MmAlert Tone="warning"><strong>Dependency upgrade available</strong><p>Review the changelog before rebuilding.</p></MmAlert>
+                    <MmSpinner>Loading build logs…</MmSpinner>
+                    <MmEmptyState><h4>No failed builds</h4><p>Try a different filter to explore more runs.</p></MmEmptyState>
+                </article>
+                <article class="demo-example">
+                    <h3>Code window</h3>
+                    <MmCodeWindow Title="build.cs" Code="@BuildCode" />
+                </article>
+            </div>
+        </section>
+
+        <section class="demo-group" aria-labelledby="inputs">
+            <h2 id="inputs">Inputs and selection</h2>
+            <p>Values below update from typed parameters and Blazor binding.</p>
+            <div class="demo-examples">
+                <article class="demo-example">
+                    <h3>Text field and text area</h3>
+                    <div class="demo-fields">
+                        <MmTextField Label="Project name" Name="project" Required="true" @bind-Value="_project" />
+                        <MmTextArea Label="Release note" Name="notes" Rows="2" @bind-Value="_note" />
+                    </div>
+                    <output class="demo-output" data-testid="text-values">@_project · @_note</output>
+                </article>
+                <article class="demo-example">
+                    <h3>Single and multi select</h3>
+                    <div class="demo-fields">
+                        <MmSelect Label="Platform" Name="platform" Options="Platforms" @bind-Value="_platform" Required="true" />
+                        <MmMultiSelect Label="Runners" Name="runners" Options="Platforms" @bind-Values="_runners" />
+                    </div>
+                    <output class="demo-output" data-testid="select-values">@_platform · @string.Join(", ", _runners)</output>
+                </article>
+                <article class="demo-example">
+                    <h3>Checkbox, radio group, and slider</h3>
+                    <div class="demo-fields">
+                        <MmCheckbox Label="Run tests" Name="test" @bind-Checked="_test" />
+                        <MmRadioGroup Label="Build configuration" Name="configuration" Options="Configurations" @bind-Value="_configuration" />
+                        <MmSlider Label="Parallel jobs" Name="parallelism" Min="1" Max="16" Step="1" @bind-Value="_parallelism" />
+                    </div>
+                    <output class="demo-output" data-testid="choice-values">@(_test ? "Tests on" : "Tests off") · @_configuration · @_parallelism jobs</output>
+                </article>
+            </div>
+        </section>
+
+        <section class="demo-group" aria-labelledby="dates">
+            <h2 id="dates">Date and time</h2>
+            <p>Choose only the precision you need. December 25 and 26 are disabled in the day picker.</p>
+            <div class="demo-examples">
+                <article class="demo-example">
+                    <h3>Day picker with an in-field icon</h3>
+                    <MmCheckbox Label="Use the native calendar" Name="nativeCalendar" @bind-Checked="_nativeCalendar" />
+                    <MmDatePicker Label="Release date" Name="releaseDate" @bind-Value="_releaseDate"
+                                  Native="_nativeCalendar" InlineIcon="true" DisabledDates="DisabledDates" />
+                    <output class="demo-output" data-testid="release-date">@_releaseDate</output>
+                </article>
+                <article class="demo-example">
+                    <h3>Year, whole month, and local time</h3>
+                    <div class="demo-fields">
+                        <MmDatePicker Label="Release year" Name="releaseYear" Precision="year" @bind-Value="_releaseYear" />
+                        <MmDatePicker Label="Release month" Name="releaseMonth" Precision="month" @bind-Value="_releaseMonth" />
+                        <MmDatePicker Label="Start time" Name="startTime" Precision="time" @bind-Value="_startTime" />
+                        <MmDatePicker Label="Local date and time" Name="localDateTime" Precision="datetime-local"
+                                      Native="_nativeCalendar" InlineIcon="true" @bind-Value="_localDateTime" />
+                    </div>
+                    <output class="demo-output">@_releaseYear · @_releaseMonth · @_startTime · @_localDateTime</output>
+                </article>
+                <article class="demo-example">
+                    <h3>Periods and time windows</h3>
+                    <div class="demo-fields">
+                        <MmDateRange Label="Release window" InlineIcon="true" Native="_nativeCalendar" DisabledDates="DisabledDates"
+                                     @bind-Start="_startDate" @bind-End="_endDate" />
+                        <MmDateRange Label="Maintenance hours" Precision="time" @bind-Start="_startHour" @bind-End="_endHour" />
+                    </div>
+                    <output class="demo-output">@_startDate to @_endDate · @_startHour to @_endHour</output>
+                </article>
+                <article class="demo-example">
+                    <h3>Whole year, whole month, and local date-time periods</h3>
+                    <div class="demo-fields">
+                        <MmDateRange Label="Roadmap years" Precision="year" @bind-Start="_startYear" @bind-End="_endYear" />
+                        <MmDateRange Label="Budget months" Precision="month" @bind-Start="_startMonth" @bind-End="_endMonth" />
+                    </div>
+                    <MmDateRange Label="Deployment window" Precision="datetime-local" Native="_nativeCalendar" InlineIcon="true"
+                                 @bind-Start="_startLocalDateTime" @bind-End="_endLocalDateTime" />
+                    <output class="demo-output">@_startYear to @_endYear · @_startMonth to @_endMonth · @_startLocalDateTime to @_endLocalDateTime</output>
+                </article>
+            </div>
+        </section>
+
+        <section class="demo-group" aria-labelledby="navigation">
+            <h2 id="navigation">Layout and navigation</h2>
+            <p>Responsive stacks, page navigation, and an in-place tab switch.</p>
+            <div class="demo-examples">
+                <article class="demo-example">
+                    <h3>Stack panel</h3>
+                    <MmStack Orientation="horizontal" Gap="sm" Columns="3" MinItem="compact">
+                        <div class="demo-tile">Plan</div>
+                        <div class="demo-tile">Build</div>
+                        <div class="demo-tile">Verify</div>
+                    </MmStack>
+                </article>
+                <article class="demo-example">
+                    <h3>Tabs</h3>
+                    <MmTabs Labels="TabLabels" @bind-Index="_tab">
+                        <ChildContent Context="tab">
+                            @switch (tab)
+                            {
+                                case 0:
+                                    <p>The pipeline runs locally before any publication.</p>
+                                    break;
+                                case 1:
+                                    <p>Previous builds are listed in the data grid below.</p>
+                                    break;
+                                default:
+                                    <p>Adjust platform and concurrency in the inputs section.</p>
+                                    break;
+                            }
+                        </ChildContent>
+                    </MmTabs>
+                    <output class="demo-output" data-testid="tab-value">@TabLabels[_tab]</output>
+                </article>
+                <article class="demo-example">
+                    <h3>Side navigation</h3>
+                    <MmSideLayout>
+                        <Navigation>
+                            <ul>
+                                <li><a href="#navigation">Layout and navigation</a></li>
+                                <li><a href="#data">Data grid</a></li>
+                                <li><a href="about">About this demo</a></li>
+                            </ul>
+                        </Navigation>
+                        <ChildContent>
+                            <p>Open the menu on smaller screens or follow a link on desktop.</p>
+                        </ChildContent>
+                    </MmSideLayout>
+                </article>
+            </div>
+        </section>
+
+        <section class="demo-group" aria-labelledby="overlays">
+            <h2 id="overlays">Dialog and toasts</h2>
+            <p>Confirm an action or send a notification without leaving the page.</p>
+            <div class="demo-examples">
+                <article class="demo-example">
+                    <h3>Dialog</h3>
+                    <MmDialog Title="Confirm the sample build?" OpenLabel="Review build" Confirmed="ConfirmBuild">
+                        <p>This confirmation only changes the demo state.</p>
+                    </MmDialog>
+                    <output class="demo-output" data-testid="confirmed-count">Confirmed builds: @_confirmed</output>
+                </article>
+                <article class="demo-example">
+                    <h3>Toast region</h3>
+                    <MmButton Variant="primary" OnClick="ShowToast">Show toast</MmButton>
+                    <MmToastRegion @ref="_toasts" />
+                </article>
+            </div>
+        </section>
+
+        <section class="demo-group" aria-labelledby="data">
+            <h2 id="data">Data grid</h2>
+            <p>Sort the build rows, filter them, change a runner inline, or browse to another page.</p>
+            <div class="demo-examples">
+                <article class="demo-example">
+                    <h3>Build runs</h3>
+                    <div class="catalogue-actions">
+                        <MmButton Variant="outline" OnClick="ToggleGridSize">@(_largeGrid ? "Return to sample rows" : "Try 1,000 pages")</MmButton>
+                    </div>
+                    <MmDataGrid @key="_largeGrid" TItem="BuildRun" Items="@ActiveGridRows" Columns="GridColumns"
+                                RowKey="@(row => row.Number)" PageSize="@(_largeGrid ? 10 : 3)">
+                        <RowEditor Context="row">
+                            <MmSelect Label="Runner" Name="@("runner-" + row.Number)" Options="Platforms" @bind-Value="row.Runner" />
+                        </RowEditor>
+                    </MmDataGrid>
+                </article>
+            </div>
+        </section>
+
+        <section class="demo-group" aria-labelledby="content-examples">
+            <h2 id="content-examples">Typography and media</h2>
+            <p>Readable prose, a Markdown outline, and the original Marmotte carousel imagery.</p>
+            <div class="demo-examples">
+                <article class="demo-example">
+                    <h3>Typography</h3>
+                    <MmTypography>
+                        <h4>A small release checklist</h4>
+                        <p><strong>Build</strong> the exact candidate and verify the resulting artefacts.</p>
+                        <ul><li>Check the test summary.</li><li>Record how to roll back.</li></ul>
+                    </MmTypography>
+                </article>
+                <article class="demo-example">
+                    <h3>Markdown viewer</h3>
+                    <MmMarkdown Label="Release notes outline" Markdown="@ReleaseMarkdown" />
+                </article>
+                <article class="demo-example">
+                    <h3>Image carousel</h3>
+                    <MmCarousel Slides="Slides" />
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <nav class="demo-outline" aria-label="On this page">
+        <strong>On this page</strong>
+        <a href="#basics">Actions and feedback</a>
+        <a href="#inputs">Inputs and selection</a>
+        <a href="#dates">Date and time</a>
+        <a href="#navigation">Layout and navigation</a>
+        <a href="#overlays">Dialog and toasts</a>
+        <a href="#data">Data grid</a>
+        <a href="#content-examples">Typography and media</a>
+    </nav>
+</div>
+
+@code {
+    private const string BuildCode = "dotnet build -c Release\ndotnet test --no-build";
+    private const string ReleaseMarkdown = """
+        # Release guide
+
+        Follow the steps in order so the candidate can be rebuilt from source.
+
+        ## Prepare
+
+        Pin the commit and check the build configuration.
+
+        ## Verify
+
+        Inspect automated results and confirm the smoke test.
+
+        ## Publish
+
+        Record the published version and its rollback path.
+        """;
+    private const string AssetRoot = "_content/Marmotte.DesignSystem.Blazor/kit/assets/";
+    private static readonly IReadOnlyDictionary<string, string> Platforms = new Dictionary<string, string>
+    {
+        ["linux"] = "Linux", ["windows"] = "Windows", ["macos"] = "macOS",
+    };
+    private static readonly IReadOnlyDictionary<string, string> Configurations = new Dictionary<string, string>
+    {
+        ["debug"] = "Debug", ["release"] = "Release",
+    };
+    private static readonly string[] TabLabels = ["Overview", "Runs", "Settings"];
+    private static readonly string[] DisabledDates = ["2026-12-25", "2026-12-26"];
+    private static readonly IReadOnlyList<MmSlide> Slides =
+    [
+        new(AssetRoot + "marmotte-carousel-workshop.webp", "The Marmotte mascot tinkering at a workshop bench.", "Workshop"),
+        new(AssetRoot + "marmotte-carousel-hike.webp", "The Marmotte mascot hiking in the mountains.", "Alpine hike"),
+        new(AssetRoot + "marmotte-carousel-reading.webp", "The Marmotte mascot reading a book.", "Quiet evening"),
+    ];
+
+    private static readonly IReadOnlyList<MmGridColumn<BuildRun>> GridColumns =
+    [
+        new("Build", row => row.Number),
+        new("Runner", row => Platforms[row.Runner]),
+        new("Status", row => row.Status, StatusBadge),
+    ];
+
+    private readonly IReadOnlyList<BuildRun> _gridRows =
+    [
+        new("Build 108", "linux", "Passed"),
+        new("Build 107", "windows", "Running"),
+        new("Build 106", "macos", "Failed"),
+        new("Build 105", "linux", "Passed"),
+        new("Build 104", "windows", "Queued"),
+        new("Build 103", "macos", "Passed"),
+        new("Build 102", "linux", "Passed"),
+    ];
+    private IReadOnlyList<BuildRun>? _largeGridRows;
+    private bool _largeGrid;
+    private IReadOnlyList<BuildRun> ActiveGridRows => _largeGrid
+        ? _largeGridRows ??= Enumerable.Range(1, 10_000).Select(number => new BuildRun(
+            $"Build {number:D5}", number % 3 == 0 ? "macos" : number % 2 == 0 ? "windows" : "linux",
+            number % 5 == 0 ? "Failed" : number % 7 == 0 ? "Running" : "Passed")).ToArray()
+        : _gridRows;
+
+    private string _project = "Marmotte.Devops";
+    private string _note = "Update build logs.";
+    private string _platform = "linux";
+    private string[] _runners = ["linux", "windows"];
+    private bool _test = true;
+    private string _configuration = "release";
+    private double _parallelism = 4;
+    private bool _nativeCalendar;
+    private string _releaseDate = "2026-12-05";
+    private string _releaseYear = "2026";
+    private string _releaseMonth = "2026-12";
+    private string _startTime = "09:30";
+    private string _localDateTime = "2026-12-05T09:30";
+    private string _startDate = "2026-12-05";
+    private string _endDate = "2026-12-12";
+    private string _startHour = "09:30";
+    private string _endHour = "12:00";
+    private string _startYear = "2026";
+    private string _endYear = "2027";
+    private string _startMonth = "2026-12";
+    private string _endMonth = "2027-02";
+    private string _startLocalDateTime = "2026-12-05T09:30";
+    private string _endLocalDateTime = "2026-12-05T12:30";
+    private int _runs;
+    private int _confirmed;
+    private int _tab;
+    private MmToastRegion? _toasts;
+
+    private void ToggleGridSize() => _largeGrid = !_largeGrid;
+    private void RunBuild() => _runs++;
+    private void ResetBuild() => _runs = 0;
+    private void ConfirmBuild() => _confirmed++;
+    private async Task ShowToast()
+    {
+        if (_toasts is not null) await _toasts.ShowAsync("Build complete", "success");
+    }
+
+    private static RenderFragment<BuildRun> StatusBadge => row => @<MmBadge Tone="@BadgeTone(row.Status)">@row.Status</MmBadge>;
+    private static string BadgeTone(string status) => status switch
+    {
+        "Passed" => "success",
+        "Failed" => "danger",
+        _ => "info",
+    };
+
+    private sealed class BuildRun(string number, string runner, string status)
+    {
+        public string Number { get; } = number;
+        public string Runner { get; set; } = runner;
+        public string Status { get; } = status;
+    }
+}

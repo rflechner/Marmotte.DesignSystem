@@ -1,0 +1,136 @@
+@namespace Marmotte.DesignSystem.Blazor
+@typeparam TItem
+
+<div class="mm-blazor-grid">
+    <div class="mm-blazor-grid-toolbar">
+        <label>Filter rows
+            <input class="mm-control" type="search" @bind="Filter" @bind:event="oninput" />
+        </label>
+        <label>Filter column
+            <select class="mm-control" @bind="FilterColumn">
+                <option value="-1">All columns</option>
+                @for (var i = 0; i < Columns.Count; i++)
+                {
+                    if (Columns[i].Filterable) { <option value="@i">@Columns[i].Title</option> }
+                }
+            </select>
+        </label>
+    </div>
+    <div class="mm-blazor-grid-scroll" tabindex="0" role="region" aria-label="@Label">
+        <table>
+            <thead>
+                <tr>
+                    @for (var i = 0; i < Columns.Count; i++)
+                    {
+                        var index = i;
+                        var column = Columns[i];
+                        <th scope="col" aria-sort="@(sortColumn == index ? (descending ? "descending" : "ascending") : null)">
+                            @if (column.Sortable)
+                            {
+                                <button type="button" @onclick="() => Sort(index)">@column.Title <span aria-hidden="true">@(sortColumn == index ? (descending ? "↓" : "↑") : "↕")</span></button>
+                            }
+                            else { @column.Title }
+                        </th>
+                    }
+                    @if (RowEditor is not null) { <th scope="col">Actions</th> }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in CurrentRows)
+                {
+                    var itemKey = RowKey?.Invoke(item) ?? (object?)item;
+                    <tr @key="itemKey">
+                        @foreach (var column in Columns)
+                        {
+                            <td>
+                                @if (column.Template is not null) { @column.Template(item) }
+                                else { @column.Text(item) }
+                            </td>
+                        }
+                        @if (RowEditor is not null)
+                        {
+                            <td><button class="mm-button mm-outline" type="button" aria-expanded="@(IsEditing(itemKey) ? "true" : "false")"
+                                        @onclick="() => ToggleEditor(itemKey)">@(IsEditing(itemKey) ? "Close editor" : "Edit")</button></td>
+                        }
+                    </tr>
+                    @if (IsEditing(itemKey) && RowEditor is not null)
+                    {
+                        <tr><td colspan="@(Columns.Count + 1)">@RowEditor(item)</td></tr>
+                    }
+                }
+                @if (FilteredRows.Count == 0)
+                {
+                    <tr><td colspan="@Math.Max(1, Columns.Count + (RowEditor is null ? 0 : 1))">No matching rows.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <nav aria-label="Grid pagination" class="mm-blazor-grid-pagination">
+        <button class="mm-button mm-outline" type="button" disabled="@(CurrentPage == 1)" @onclick="() => Go(CurrentPage - 1)">Previous</button>
+        <span role="status">Page @CurrentPage of @PageCount · @FilteredRows.Count rows</span>
+        <button class="mm-button mm-outline" type="button" disabled="@(CurrentPage == PageCount)" @onclick="() => Go(CurrentPage + 1)">Next</button>
+        <label>Go to page <input class="mm-control mm-blazor-page-number" type="number" min="1" max="@PageCount" step="1" value="@CurrentPage" @onchange="OnPageChanged" /></label>
+    </nav>
+</div>
+
+@code {
+    [Parameter] public string Label { get; set; } = "Data grid";
+    [Parameter, EditorRequired] public IReadOnlyList<TItem> Items { get; set; } = [];
+    [Parameter, EditorRequired] public IReadOnlyList<MmGridColumn<TItem>> Columns { get; set; } = [];
+    [Parameter] public Func<TItem, object>? RowKey { get; set; }
+    [Parameter] public RenderFragment<TItem>? RowEditor { get; set; }
+    [Parameter] public int PageSize { get; set; } = 10;
+    private string filter = "";
+    private int filterColumn = -1;
+    private int sortColumn = -1;
+    private bool descending;
+    private int page = 1;
+    private bool hasEditor;
+    private object? editorKey;
+    private string Filter { get => filter; set { filter = value; Go(1); } }
+    private int FilterColumn { get => filterColumn; set { filterColumn = value; Go(1); } }
+    private int Size => Math.Max(1, PageSize);
+    private int PageCount => Math.Max(1, (int)Math.Ceiling((double)FilteredRows.Count / Size));
+    private int CurrentPage => Math.Clamp(page, 1, PageCount);
+    private List<TItem> FilteredRows { get; set; } = [];
+    private IEnumerable<TItem> CurrentRows => FilteredRows.Skip((CurrentPage - 1) * Size).Take(Size);
+    private bool IsEditing(object? key) => hasEditor && Equals(key, editorKey);
+    protected override void OnParametersSet() => Refresh();
+    private void ToggleEditor(object? key)
+    {
+        hasEditor = !IsEditing(key);
+        editorKey = key;
+    }
+    private void Sort(int index)
+    {
+        descending = sortColumn == index && !descending;
+        sortColumn = index;
+        Go(1);
+    }
+    private void Go(int target)
+    {
+        page = target;
+        hasEditor = false;
+        Refresh();
+    }
+    private void OnPageChanged(ChangeEventArgs args)
+    {
+        if (int.TryParse(args.Value?.ToString(), out var number) && number >= 1 && number <= PageCount) Go(number);
+    }
+    private void Refresh()
+    {
+        IEnumerable<TItem> rows = Items;
+        if (!string.IsNullOrWhiteSpace(filter))
+        {
+            var selected = filterColumn >= 0 && filterColumn < Columns.Count
+                ? Columns.Skip(filterColumn).Take(1).Where(column => column.Filterable)
+                : Columns.Where(column => column.Filterable);
+            rows = rows.Where(item => selected.Any(column => column.Text(item).Contains(filter.Trim(), StringComparison.OrdinalIgnoreCase)));
+        }
+        if (sortColumn >= 0 && sortColumn < Columns.Count)
+            rows = descending
+                ? rows.OrderByDescending(Columns[sortColumn].Text, StringComparer.OrdinalIgnoreCase)
+                : rows.OrderBy(Columns[sortColumn].Text, StringComparer.OrdinalIgnoreCase);
+        FilteredRows = rows.ToList();
+    }
+}

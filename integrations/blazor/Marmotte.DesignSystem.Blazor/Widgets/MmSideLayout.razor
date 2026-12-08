@@ -1,0 +1,29 @@
+@namespace Marmotte.DesignSystem.Blazor
+<div class="mm-blazor-layout">
+    <div class="mm-blazor-nav" @onkeydown="OnKeyDown">
+        <button @ref="trigger" class="mm-side-trigger" type="button" aria-expanded="@(open ? "true" : "false")"
+                aria-controls="@id" @onclick="() => open = !open">
+            <span class="mm-side-hamburger" aria-hidden="true"></span>@Label
+        </button>
+        <nav class="mm-blazor-nav-panel" id="@id" aria-label="@Label" @onclick="() => open = false">
+            @Navigation
+        </nav>
+    </div>
+    <div>@ChildContent</div>
+</div>
+
+@code {
+    private readonly string id = "mm-side-nav-" + Guid.NewGuid().ToString("N");
+    private ElementReference trigger;
+    private bool open;
+    [Parameter] public string Label { get; set; } = "Examples";
+    [Parameter] public RenderFragment? Navigation { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private async Task OnKeyDown(KeyboardEventArgs args)
+    {
+        if (!open || args.Key != "Escape") return;
+        open = false;
+        await trigger.FocusAsync(preventScroll: true);
+    }
+}

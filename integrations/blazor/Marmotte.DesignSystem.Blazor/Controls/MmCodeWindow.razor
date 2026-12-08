@@ -1,0 +1,65 @@
+@namespace Marmotte.DesignSystem.Blazor
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<div @attributes="AdditionalAttributes" class="mm-window">
+    <div class="mm-bar">
+        <span>@Title</span>
+        @if (Copyable)
+        {
+            <button type="button" class="mm-button mm-outline mm-copy" @ref="_copy" disabled="@(!_ready)">Copy</button>
+        }
+    </div>
+    <pre><code @ref="_code">@Code</code></pre>
+    <span class="mm-copy-status" role="status" @ref="_status"></span>
+</div>
+
+@code {
+    private ElementReference _copy;
+    private ElementReference _code;
+    private ElementReference _status;
+    private IJSObjectReference? _module;
+    private IJSObjectReference? _connection;
+    private bool _ready;
+
+    [Parameter] public string Title { get; set; } = "Code";
+    [Parameter] public string Code { get; set; } = "";
+    [Parameter] public bool Copyable { get; set; } = true;
+    [Parameter(CaptureUnmatchedValues = true)] public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (Copyable && !_ready)
+        {
+            _module ??= await JS.InvokeAsync<IJSObjectReference>("import",
+                "./_content/Marmotte.DesignSystem.Blazor/Controls/MmCodeWindow.razor.js");
+            _connection = await _module.InvokeAsync<IJSObjectReference>("connectCopy", _copy, _code, _status);
+            _ready = true;
+            StateHasChanged();
+        }
+        else if (!Copyable && _ready)
+        {
+            await DisconnectAsync();
+        }
+    }
+
+    private async ValueTask DisconnectAsync()
+    {
+        _ready = false;
+        if (_connection is null) return;
+        try { await _connection.InvokeVoidAsync("disconnect"); }
+        catch (JSDisconnectedException) { }
+        await _connection.DisposeAsync();
+        _connection = null;
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            await DisconnectAsync();
+            if (_module is not null) await _module.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+    }
+}

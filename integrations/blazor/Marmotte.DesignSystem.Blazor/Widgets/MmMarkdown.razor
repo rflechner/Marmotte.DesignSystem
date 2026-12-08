@@ -1,0 +1,8 @@
+@namespace Marmotte.DesignSystem.Blazor
+<MmWidget Kind="markdown" State="@(new { Markdown, Label, Compact })" />
+
+@code {
+    [Parameter] public string Markdown { get; set; } = "";
+    [Parameter] public string Label { get; set; } = "On this page";
+    [Parameter] public bool Compact { get; set; }
+}

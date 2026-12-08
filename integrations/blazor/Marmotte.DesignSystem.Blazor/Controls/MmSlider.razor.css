@@ -1,0 +1,11 @@
+.mm-blazor-slider { display: block; min-inline-size: 0; color: var(--mm-control-ink); }
+.mm-blazor-slider-readout { font-weight: 700; font-variant-numeric: tabular-nums; }
+input[type="range"] {
+    display: block;
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    margin: 0;
+    accent-color: var(--mm-control-accent);
+}
+input[type="range"]:focus-visible { outline: 3px solid var(--mm-control-focus); outline-offset: 3px; }
+input[type="range"]:disabled { cursor: not-allowed; }

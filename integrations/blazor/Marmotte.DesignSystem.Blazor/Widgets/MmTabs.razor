@@ -1,0 +1,59 @@
+@namespace Marmotte.DesignSystem.Blazor
+<div>
+    <div class="mm-tab-list" role="tablist" aria-label="@Label">
+        @for (var index = 0; index < Labels.Length; index++)
+        {
+            var tab = index;
+            <button type="button" class="mm-tab" role="tab" id="@TabId(tab)" aria-controls="@PanelId(tab)"
+                    aria-selected="@(tab == Selected ? "true" : "false")" tabindex="@(tab == Selected ? 0 : -1)"
+                    @onclick="() => SelectAsync(tab)" @onkeydown="e => NavigateAsync(e, tab)" @ref="buttons[tab]">
+                @Labels[tab]
+            </button>
+        }
+    </div>
+    @for (var index = 0; index < Labels.Length; index++)
+    {
+        <div class="mm-tab-panel" role="tabpanel" id="@PanelId(index)" aria-labelledby="@TabId(index)" hidden="@(index != Selected)" tabindex="0">
+            @ChildContent?.Invoke(index)
+        </div>
+    }
+</div>
+
+@code {
+    private readonly string id = "mm-tabs-" + Guid.NewGuid().ToString("N");
+    private ElementReference[] buttons = [];
+    [Parameter] public string Label { get; set; } = "Tabs";
+    [Parameter, EditorRequired] public string[] Labels { get; set; } = [];
+    [Parameter] public int Index { get; set; }
+    [Parameter] public EventCallback<int> IndexChanged { get; set; }
+    [Parameter] public RenderFragment<int>? ChildContent { get; set; }
+    private int Selected => Math.Clamp(Index, 0, Math.Max(0, Labels.Length - 1));
+    private string TabId(int tab) => $"{id}-tab-{tab}";
+    private string PanelId(int tab) => $"{id}-panel-{tab}";
+
+    protected override void OnParametersSet()
+    {
+        if (buttons.Length != Labels.Length) buttons = new ElementReference[Labels.Length];
+    }
+
+    private Task SelectAsync(int tab)
+    {
+        Index = tab;
+        return IndexChanged.InvokeAsync(tab);
+    }
+
+    private async Task NavigateAsync(KeyboardEventArgs args, int tab)
+    {
+        var next = args.Key switch
+        {
+            "ArrowLeft" => (tab + Labels.Length - 1) % Labels.Length,
+            "ArrowRight" => (tab + 1) % Labels.Length,
+            "Home" => 0,
+            "End" => Labels.Length - 1,
+            _ => -1
+        };
+        if (next < 0) return;
+        await SelectAsync(next);
+        await buttons[next].FocusAsync(preventScroll: true);
+    }
+}

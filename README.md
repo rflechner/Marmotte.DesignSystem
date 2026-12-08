@@ -132,3 +132,8 @@ The [example catalogue](examples/components.html) shares one responsive menu acr
 ### Image Carousel
 
 See the [carousel demo](examples/carousel.html). Load `kit/carousel.css` and `kit/carousel.mjs`, and place figures inside the viewer’s `data-carousel-track` element. Slides can be reached by touch, keyboard, or buttons. The carousel does not auto-play and falls back to a normal list without JavaScript.
+
+## Integrations
+
+See [Integrations](integrations/) for the Razor class library and Blazor
+catalogue on this branch. The common browser toolkit stays under `kit/`.

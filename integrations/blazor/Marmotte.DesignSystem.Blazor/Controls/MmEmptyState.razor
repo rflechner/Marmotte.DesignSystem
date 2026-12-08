@@ -1,0 +1,8 @@
+@namespace Marmotte.DesignSystem.Blazor
+
+<div @attributes="AdditionalAttributes" class="mm-empty-state">@ChildContent</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+}

@@ -1,0 +1,45 @@
+@namespace Marmotte.DesignSystem.Blazor
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<button class="mm-button mm-outline" type="button" @onclick="OpenAsync">@OpenLabel</button>
+<dialog @ref="dialog" class="mm-dialog" aria-labelledby="@id">
+    <h3 id="@id">@Title</h3>
+    @ChildContent
+    <div class="mm-specimen-actions">
+        <button class="mm-button mm-outline" type="button" autofocus @onclick="CloseAsync">Cancel</button>
+        <button class="mm-button mm-primary" type="button" @onclick="ConfirmAsync">Confirm</button>
+    </div>
+</dialog>
+
+@code {
+    private readonly string id = "mm-dialog-" + Guid.NewGuid().ToString("N");
+    private ElementReference dialog;
+    private IJSObjectReference? module;
+
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public string OpenLabel { get; set; } = "Open dialog";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public EventCallback Confirmed { get; set; }
+
+    private async Task OpenAsync()
+    {
+        module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./" + MarmotteAsset.Url("widgets.mjs"));
+        await module.InvokeVoidAsync("showDialog", dialog);
+    }
+    private async Task CloseAsync()
+    {
+        if (module is not null) await module.InvokeVoidAsync("closeDialog", dialog);
+    }
+    private async Task ConfirmAsync()
+    {
+        await CloseAsync();
+        await Confirmed.InvokeAsync();
+    }
+    public async ValueTask DisposeAsync()
+    {
+        if (module is null) return;
+        try { await module.DisposeAsync(); }
+        catch (JSDisconnectedException) { }
+    }
+}

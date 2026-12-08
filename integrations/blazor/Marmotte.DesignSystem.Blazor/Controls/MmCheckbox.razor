@@ -1,0 +1,56 @@
+@namespace Marmotte.DesignSystem.Blazor
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<label class="mm-option-label">
+    <input @attributes="AdditionalAttributes" type="checkbox" name="@Name" value="@Value"
+           aria-checked="@(Indeterminate ? "mixed" : null)" disabled="@Disabled"
+           @bind:get="Checked" @bind:set="SetChecked" @ref="_input" />
+    <span>@Label</span>
+</label>
+
+@code {
+    private ElementReference _input;
+    private IJSObjectReference? _module;
+    private bool _appliedIndeterminate;
+
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? Name { get; set; }
+    [Parameter] public string Value { get; set; } = "on";
+    [Parameter] public bool Checked { get; set; }
+    [Parameter] public EventCallback<bool> CheckedChanged { get; set; }
+    [Parameter] public bool Indeterminate { get; set; }
+    [Parameter] public EventCallback<bool> IndeterminateChanged { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private async Task SetChecked(bool value)
+    {
+        if (Indeterminate)
+        {
+            _appliedIndeterminate = false; // Native activation clears this property.
+            await IndeterminateChanged.InvokeAsync(false);
+        }
+        await CheckedChanged.InvokeAsync(value);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_appliedIndeterminate == Indeterminate) return;
+        try
+        {
+            _module ??= await JS.InvokeAsync<IJSObjectReference>("import",
+                "./_content/Marmotte.DesignSystem.Blazor/Controls/MmCheckbox.razor.js");
+            var value = Indeterminate;
+            await _module.InvokeVoidAsync("setIndeterminate", _input, value);
+            _appliedIndeterminate = value;
+        }
+        catch (JSDisconnectedException) { }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try { if (_module is not null) await _module.DisposeAsync(); }
+        catch (JSDisconnectedException) { }
+    }
+}

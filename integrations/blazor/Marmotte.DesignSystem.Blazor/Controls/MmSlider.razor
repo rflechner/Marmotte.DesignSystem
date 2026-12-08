@@ -1,0 +1,34 @@
+@namespace Marmotte.DesignSystem.Blazor
+@using System.Globalization
+
+<div class="mm-blazor-slider">
+    <div class="mm-slider-heading">
+        <label class="mm-control-label" for="@ControlId">@Label</label>
+        <span class="mm-blazor-slider-readout" aria-hidden="true">@Value</span>
+    </div>
+    <input @attributes="AdditionalAttributes" id="@ControlId" name="@Name" type="range"
+           min="@Format(Min)" max="@Format(Max)" step="@Format(Step)" value="@Format(Value)"
+           disabled="@Disabled" @oninput="OnInput" />
+</div>
+
+@code {
+    private readonly string _generatedId = "mm-slider-" + Guid.NewGuid().ToString("N");
+    private string ControlId => Id ?? _generatedId;
+
+    [Parameter] public string? Id { get; set; }
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? Name { get; set; }
+    [Parameter] public double Value { get; set; }
+    [Parameter] public EventCallback<double> ValueChanged { get; set; }
+    [Parameter] public double Min { get; set; }
+    [Parameter] public double Max { get; set; } = 100;
+    [Parameter] public double Step { get; set; } = 1;
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private static string Format(double value) => value.ToString(CultureInfo.InvariantCulture);
+    private Task OnInput(ChangeEventArgs args) =>
+        double.TryParse(args.Value?.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var value)
+            ? ValueChanged.InvokeAsync(value)
+            : Task.CompletedTask;
+}

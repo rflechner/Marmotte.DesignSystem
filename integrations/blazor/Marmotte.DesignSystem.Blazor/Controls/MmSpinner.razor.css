@@ -1,0 +1,7 @@
+.mm-blazor-spinner {
+    display: inline-flex;
+    align-items: center;
+    gap: .65em;
+    color: var(--mm-control-ink);
+}
+.mm-blazor-spinner .mm-loading-mark { color: var(--mm-control-accent); }

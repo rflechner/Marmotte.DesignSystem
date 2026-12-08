@@ -1,0 +1,7 @@
+@namespace Marmotte.DesignSystem.Blazor
+<MmWidget Kind="carousel" State="@(new { Slides, Label })" />
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<MmSlide> Slides { get; set; } = [];
+    [Parameter] public string Label { get; set; } = "Image gallery";
+}

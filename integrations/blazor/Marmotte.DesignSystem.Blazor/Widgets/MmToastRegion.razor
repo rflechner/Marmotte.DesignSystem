@@ -1,0 +1,22 @@
+@namespace Marmotte.DesignSystem.Blazor
+<div role="status" aria-live="polite">
+    @foreach (var toast in toasts)
+    {
+        <div @key="toast.Id" class="mm-toast" tone="@toast.Tone">
+            <span>@toast.Message</span>
+            <button type="button" aria-label="Dismiss notification" @onclick="() => toasts.Remove(toast)">×</button>
+        </div>
+    }
+</div>
+
+@code {
+    private sealed record Toast(int Id, string Message, string Tone);
+    private readonly List<Toast> toasts = [];
+    private int next;
+    public Task ShowAsync(string message, string tone = "info") => InvokeAsync(() =>
+    {
+        if (toasts.Count == 5) toasts.RemoveAt(0);
+        toasts.Add(new(++next, message, tone));
+        StateHasChanged();
+    });
+}

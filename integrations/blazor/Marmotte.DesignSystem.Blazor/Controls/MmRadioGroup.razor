@@ -1,0 +1,26 @@
+@namespace Marmotte.DesignSystem.Blazor
+
+<fieldset @attributes="AdditionalAttributes" class="mm-radio-options" disabled="@Disabled">
+    <legend class="mm-control-label">@Label</legend>
+    @foreach (var option in Options)
+    {
+        <label class="mm-option-label" @key="option.Key">
+            <input type="radio" name="@GroupName" value="@option.Key" checked="@(option.Key == Value)"
+                   @onchange="() => ValueChanged.InvokeAsync(option.Key)" />
+            <span>@option.Value</span>
+        </label>
+    }
+</fieldset>
+
+@code {
+    private readonly string _generatedName = "mm-radio-" + Guid.NewGuid().ToString("N");
+    private string GroupName => Name ?? _generatedName;
+
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? Name { get; set; }
+    [Parameter, EditorRequired] public IReadOnlyDictionary<string, string> Options { get; set; } = new Dictionary<string, string>();
+    [Parameter] public string? Value { get; set; }
+    [Parameter] public EventCallback<string?> ValueChanged { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+}

@@ -1,0 +1,6 @@
+**/bin/
+**/obj/
+**/artifacts/
+**/node_modules/
+**/.vs/
+/blazor/Marmotte.DesignSystem.Blazor/wwwroot/kit/

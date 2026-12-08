@@ -1,0 +1,14 @@
+@namespace Marmotte.DesignSystem.Blazor
+
+<mm-stack @attributes="AdditionalAttributes" orientation="@Orientation" gap="@Gap" columns="@Columns" min-item="@MinItem">
+    @ChildContent
+</mm-stack>
+
+@code {
+    [Parameter] public string Orientation { get; set; } = "vertical";
+    [Parameter] public string? Gap { get; set; }
+    [Parameter] public int? Columns { get; set; }
+    [Parameter] public string? MinItem { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+}

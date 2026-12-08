@@ -1,0 +1,18 @@
+@namespace Marmotte.DesignSystem.Blazor
+
+<span @attributes="AdditionalAttributes" class="mm-blazor-spinner" role="status">
+    <span class="mm-loading-mark" aria-hidden="true"></span>
+    @if (ChildContent is null)
+    {
+        <span>Loading…</span>
+    }
+    else
+    {
+        @ChildContent
+    }
+</span>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+}

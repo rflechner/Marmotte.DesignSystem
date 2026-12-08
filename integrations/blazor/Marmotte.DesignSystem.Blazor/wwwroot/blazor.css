@@ -1,0 +1,25 @@
+.mm-blazor-widget { min-inline-size: 0; }
+.mm-blazor-grid { min-inline-size: 0; }
+.mm-blazor-grid-scroll { overflow: auto; }
+.mm-blazor-grid table { width: 100%; border-collapse: collapse; }
+.mm-blazor-grid :is(th,td) { text-align: start; padding: .65rem; border-block-end: 1px solid var(--mm-control-border); }
+.mm-blazor-grid th { background: var(--mm-control-fill); }
+.mm-blazor-grid th button { background: none; color: inherit; border: 0; font: inherit; cursor: pointer; }
+.mm-blazor-grid-toolbar, .mm-blazor-grid-pagination { display: flex; align-items: end; gap: .6rem; flex-wrap: wrap; margin-block: .8rem; }
+.mm-blazor-grid-toolbar label { min-inline-size: min(12rem, 100%); }
+.mm-blazor-grid-pagination .mm-button { min-inline-size: 2.75rem; min-block-size: 2.75rem; padding: .35rem .65rem; }
+.mm-blazor-layout { display: grid; align-items: start; gap: 1rem; }
+.mm-blazor-layout > * { min-inline-size: 0; }
+.mm-blazor-nav { position: sticky; inset-block-start: 1rem; z-index: 3; }
+.mm-blazor-nav-panel { max-block-size: min(65dvh, 30rem); overflow: auto; padding: .7rem; border: 1px solid var(--mm-control-border); border-radius: var(--mm-radius); background: var(--mm-control-bg); }
+.mm-blazor-nav-panel a { display: block; padding: .45rem; }
+@media (min-width: 60rem) {
+  .mm-blazor-layout { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); }
+  .mm-blazor-nav .mm-side-trigger { display: none; }
+  .mm-blazor-nav .mm-blazor-nav-panel { display: block; }
+}
+@media (max-width: 59.999rem) {
+  .mm-blazor-nav .mm-blazor-nav-panel { position: absolute; inset-block-start: calc(100% + .35rem); inset-inline-start: 0; inline-size: min(19rem,100%); }
+  .mm-blazor-nav .mm-side-trigger[aria-expanded="false"] + .mm-blazor-nav-panel { display: none; }
+}
+.mm-blazor-page-number { inline-size: 6rem; }

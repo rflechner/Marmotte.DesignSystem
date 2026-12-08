@@ -1,0 +1,18 @@
+@namespace Marmotte.DesignSystem.Blazor
+<MmWidget Kind="date" State="@(new { Label, Name, Precision, Value, Native, InlineIcon, DisabledDates, Required, Min, Max })" Changed="ChangedAsync" />
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? Name { get; set; }
+    [Parameter] public string Precision { get; set; } = "day";
+    [Parameter] public string Value { get; set; } = "";
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    [Parameter] public bool Native { get; set; }
+    [Parameter] public bool InlineIcon { get; set; }
+    [Parameter] public string[] DisabledDates { get; set; } = [];
+    [Parameter] public bool Required { get; set; }
+    [Parameter] public string? Min { get; set; }
+    [Parameter] public string? Max { get; set; }
+
+    private Task ChangedAsync(string[] values) => ValueChanged.InvokeAsync(values[0]);
+}

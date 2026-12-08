@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Version>0.1.0-preview.1</Version>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Description>Blazor components for Marmotte.DesignSystem.</Description>
+    <PackageLicenseExpression>BSD-3-Clause</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <None Include="../../../LICENSE" Pack="true" PackagePath="" />
+    <None Include="../README.md" Pack="true" PackagePath="" />
+    <Content Remove="wwwroot/kit/**/*" />
+    <MarmotteKit Include="../../../kit/**/*" />
+    <Content Include="@(MarmotteKit->'wwwroot/kit/%(RecursiveDir)%(Filename)%(Extension)')" />
+  </ItemGroup>
+  <!-- Static web asset manifests need a physical file beneath this project's
+       web root. The source of truth remains the shared kit at repository root. -->
+  <Target Name="StageMarmotteKit" BeforeTargets="PrepareForBuild;ResolveProjectStaticWebAssets">
+    <Copy SourceFiles="@(MarmotteKit)"
+          DestinationFiles="@(MarmotteKit->'wwwroot/kit/%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true">
+      <Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
+    </Copy>
+  </Target>
+</Project>
