@@ -39,6 +39,37 @@ test("Date & Time: native precision, form values and period validation", async (
     await page.close();
   });
 
+  await t.test("native month selects align with the other Marmotte dropdown chevrons", async () => {
+    const page = await browser.newPage({ viewport: { width: 620, height: 810 } });
+    t.after(() => page.close());
+    await page.goto(new URL("examples/components.html", base).href + "#single-heading");
+    const trigger = page.locator("#single-heading + form .mm-select-trigger");
+    await trigger.waitFor();
+    const reference = await trigger.evaluate(button => {
+      const field = button.parentElement.getBoundingClientRect();
+      const arrow = button.querySelector(".mm-select-chevron").getBoundingClientRect();
+      return { end: field.right - arrow.right, mid: arrow.top + arrow.height / 2 - field.top - field.height / 2,
+        width: arrow.width, rotation: getComputedStyle(button.querySelector(".mm-select-chevron")).transform };
+    });
+    await page.goto(url.href + "#single-month-title");
+    const months = page.locator("select[data-date-month]");
+    assert.equal(await months.count(), 3);
+    for (const select of await months.all()) {
+      const chevron = select.locator("..").locator(".mm-select-chevron");
+      const field = await select.boundingBox();
+      const arrow = await chevron.boundingBox();
+      assert.ok(Math.abs((field.x + field.width - arrow.x - arrow.width) - reference.end) < 1);
+      assert.ok(Math.abs((arrow.y + arrow.height / 2 - field.y - field.height / 2) - reference.mid) < 1);
+      assert.ok(Math.abs(arrow.width - reference.width) < 1);
+      assert.equal(await chevron.evaluate(el => getComputedStyle(el).transform), reference.rotation);
+      assert.equal(await select.evaluate(el => getComputedStyle(el).appearance), "none");
+    }
+    await page.locator("#single-month-month").selectOption("02");
+    const demo = page.locator('[aria-labelledby="single-month-title"]');
+    await demo.getByRole("button", { name: "Show value" }).click();
+    assert.equal(await demo.locator("output").textContent(), "month: 02 · year: 2026");
+  });
+
   await t.test("the in-field icon opens the calendar without taking over text editing", async () => {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     t.after(() => page.close());
