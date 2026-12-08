@@ -9,11 +9,16 @@ Requires the .NET 10 SDK. From the repository root:
 
 ```sh
 dotnet build integrations/blazor/Marmotte.Blazor.slnx -c Release
-dotnet run --project integrations/blazor/Marmotte.DesignSystem.Blazor.Demo -- --environment Development --urls http://localhost:5182
+dotnet run --project integrations/blazor/Marmotte.DesignSystem.Blazor.Demo
 ```
 
 Open [localhost:5182](http://localhost:5182). The page is an Interactive Server
-Blazor Web App; no accounts or external services are needed. It has a second
+Blazor Web App. The included `http` launch profile selects Development and port
+5182 in `dotnet run` and compatible IDEs. Running with `--no-launch-profile`
+also resolves the library assets; pass `-- --urls http://localhost:5182` to
+keep the same port.
+
+No accounts or external services are needed. The catalogue has a second
 route to demonstrate destroying and remounting interactive widgets. All build
 runs and images in the demo are local examples. The demo is not hosted on
 GitHub Pages.

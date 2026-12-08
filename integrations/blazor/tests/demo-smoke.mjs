@@ -13,6 +13,9 @@ test("The Blazor catalogue loads packaged assets and keeps bindings after naviga
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   page.on("response", response => {
+    // Newer SDKs probe for dotnet watch settings even under dotnet run.
+    // Only this optional tooling endpoint may be absent; app assets must load.
+    if (response.status() === 404 && new URL(response.url()).pathname === "/_framework/dotnet-browser-tools/hot-reload-settings.json") return;
     if (response.status() >= 400 && new URL(response.url()).origin === base.origin) errors.push(`${response.status()} ${response.url()}`);
   });
   const result = async (id, value) => {
