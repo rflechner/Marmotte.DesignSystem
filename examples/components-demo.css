@@ -3,8 +3,10 @@
   --catalogue-anchor-offset: 1rem;
   display: grid;
   align-items: start;
-  gap: 1rem;
+  gap: 1.25rem 1rem;
+  padding-block-end: 2rem;
 }
+.mm-catalogue-intro { margin-block-end: 1rem; }
 .mm-catalogue-layout > .mm-catalogue {
   min-inline-size: 0;
   grid-template-columns: minmax(0, 1fr);
@@ -57,9 +59,10 @@
 
 @media (min-width: 960px) {
   .mm-catalogue-layout { grid-template-columns: minmax(0, 1fr) clamp(9.5rem, 16vw, 13rem); }
-  .mm-catalogue-outline { grid-column: 2; grid-row: 1; }
-  .mm-catalogue-layout > .mm-catalogue { grid-column: 1; grid-row: 1; }
+  .mm-catalogue-outline { grid-column: 2; grid-row: 1 / span 2; }
+  .mm-catalogue-layout > .mm-catalogue { grid-column: 1; grid-row: 2; }
   .mm-catalogue-outline ul { max-block-size: calc(100dvh - 5.5rem); }
+  .mm-catalogue-outline a { padding-block: .28rem; }
 }
 
 @media (max-width: 959px) {
