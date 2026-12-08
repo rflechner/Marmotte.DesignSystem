@@ -21,6 +21,39 @@ mm-date-range [data-range-error]:empty { margin: 0; }
 .mm-calendar-anchor { position: relative; display: flex; align-items: stretch; gap: .45rem; }
 .mm-calendar-anchor:has(.mm-calendar-trigger[aria-expanded=true]) { z-index: var(--mm-select-z-index, 10); }
 .mm-site .mm-calendar-trigger { min-height: 2.75rem; padding: .3rem .6rem; }
+.mm-calendar-trigger-icon { display: none; }
+mm-date-picker[calendar-trigger="icon"] .mm-calendar-anchor > input {
+  padding-inline-end: 3.25rem;
+}
+mm-date-picker[calendar-trigger="icon"] .mm-calendar-anchor > .mm-calendar-trigger {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 2.75rem;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--mm-control-muted);
+}
+mm-date-picker[calendar-trigger="icon"] .mm-calendar-trigger:is(:hover, [aria-expanded="true"]) {
+  color: var(--mm-control-accent);
+}
+mm-date-picker[calendar-trigger="icon"] .mm-calendar-trigger:focus-visible {
+  outline: 2px solid var(--mm-control-focus);
+  outline-offset: -4px;
+}
+mm-date-picker[calendar-trigger="icon"] .mm-calendar-trigger-label { display: none; }
+mm-date-picker[calendar-trigger="icon"] .mm-calendar-trigger-icon {
+  display: block;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .mm-calendar-panel {
   position: absolute;
   inset-block-start: calc(100% + .35rem);

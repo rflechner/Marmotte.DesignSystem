@@ -39,6 +39,51 @@ test("Date & Time: native precision, form values and period validation", async (
     await page.close();
   });
 
+  await t.test("the in-field icon opens the calendar without taking over text editing", async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    t.after(() => page.close());
+    await page.goto(url.href + "#inline-calendar-title");
+    const example = page.locator('[aria-labelledby="inline-calendar-title"]');
+    const field = example.getByRole("textbox", { name: "Date with calendar icon", exact: true });
+    const trigger = example.getByRole("button", { name: "Open calendar: Date with calendar icon", exact: true });
+    const dialog = example.getByRole("dialog");
+    await field.tap({ position: { x: 25, y: 22 } });
+    assert.ok(await field.evaluate(node => node === document.activeElement));
+    assert.equal(await dialog.count(), 0);
+    const inputBox = await field.boundingBox();
+    const buttonBox = await trigger.boundingBox();
+    assert.ok(buttonBox.width >= 44 && buttonBox.height >= 44);
+    assert.ok(buttonBox.x > inputBox.x && buttonBox.x + buttonBox.width <= inputBox.x + inputBox.width + 0.5);
+    assert.ok(buttonBox.y >= inputBox.y && buttonBox.y + buttonBox.height <= inputBox.y + inputBox.height + 0.5);
+    assert.ok(await trigger.locator("svg").isVisible());
+    assert.equal(await trigger.locator(".mm-calendar-trigger-label").isVisible(), false);
+
+    await trigger.tap();
+    assert.ok(await dialog.isVisible());
+    await dialog.locator('[data-date="2026-12-10"]').tap();
+    assert.equal(await field.inputValue(), "2026-12-10");
+    assert.equal(await trigger.getAttribute("aria-expanded"), "false");
+    assert.ok(await trigger.evaluate(node => node === document.activeElement));
+    await trigger.press("Enter");
+    await dialog.waitFor();
+    await page.keyboard.press("Escape");
+    assert.equal(await trigger.getAttribute("aria-expanded"), "false");
+
+    await field.fill("2026-12-12");
+    await example.getByRole("button", { name: "Show value" }).tap();
+    assert.equal(await example.locator("output").textContent(), "value: 2026-12-12");
+
+    const native = page.getByLabel("Use the native calendar");
+    await native.check();
+    assert.equal(await trigger.count(), 0);
+    const original = example.locator('input[type="date"]');
+    assert.ok(await original.isVisible());
+    assert.equal(await original.inputValue(), "2026-12-12");
+    await native.uncheck();
+    assert.ok(await trigger.isVisible());
+    assert.equal(await field.inputValue(), "2026-12-12");
+  });
+
   await t.test("periods reject reversed values and preserve correct granularity", async () => {
     const page = await browser.newPage();
     await page.goto(url.href);

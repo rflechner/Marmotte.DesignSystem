@@ -57,7 +57,17 @@ export class MarmotteCalendar {
       if (input.hasAttribute(attr)) this.text.setAttribute(attr, input.getAttribute(attr));
     }
     const id = "mm-calendar-" + (++nextId);
-    this.trigger = make("button", "mm-button mm-outline mm-calendar-trigger", "Calendar");
+    this.trigger = make("button", "mm-button mm-outline mm-calendar-trigger");
+    const svgNS = "http://www.w3.org/2000/svg";
+    const icon = document.createElementNS(svgNS, "svg");
+    icon.setAttribute("class", "mm-calendar-trigger-icon");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("aria-hidden", "true");
+    icon.setAttribute("focusable", "false");
+    const calendar = document.createElementNS(svgNS, "path");
+    calendar.setAttribute("d", "M7 3v4m10-4v4M3 10h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z");
+    icon.append(calendar);
+    this.trigger.append(make("span", "mm-calendar-trigger-label", "Calendar"), icon);
     this.trigger.type = "button";
     this.trigger.setAttribute("aria-label", "Open calendar: " + this.label);
     this.trigger.setAttribute("aria-controls", id);
