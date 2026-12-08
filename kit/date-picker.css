@@ -9,6 +9,24 @@ mm-date-picker .mm-control { min-inline-size: 0; }
   min-inline-size: 0;
 }
 .mm-date-parts { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+/* Match the closed Marmotte select trigger without replacing the native menu. */
+.mm-date-month-select { position: relative; }
+.mm-date-month-select > select {
+  display: block;
+  appearance: none;
+  padding-inline-end: 2.5rem;
+}
+.mm-date-month-indicator {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: calc(.8rem + 1px);
+  display: flex;
+  align-items: center;
+  color: var(--mm-control-ink);
+  pointer-events: none;
+}
+.mm-date-month-select > select:disabled + .mm-date-month-indicator { opacity: .7; }
+
 .mm-date-group { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
 .mm-date-group legend { padding: 0; }
 mm-date-range [data-range-invalid] { border-color: var(--mm-tone-danger); }
