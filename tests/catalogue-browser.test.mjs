@@ -74,6 +74,17 @@ test("The component catalogue has a single column and a local reading outline", 
     });
   }
 
+  await t.test("the catalogue leads directly to the in-field date picker", async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    t.after(() => page.close());
+    await page.goto(catalogue);
+    await page.getByRole("link", { name: "date picker with an in-field icon" }).tap();
+    await page.waitForURL(new URL("examples/date-time.html#inline-calendar-title", base).href);
+    const trigger = page.getByRole("button", { name: "Open calendar: Date with calendar icon", exact: true });
+    await trigger.tap();
+    await page.getByRole("dialog", { name: "Choose date: Date with calendar icon" }).waitFor();
+  });
+
   await t.test("the outline links work without JavaScript", async () => {
     const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
     t.after(() => page.close());
