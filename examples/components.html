@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="./example-navigation.css">
   <script type="module" src="./example-navigation.mjs"></script>
   <link rel="stylesheet" href="../site-navigation.css">
+  <link rel="stylesheet" href="./components-demo.css">
 </head>
 <body class="mm-site">
   <a class="mm-skip" href="#content">Skip to content</a>
@@ -124,178 +125,206 @@
     <p class="mm-eyebrow">Marmotte component catalogue</p>
     <h1>Web Components</h1>
     <p class="mm-lead">Native HTML foundations with a shared visual language. Follow the <a href="./data-grid.html">Data Grid example</a> for composed cells and pagination.</p>
-    <div class="mm-catalogue mm-section">
-      <section aria-labelledby="wordmark-heading">
-        <h2 id="wordmark-heading">Wordmark</h2>
-        <mm-wordmark product="Devops" href="../index.html"><a class="mm-brand" href="../index.html"><img src="../kit/assets/marmotte-mascot.png" alt=""> <span>Marmotte<strong>.Devops</strong></span></a></mm-wordmark>
-      </section>
-      <section aria-labelledby="button-heading">
-        <h2 id="button-heading">Button</h2>
-        <div class="mm-specimen-actions">
-          <mm-button variant="primary"><button class="mm-button mm-primary" type="button">Run build</button></mm-button>
-          <mm-button variant="secondary"><button class="mm-button mm-outline" type="button">View logs</button></mm-button>
-          <mm-button variant="danger"><button class="mm-button mm-danger" type="button">Cancel build</button></mm-button>
-          <mm-button disabled><button class="mm-button mm-primary" type="button" disabled>Unavailable</button></mm-button>
-          <mm-button busy><button class="mm-button mm-primary" type="button">Building</button></mm-button>
-        </div>
-      </section>
-      <section aria-labelledby="card-heading">
-        <h2 id="card-heading">Card</h2>
-        <mm-card class="mm-card">
-          <h3>Build pipeline</h3>
-          <p>Inspect the logs and artifacts produced by a build run.</p>
-          <a href="./data-grid.html">View build runs</a>
-        </mm-card>
-      </section>
-      <section aria-labelledby="badge-heading">
-        <h2 id="badge-heading">Badge</h2>
-        <div class="mm-specimen-actions">
-          <mm-badge class="mm-badge">Queued</mm-badge>
-          <mm-badge class="mm-badge" tone="success">Passed</mm-badge>
-          <mm-badge class="mm-badge" tone="warning">Warning</mm-badge>
-          <mm-badge class="mm-badge" tone="danger">Failed</mm-badge>
-          <mm-badge class="mm-badge" tone="info">Running</mm-badge>
-        </div>
-      </section>
-      <section aria-labelledby="code-heading">
-        <h2 id="code-heading">Code Window</h2>
-        <mm-code-window class="mm-window" copyable>
-          <div class="mm-bar"><span>build.cs</span><button type="button" hidden>Copy</button></div>
-          <pre><code>dotnet build -c Release
-dotnet test --no-build</code></pre>
-        </mm-code-window>
-      </section>
-      <section aria-labelledby="alert-heading">
-        <h2 id="alert-heading">Alert</h2>
-        <mm-alert class="mm-alert" tone="danger"><strong>Build failed</strong><p>Check the test results.</p></mm-alert>
-      </section>
-      <section aria-labelledby="field-heading">
-        <h2 id="field-heading">Text Field</h2>
-        <mm-text-field>
-          <label for="project-name" class="mm-control-label">Project name</label>
-          <input class="mm-control" name="project" id="project-name" value="Marmotte.Devops" aria-invalid="true" aria-describedby="project-error">
-          <small class="mm-control-error" id="project-error" data-error>Choose a project name that is not already in use.</small>
-        </mm-text-field>
-      </section>
-      <section aria-labelledby="tabs-heading">
-        <h2 id="tabs-heading">Tabs</h2>
-        <mm-tabs selected="overview">
-          <div data-tab-list aria-label="Project information" hidden>
-            <button type="button" data-tab="overview">Overview</button>
-            <button type="button" data-tab="runs">Runs</button>
-            <button type="button" data-tab="settings">Settings</button>
+    <div class="mm-catalogue-layout mm-section">
+      <nav class="mm-catalogue-outline" aria-label="On this page">
+        <p class="mm-catalogue-outline-title">On this page</p>
+        <button type="button" class="mm-catalogue-toggle" aria-expanded="false" aria-controls="catalogue-contents" hidden>
+          <span>On this page</span><span class="mm-catalogue-position" aria-hidden="true"></span>
+        </button>
+        <ul id="catalogue-contents" role="list">
+          <li><a href="#wordmark-heading">Wordmark</a></li>
+          <li><a href="#button-heading">Button</a></li>
+          <li><a href="#card-heading">Card</a></li>
+          <li><a href="#badge-heading">Badge</a></li>
+          <li><a href="#code-heading">Code Window</a></li>
+          <li><a href="#alert-heading">Alert</a></li>
+          <li><a href="#field-heading">Text Field</a></li>
+          <li><a href="#tabs-heading">Tabs</a></li>
+          <li><a href="#dialog-heading">Dialog</a></li>
+          <li><a href="#empty-heading">Empty State</a></li>
+          <li><a href="#slider-heading">Slider</a></li>
+          <li><a href="#spinner-heading">Spinner</a></li>
+          <li><a href="#progress-heading">Progress</a></li>
+          <li><a href="#toast-heading">Toast Region</a></li>
+          <li><a href="#single-heading">Single Select</a></li>
+          <li><a href="#multi-heading">Multi Select</a></li>
+          <li><a href="#checkbox-heading">Checkbox</a></li>
+          <li><a href="#radio-heading">Radio Group</a></li>
+        </ul>
+      </nav>
+      <div class="mm-catalogue">
+        <section aria-labelledby="wordmark-heading">
+          <h2 id="wordmark-heading" tabindex="-1">Wordmark</h2>
+          <mm-wordmark product="Devops" href="../index.html"><a class="mm-brand" href="../index.html"><img src="../kit/assets/marmotte-mascot.png" alt=""> <span>Marmotte<strong>.Devops</strong></span></a></mm-wordmark>
+        </section>
+        <section aria-labelledby="button-heading">
+          <h2 id="button-heading" tabindex="-1">Button</h2>
+          <div class="mm-specimen-actions">
+            <mm-button variant="primary"><button class="mm-button mm-primary" type="button">Run build</button></mm-button>
+            <mm-button variant="secondary"><button class="mm-button mm-outline" type="button">View logs</button></mm-button>
+            <mm-button variant="danger"><button class="mm-button mm-danger" type="button">Cancel build</button></mm-button>
+            <mm-button disabled><button class="mm-button mm-primary" type="button" disabled>Unavailable</button></mm-button>
+            <mm-button busy><button class="mm-button mm-primary" type="button">Building</button></mm-button>
           </div>
-          <div data-tab-panel="overview"><h3>Overview</h3><p>See how the project is configured.</p></div>
-          <div data-tab-panel="runs"><h3>Runs</h3><p><a href="./data-grid.html">Browse build runs</a>.</p></div>
-          <div data-tab-panel="settings"><h3>Settings</h3><p>Deployment is disabled for this demo.</p></div>
-        </mm-tabs>
-      </section>
-      <section aria-labelledby="dialog-heading">
-        <h2 id="dialog-heading">Dialog</h2>
-        <mm-dialog>
-          <button class="mm-button mm-outline" type="button" data-dialog-open hidden>Review publication</button>
-          <dialog>
-            <h3 data-dialog-title>Publish build?</h3>
-            <p>This sample does not publish anything.</p>
-            <div class="mm-specimen-actions">
-              <button class="mm-button mm-outline" type="button" data-dialog-close="cancel" autofocus>Cancel</button>
-              <button class="mm-button mm-primary" type="button" data-dialog-close="confirmed">Confirm</button>
+        </section>
+        <section aria-labelledby="card-heading">
+          <h2 id="card-heading" tabindex="-1">Card</h2>
+          <mm-card class="mm-card">
+            <h3>Build pipeline</h3>
+            <p>Inspect the logs and artifacts produced by a build run.</p>
+            <a href="./data-grid.html">View build runs</a>
+          </mm-card>
+        </section>
+        <section aria-labelledby="badge-heading">
+          <h2 id="badge-heading" tabindex="-1">Badge</h2>
+          <div class="mm-specimen-actions">
+            <mm-badge class="mm-badge">Queued</mm-badge>
+            <mm-badge class="mm-badge" tone="success">Passed</mm-badge>
+            <mm-badge class="mm-badge" tone="warning">Warning</mm-badge>
+            <mm-badge class="mm-badge" tone="danger">Failed</mm-badge>
+            <mm-badge class="mm-badge" tone="info">Running</mm-badge>
+          </div>
+        </section>
+        <section aria-labelledby="code-heading">
+          <h2 id="code-heading" tabindex="-1">Code Window</h2>
+          <mm-code-window class="mm-window" copyable>
+            <div class="mm-bar"><span>build.cs</span><button type="button" hidden>Copy</button></div>
+            <pre><code>dotnet build -c Release
+dotnet test --no-build</code></pre>
+          </mm-code-window>
+        </section>
+        <section aria-labelledby="alert-heading">
+          <h2 id="alert-heading" tabindex="-1">Alert</h2>
+          <mm-alert class="mm-alert" tone="danger"><strong>Build failed</strong><p>Check the test results.</p></mm-alert>
+        </section>
+        <section aria-labelledby="field-heading">
+          <h2 id="field-heading" tabindex="-1">Text Field</h2>
+          <mm-text-field>
+            <label for="project-name" class="mm-control-label">Project name</label>
+            <input class="mm-control" name="project" id="project-name" value="Marmotte.Devops" aria-invalid="true" aria-describedby="project-error">
+            <small class="mm-control-error" id="project-error" data-error>Choose a project name that is not already in use.</small>
+          </mm-text-field>
+        </section>
+        <section aria-labelledby="tabs-heading">
+          <h2 id="tabs-heading" tabindex="-1">Tabs</h2>
+          <mm-tabs selected="overview">
+            <div data-tab-list aria-label="Project information" hidden>
+              <button type="button" data-tab="overview">Overview</button>
+              <button type="button" data-tab="runs">Runs</button>
+              <button type="button" data-tab="settings">Settings</button>
             </div>
-          </dialog>
-        </mm-dialog>
-        <noscript><p>The preview needs JavaScript to open its modal.</p></noscript>
-      </section>
-      <section aria-labelledby="empty-heading">
-        <h2 id="empty-heading">Empty State</h2>
-        <mm-empty-state class="mm-empty-state">
-          <svg class="mm-icon" aria-hidden="true"><use href="../kit/assets/icons.svg#icon-box"></use></svg>
-          <h3>No matching builds</h3>
-          <p>Choose another branch or clear your filters.</p>
-          <a class="mm-button mm-outline" href="./data-grid.html">See all builds</a>
-        </mm-empty-state>
-      </section>
-      <section aria-labelledby="slider-heading">
-        <h2 id="slider-heading">Slider</h2>
-        <form>
-          <mm-slider>
-            <div class="mm-slider-heading">
-              <label class="mm-control-label" for="parallelism">Parallel jobs</label>
-              <span data-slider-value hidden></span>
-            </div>
-            <input id="parallelism" type="range" name="parallelism" min="1" max="16" step="1" value="4">
-          </mm-slider>
-          <button class="mm-button mm-outline" type="reset">Reset</button>
-        </form>
-      </section>
-      <section aria-labelledby="spinner-heading">
-        <h2 id="spinner-heading">Spinner</h2>
-        <mm-spinner role="status">Loading build logs…</mm-spinner>
-      </section>
-      <section aria-labelledby="progress-heading">
-        <h2 id="progress-heading">Progress</h2>
-        <mm-progress class="mm-progress" value="60" max="100">
-          <label class="mm-control-label" for="build-progress">Building · 60%</label>
-          <progress id="build-progress" value="60" max="100">60%</progress>
-        </mm-progress>
-        <mm-progress class="mm-progress">
-          <label class="mm-control-label" for="build-pending">Preparing</label>
-          <progress id="build-pending"></progress>
-        </mm-progress>
-      </section>
-      <section aria-labelledby="toast-heading">
-        <h2 id="toast-heading">Toast Region</h2>
-        <button data-demo-toast type="button" class="mm-button mm-primary" hidden>Show toast</button>
-        <mm-toast-region data-demo-toast-region></mm-toast-region>
-      </section>
-      <section aria-labelledby="single-heading">
-        <h2 id="single-heading">Single Select</h2>
-        <form data-demo-form>
-          <mm-select>
-            <label class="mm-control-label" for="platform">Platform</label>
-            <select class="mm-control" id="platform" name="platform" required>
-              <option value="linux">Linux</option>
-              <option value="windows">Windows</option>
-              <option value="macos">macOS</option>
-              <option value="other" disabled>Other (unavailable)</option>
-            </select>
-          </mm-select>
-          <button class="mm-button mm-outline" type="submit">Show value</button>
-          <output role="status"></output>
-        </form>
-      </section>
-      <section aria-labelledby="multi-heading">
-        <h2 id="multi-heading">Multi Select</h2>
-        <form data-demo-form>
-          <mm-multi-select>
+            <div data-tab-panel="overview"><h3>Overview</h3><p>See how the project is configured.</p></div>
+            <div data-tab-panel="runs"><h3>Runs</h3><p><a href="./data-grid.html">Browse build runs</a>.</p></div>
+            <div data-tab-panel="settings"><h3>Settings</h3><p>Deployment is disabled for this demo.</p></div>
+          </mm-tabs>
+        </section>
+        <section aria-labelledby="dialog-heading">
+          <h2 id="dialog-heading" tabindex="-1">Dialog</h2>
+          <mm-dialog>
+            <button class="mm-button mm-outline" type="button" data-dialog-open hidden>Review publication</button>
+            <dialog>
+              <h3 data-dialog-title>Publish build?</h3>
+              <p>This sample does not publish anything.</p>
+              <div class="mm-specimen-actions">
+                <button class="mm-button mm-outline" type="button" data-dialog-close="cancel" autofocus>Cancel</button>
+                <button class="mm-button mm-primary" type="button" data-dialog-close="confirmed">Confirm</button>
+              </div>
+            </dialog>
+          </mm-dialog>
+          <noscript><p>The preview needs JavaScript to open its modal.</p></noscript>
+        </section>
+        <section aria-labelledby="empty-heading">
+          <h2 id="empty-heading" tabindex="-1">Empty State</h2>
+          <mm-empty-state class="mm-empty-state">
+            <svg class="mm-icon" aria-hidden="true"><use href="../kit/assets/icons.svg#icon-box"></use></svg>
+            <h3>No matching builds</h3>
+            <p>Choose another branch or clear your filters.</p>
+            <a class="mm-button mm-outline" href="./data-grid.html">See all builds</a>
+          </mm-empty-state>
+        </section>
+        <section aria-labelledby="slider-heading">
+          <h2 id="slider-heading" tabindex="-1">Slider</h2>
+          <form>
+            <mm-slider>
+              <div class="mm-slider-heading">
+                <label class="mm-control-label" for="parallelism">Parallel jobs</label>
+                <span data-slider-value hidden></span>
+              </div>
+              <input id="parallelism" type="range" name="parallelism" min="1" max="16" step="1" value="4">
+            </mm-slider>
+            <button class="mm-button mm-outline" type="reset">Reset</button>
+          </form>
+        </section>
+        <section aria-labelledby="spinner-heading">
+          <h2 id="spinner-heading" tabindex="-1">Spinner</h2>
+          <mm-spinner role="status">Loading build logs…</mm-spinner>
+        </section>
+        <section aria-labelledby="progress-heading">
+          <h2 id="progress-heading" tabindex="-1">Progress</h2>
+          <mm-progress class="mm-progress" value="60" max="100">
+            <label class="mm-control-label" for="build-progress">Building · 60%</label>
+            <progress id="build-progress" value="60" max="100">60%</progress>
+          </mm-progress>
+          <mm-progress class="mm-progress">
+            <label class="mm-control-label" for="build-pending">Preparing</label>
+            <progress id="build-pending"></progress>
+          </mm-progress>
+        </section>
+        <section aria-labelledby="toast-heading">
+          <h2 id="toast-heading" tabindex="-1">Toast Region</h2>
+          <button data-demo-toast type="button" class="mm-button mm-primary" hidden>Show toast</button>
+          <mm-toast-region data-demo-toast-region></mm-toast-region>
+        </section>
+        <section aria-labelledby="single-heading">
+          <h2 id="single-heading" tabindex="-1">Single Select</h2>
+          <form data-demo-form>
+            <mm-select>
+              <label class="mm-control-label" for="platform">Platform</label>
+              <select class="mm-control" id="platform" name="platform" required>
+                <option value="linux">Linux</option>
+                <option value="windows">Windows</option>
+                <option value="macos">macOS</option>
+                <option value="other" disabled>Other (unavailable)</option>
+              </select>
+            </mm-select>
+            <button class="mm-button mm-outline" type="submit">Show value</button>
+            <output role="status"></output>
+          </form>
+        </section>
+        <section aria-labelledby="multi-heading">
+          <h2 id="multi-heading" tabindex="-1">Multi Select</h2>
+          <form data-demo-form>
+            <mm-multi-select>
+              <fieldset class="mm-radio-options">
+                <legend class="mm-control-label">Runners</legend>
+                <label class="mm-option-label"><input type="checkbox" name="runner" value="linux" checked> Linux</label>
+                <label class="mm-option-label"><input type="checkbox" name="runner" value="windows"> Windows</label>
+                <label class="mm-option-label"><input type="checkbox" name="runner" value="macos" checked> macOS</label>
+              </fieldset>
+            </mm-multi-select>
+            <button class="mm-button mm-outline" type="submit">Show values</button>
+            <output role="status"></output>
+          </form>
+        </section>
+        <section aria-labelledby="checkbox-heading">
+          <h2 id="checkbox-heading" tabindex="-1">Checkbox</h2>
+          <div>
+            <mm-checkbox><label class="mm-option-label"><input type="checkbox" checked> Checked</label></mm-checkbox>
+            <mm-checkbox><label class="mm-option-label"><input type="checkbox"> Unchecked</label></mm-checkbox>
+            <mm-checkbox indeterminate><label class="mm-option-label"><input type="checkbox"> Mixed</label></mm-checkbox>
+          </div>
+        </section>
+        <section aria-labelledby="radio-heading">
+          <h2 id="radio-heading" tabindex="-1">Radio Group</h2>
+          <mm-radio-group>
             <fieldset class="mm-radio-options">
-              <legend class="mm-control-label">Runners</legend>
-              <label class="mm-option-label"><input type="checkbox" name="runner" value="linux" checked> Linux</label>
-              <label class="mm-option-label"><input type="checkbox" name="runner" value="windows"> Windows</label>
-              <label class="mm-option-label"><input type="checkbox" name="runner" value="macos" checked> macOS</label>
+              <legend class="mm-control-label">Build configuration</legend>
+              <label class="mm-option-label"><input type="radio" name="configuration" value="debug"> Debug</label>
+              <label class="mm-option-label"><input type="radio" name="configuration" value="release" checked> Release</label>
             </fieldset>
-          </mm-multi-select>
-          <button class="mm-button mm-outline" type="submit">Show values</button>
-          <output role="status"></output>
-        </form>
-      </section>
-      <section aria-labelledby="checkbox-heading">
-        <h2 id="checkbox-heading">Checkbox</h2>
-        <div>
-          <mm-checkbox><label class="mm-option-label"><input type="checkbox" checked> Checked</label></mm-checkbox>
-          <mm-checkbox><label class="mm-option-label"><input type="checkbox"> Unchecked</label></mm-checkbox>
-          <mm-checkbox indeterminate><label class="mm-option-label"><input type="checkbox"> Mixed</label></mm-checkbox>
-        </div>
-      </section>
-      <section aria-labelledby="radio-heading">
-        <h2 id="radio-heading">Radio Group</h2>
-        <mm-radio-group>
-          <fieldset class="mm-radio-options">
-            <legend class="mm-control-label">Build configuration</legend>
-            <label class="mm-option-label"><input type="radio" name="configuration" value="debug"> Debug</label>
-            <label class="mm-option-label"><input type="radio" name="configuration" value="release" checked> Release</label>
-          </fieldset>
-        </mm-radio-group>
-      </section>
+          </mm-radio-group>
+        </section>
+      </div>
     </div>
   </main>
   </mm-side-layout>
