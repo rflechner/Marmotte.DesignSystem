@@ -30,7 +30,9 @@ test("The component catalogue has a single column and a local reading outline", 
       if (i) assert.ok(card.y > cards[i - 1].bottom);
     }
     assert.ok((await outline.boundingBox()).x > cards[0].right);
-    await outline.getByRole("link", { name: "Spinner" }).click();
+    const spinner = outline.getByRole("link", { name: "Spinner" });
+    assert.ok((await spinner.boundingBox()).y < 800, "Spinner is reachable from the top of the desktop page");
+    await spinner.click();
     await page.waitForURL(catalogue + "#spinner-heading");
     await page.waitForFunction(() => document.querySelector(".mm-catalogue-outline [aria-current]")?.textContent === "Spinner");
     await outline.getByRole("link", { name: "Button", exact: true }).click();
